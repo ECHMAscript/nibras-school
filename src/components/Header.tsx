@@ -7,6 +7,7 @@ import { Icon } from './Art'
 export function Header({ onToggleLang }: { onToggleLang: () => void }) {
   const { lang, t } = useLang()
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('')
 
   useEffect(() => {
     if (!open) return
@@ -15,10 +16,26 @@ export function Header({ onToggleLang }: { onToggleLang: () => void }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
+  // Underline the section crossing the middle of the window.
+  useEffect(() => {
+    const spy = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) =>
+          setActive((was) => (e.isIntersecting ? e.target.id : was === e.target.id ? '' : was)),
+        ),
+      { rootMargin: '-50% 0px -50% 0px' },
+    )
+    nav.forEach(({ id }) => {
+      const el = document.getElementById(id)
+      if (el) spy.observe(el)
+    })
+    return () => spy.disconnect()
+  }, [])
+
   return (
     <header className="header">
       <a className="skip" href="#main">{t(ui.skip)}</a>
-      <div className="wrap header-row">
+      <div className="wrap header-grid">
         <a className="brand" href="#main" aria-label={t(ui.home)}>
           <img src={logo} width="177" height="225" alt="" />
           <span>
@@ -26,17 +43,11 @@ export function Header({ onToggleLang }: { onToggleLang: () => void }) {
             <span className="brand-en" lang="en">{school.en}</span>
           </span>
         </a>
-        <nav id="nav" className={open ? 'nav open' : 'nav'} aria-label={t(ui.menu)}>
-          {nav.map((item) => (
-            <a key={item.id} href={`#${item.id}`} onClick={() => setOpen(false)}>{t(item.label)}</a>
-          ))}
-          <a className="nav-portal" href={links.portal}>{t(ui.portal)}</a>
-        </nav>
-        <div className="header-actions">
+        <div className="header-tools">
           <button className="lang" onClick={onToggleLang} lang={lang === 'en' ? 'ar' : 'en'}>
-            {lang === 'en' ? 'العربية' : 'English'}
+            <Icon name="globe" /> {lang === 'en' ? 'العربية' : 'English'}
           </button>
-          <a className="btn btn-red" href={links.register}>{t(ui.register)}</a>
+          <a className="portal" href={links.portal}><Icon name="person" /> {t(ui.portal)}</a>
           <button
             className="menu-btn"
             aria-expanded={open}
@@ -47,6 +58,24 @@ export function Header({ onToggleLang }: { onToggleLang: () => void }) {
             <Icon name={open ? 'close' : 'menu'} />
           </button>
         </div>
+        <nav id="nav" className={open ? 'nav open' : 'nav'} aria-label={t(ui.menu)}>
+          {nav.map((item) => (
+            <a
+              key={item.id}
+              className={active === item.id ? 'active' : undefined}
+              aria-current={active === item.id ? 'true' : undefined}
+              href={`#${item.id}`}
+              onClick={() => setOpen(false)}
+            >
+              {t(item.label)}
+            </a>
+          ))}
+          <a className="nav-portal" href={links.portal}>{t(ui.portal)}</a>
+          <span className="nav-cta">
+            <a className="pill pill-gold" href={links.register}>{t(ui.apply)}</a>
+            <a className="pill pill-green" href={links.map}>{t(ui.visit)}</a>
+          </span>
+        </nav>
       </div>
     </header>
   )

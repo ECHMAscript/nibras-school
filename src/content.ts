@@ -11,6 +11,7 @@ const post = (file: string) => `${SCHOOL}/uploads/posts/${file}.jpg`
 
 export const links = {
   register: `${SCHOOL}/register`,
+  curriculum: `${SCHOOL}/module/curriculum`,
   documents: `${SCHOOL}/details/required-documents`,
   albums: `${SCHOOL}/module/albums`,
   portal: 'http://nibrasimansch.net/',
@@ -40,9 +41,10 @@ export const ui = {
   menu: { en: 'Menu', ar: 'القائمة' },
   close: { en: 'Close', ar: 'إغلاق' },
   portal: { en: 'Parent portal', ar: 'بوابة أولياء الأمور' },
-  register: { en: 'Register', ar: 'سجّل الآن' },
-  registerChild: { en: 'Register your child', ar: 'سجّل طفلك' },
-  seeSchool: { en: 'See school life', ar: 'شاهد الحياة المدرسية' },
+  apply: { en: 'Apply', ar: 'سجّل' },
+  visit: { en: 'Visit', ar: 'زرنا' },
+  applyNow: { en: 'Apply now', ar: 'سجّل الآن' },
+  visitSchool: { en: 'Visit our school', ar: 'زر مدرستنا' },
   highlights: { en: 'School highlights', ar: 'أبرز اللحظات' },
   slide: { en: 'Show slide', ar: 'اعرض الشريحة' },
   pauseSlides: { en: 'Pause slides', ar: 'إيقاف العرض' },
@@ -63,42 +65,38 @@ export interface Slide {
   image: string
   alt: Text
   focus: string
-  /** Crop for Arabic, where the arch curves in from the other side. */
-  focusAr?: string
 }
 
 export const slides: Slide[] = [
   {
-    title: { en: 'A lamp of faith, a light for learning', ar: 'نبراسٌ للإيمان، ونورٌ للعلم' },
+    title: { en: 'Education with values for a global future', ar: 'تعليم بالقيم لمستقبل عالمي' },
     body: {
-      en: 'An American-curriculum school in Al Azra, Sharjah, where children grow in knowledge, character and faith from kindergarten to Grade 12.',
-      ar: 'مدرسة بمنهاج أمريكي في العزرة بالشارقة، ينمو فيها أبناؤنا علمًا وخُلقًا وإيمانًا من الروضة حتى الصف الثاني عشر.',
+      en: 'An American-curriculum school in Al Azra, Sharjah, nurturing knowledgeable and ethical learners in the spirit of the UAE.',
+      ar: 'مدرسة بمنهاج أمريكي في العزرة بالشارقة، تُنشئ متعلمين ذوي علم وخُلق بروح الإمارات.',
     },
     image: gallery('1c0137a9edf67d5f55cafd91e7486151'),
     alt: { en: 'Young students holding Ramadan lanterns in the school courtyard', ar: 'أطفال يحملون فوانيس رمضان في ساحة المدرسة' },
-    focus: '50% 40%',
-    focusAr: '100% 40%',
+    focus: '50% 4%',
   },
   {
-    title: { en: 'Proud of our Emirates', ar: 'فخورون بإماراتنا' },
+    title: { en: 'Proud of our Emirates, educating for tomorrow', ar: 'فخورون بإماراتنا، نعلّم لأجل الغد' },
     body: {
       en: 'On Flag Day and National Day our courtyard fills with poetry, traditional dress and love for the Union.',
       ar: 'في يوم العلم واليوم الوطني تمتلئ ساحة مدرستنا بالشعر والزي التراثي وحب الاتحاد.',
     },
     image: 'https://i.ytimg.com/vi/KVaNW7RfDNA/maxresdefault.jpg',
     alt: { en: 'Students in Emirati dress carrying the UAE flag on National Day', ar: 'طلاب بالزي الإماراتي يحملون علم الدولة في اليوم الوطني' },
-    focus: '74% 50%',
-    focusAr: '96% 50%',
+    focus: '50% 30%',
   },
   {
-    title: { en: 'Big ideas, built by hand', ar: 'أفكار كبيرة تصنعها أيديهم' },
+    title: { en: 'Faith and knowledge, side by side', ar: 'الإيمان والعلم جنبًا إلى جنب' },
     body: {
-      en: 'Our students designed a green city of their own, complete with a hospital, a mall and solar panels.',
-      ar: 'صمّم طلابنا مدينتهم الخضراء بأنفسهم، بمستشفاها ومركز تسوقها وألواحها الشمسية.',
+      en: 'Each year we honour the students who take part in our Holy Quran competition.',
+      ar: 'نكرّم كل عام طلابنا المشاركين في مسابقة القرآن الكريم.',
     },
-    image: post('97f6e40fcaa9c24a233f712ede18714c'),
-    alt: { en: 'Students presenting their Green City model', ar: 'طالبات يعرضن نموذج المدينة الخضراء' },
-    focus: '58% 50%',
+    image: gallery('d0cf64627456acf907d5d763f9cc023d'),
+    alt: { en: 'Students on stage at the Holy Quran competition ceremony', ar: 'طالبات على المسرح في حفل مسابقة القرآن الكريم' },
+    focus: '50% 40%',
   },
   {
     title: { en: 'Rooted in heritage, sailing ahead', ar: 'جذورنا تراث، ووجهتنا المستقبل' },
@@ -108,16 +106,11 @@ export const slides: Slide[] = [
     },
     image: gallery('5cea10a6fdff4a2ff5c4157b34259432'),
     alt: { en: 'Kindergarten children in front of a traditional wooden dhow', ar: 'أطفال الروضة أمام سفينة خشبية تقليدية' },
-    focus: '50% 60%',
+    focus: '50% 78%',
   },
 ]
 
 export const about = {
-  title: { en: 'Nibras means lamp', ar: 'النبراس هو المصباح' },
-  body: {
-    en: 'It is the light you carry so that others can see the way. That is the school we want to be: strong academics, Islamic values and a deep love for the Emirates, held together in one place.',
-    ar: 'هو النور الذي تحمله ليرى الآخرون الطريق. وهكذا نريد لمدرستنا أن تكون: تعليم متين، وقيم إسلامية، وحب عميق للإمارات، في مكان واحد.',
-  },
   visionTitle: { en: 'Our Vision', ar: 'رؤيتنا' },
   vision: {
     en: 'Innovative education for a knowledge, pioneering, and global society.',
@@ -133,7 +126,7 @@ export const about = {
 export type IconName = 'citizenship' | 'islam' | 'commitment' | 'contribution' | 'education' | 'innovation'
 
 export const valuesIntro = {
-  title: { en: 'Six values we live by', ar: 'ست قيم نعيش بها' },
+  title: { en: 'Our Core Values', ar: 'قيمنا الأساسية' },
 } satisfies Record<string, Text>
 
 export const values: { icon: IconName; title: Text; body: Text }[] = [
@@ -169,9 +162,14 @@ export const values: { icon: IconName; title: Text; body: Text }[] = [
   },
 ]
 
+export const features: { title: Text; image: string; focus: string; href: string }[] = [
+  { title: { en: 'Academic Excellence', ar: 'التميز الأكاديمي' }, image: post('425a2480b0d484e262f373a9fd3466ec'), focus: '50% 25%', href: links.curriculum },
+  { title: { en: 'UAE Identity and Values', ar: 'الهوية والقيم الإماراتية' }, image: gallery('73f8ed741818b01c3643c790bc59a1a8'), focus: '50% 55%', href: '#videos' },
+  { title: { en: 'Innovation and Skills', ar: 'الابتكار والمهارات' }, image: post('97f6e40fcaa9c24a233f712ede18714c'), focus: '50% 30%', href: '#gallery' },
+]
+
 export const galleryIntro = {
-  title: { en: 'A window into our school', ar: 'نافذة على مدرستنا' },
-  body: { en: 'Ramadan mornings, science experiments, trips around Sharjah. Open a window to look closer.', ar: 'صباحات رمضان، وتجارب العلوم، ورحلات في الشارقة. افتح نافذة لترى عن قرب.' },
+  title: { en: 'School Life', ar: 'الحياة المدرسية' },
   all: { en: 'See all photo albums', ar: 'كل ألبومات الصور' },
 } satisfies Record<string, Text>
 
@@ -187,7 +185,8 @@ export const photos: { src: string; caption: Text; focus?: string }[] = [
 ]
 
 export const videoIntro = {
-  title: { en: 'Watch our celebrations', ar: 'شاهد احتفالاتنا' },
+  title: { en: 'A Vibrant School Life', ar: 'حياة مدرسية نابضة' },
+  more: { en: 'Our Celebrations', ar: 'احتفالاتنا' },
 } satisfies Record<string, Text>
 
 export const videoUi = {
@@ -210,20 +209,19 @@ export const videos: { id: string; title: Text }[] = [
 ]
 
 export const admissions = {
-  title: { en: 'Join the Nibras family', ar: 'انضموا إلى عائلة نبراس' },
-  documents: { en: 'See required documents', ar: 'المستندات المطلوبة' },
+  title: { en: 'Admissions', ar: 'القبول والتسجيل' },
+  body: {
+    en: 'Be part of a school community that combines strong values, quality learning and future-ready skills.',
+    ar: 'كونوا جزءًا من مجتمع مدرسي يجمع بين القيم الراسخة والتعليم النوعي ومهارات المستقبل.',
+  },
+  documents: { en: 'Required documents', ar: 'المستندات المطلوبة' },
 } satisfies Record<string, Text>
 
-export const steps: { title: Text; body: Text }[] = [
-  { title: { en: 'Apply', ar: 'قدّم الطلب' }, body: { en: 'Send the registration form. We contact you when a place is available.', ar: 'أرسل نموذج التسجيل، ونتواصل معك عند توفر مقعد.' } },
-  { title: { en: 'Assessment', ar: 'التقييم' }, body: { en: 'We arrange an appointment for your child to sit an assessment.', ar: 'نحدد موعدًا لطفلك لإجراء اختبار التقييم.' } },
-  { title: { en: 'Enrol', ar: 'أكمل التسجيل' }, body: { en: 'Visit us to complete the admission form and arrange fees.', ar: 'تفضل بزيارتنا لاستكمال نموذج القبول وترتيب الرسوم.' } },
-]
-
 export const footer = {
-  contact: { en: 'Contact us', ar: 'تواصل معنا' },
-  explore: { en: 'Explore', ar: 'استكشف' },
-  follow: { en: 'Follow us', ar: 'تابعنا' },
+  contact: { en: 'Contact Us', ar: 'تواصل معنا' },
+  explore: { en: 'Quick Links', ar: 'روابط سريعة' },
+  parents: { en: 'Parent Services', ar: 'خدمات أولياء الأمور' },
+  follow: { en: 'Follow Us', ar: 'تابعنا' },
   address: { en: 'Al Azra, Sharjah, United Arab Emirates', ar: 'العزرة، الشارقة، الإمارات العربية المتحدة' },
   rights: { en: 'All rights reserved.', ar: 'جميع الحقوق محفوظة.' },
 } satisfies Record<string, Text>

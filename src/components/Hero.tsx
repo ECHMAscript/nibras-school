@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { links, slides, ui } from '../content'
 import { prefersReducedMotion, useLang } from '../lang'
-import { ArchLine, Icon, Lantern } from './Art'
+import { Icon, Ribbon, Rosette } from './Art'
 import { drawStarRing } from './starRing'
 
 const HOLD = 7000
@@ -14,7 +14,7 @@ interface Move {
 }
 
 export function Hero() {
-  const { lang, t } = useLang()
+  const { t } = useLang()
   const [current, setCurrent] = useState(0)
   const [move, setMove] = useState<Move | null>(null)
   const [playing, setPlaying] = useState(() => !prefersReducedMotion())
@@ -22,18 +22,18 @@ export function Hero() {
   const root = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const slideRefs = useRef<(HTMLDivElement | null)[]>([])
-  const lamps = useRef<(HTMLButtonElement | null)[]>([])
+  const stars = useRef<(HTMLButtonElement | null)[]>([])
   const touch = useRef<{ x: number; y: number } | null>(null)
 
-  // Every change starts from the lantern of the slide being lit.
+  // Every change spreads from the star of the slide being chosen.
   const go = useCallback(
     (index: number) => {
       const to = (index + slides.length) % slides.length
       if (move || to === current) return
       if (prefersReducedMotion()) return setCurrent(to)
       const box = root.current!.getBoundingClientRect()
-      const lamp = lamps.current[to]!.getBoundingClientRect()
-      setMove({ to, x: lamp.x - box.x + lamp.width / 2, y: lamp.y - box.y + lamp.height / 2 })
+      const mark = stars.current[to]!.getBoundingClientRect()
+      setMove({ to, x: mark.x - box.x + mark.width / 2, y: mark.y - box.y + mark.height / 2 })
     },
     [current, move],
   )
@@ -129,44 +129,35 @@ export function Hero() {
             aria-hidden={i !== lit}
             inert={i !== lit}
           >
-            <div className="slide-photo">
-              <div className="slide-crop">
-                <img src={slide.image} alt={t(slide.alt)} style={{ objectPosition: (lang === 'ar' && slide.focusAr) || slide.focus }} fetchPriority={i === 0 ? 'high' : 'low'} />
-              </div>
-              <ArchLine half />
-            </div>
+            <img className="slide-photo" src={slide.image} alt={t(slide.alt)} style={{ objectPosition: slide.focus }} fetchPriority={i === 0 ? 'high' : 'low'} />
+            <Rosette />
             <div className="wrap slide-copy">
               <Title>{t(slide.title)}</Title>
               <p>{t(slide.body)}</p>
               <div className="actions">
-                <a className="btn btn-gold" href={links.register}>{t(ui.registerChild)}</a>
-                <a className="btn btn-line" href="#gallery">{t(ui.seeSchool)}</a>
+                <a className="btn btn-gold" href={links.register}>{t(ui.applyNow)} <Icon name="arrow" /></a>
+                <a className="btn btn-line" href={links.map}>{t(ui.visitSchool)}</a>
               </div>
             </div>
           </div>
         )
       })}
       <canvas ref={canvas} className="hero-stars" aria-hidden="true" />
-      <div className="hero-controls">
-        <div className="wrap">
-          <div className="lamps">
-            {slides.map((slide, i) => (
-              <button
-                key={slide.image}
-                ref={(el) => void (lamps.current[i] = el)}
-                className={i === lit ? 'lamp lit' : 'lamp'}
-                aria-label={`${t(ui.slide)} ${i + 1}: ${t(slide.title)}`}
-                aria-current={i === lit}
-                onClick={() => go(i)}
-              >
-                <Lantern />
-              </button>
-            ))}
-            <button className="round" aria-label={t(playing ? ui.pauseSlides : ui.playSlides)} onClick={() => setPlaying(!playing)}>
-              <Icon name={playing ? 'pause' : 'play'} />
-            </button>
-          </div>
-        </div>
+      <Ribbon />
+      <div className="wrap hero-controls">
+        <button className="step flip" aria-label={t(ui.previous)} onClick={() => go(current - 1)}><Icon name="chevron" /></button>
+        {slides.map((slide, i) => (
+          <button
+            key={slide.image}
+            ref={(el) => void (stars.current[i] = el)}
+            className={i === lit ? 'star lit' : 'star'}
+            aria-label={`${t(ui.slide)} ${i + 1}: ${t(slide.title)}`}
+            aria-current={i === lit}
+            onClick={() => go(i)}
+          />
+        ))}
+        <button className="step" aria-label={t(ui.next)} onClick={() => go(current + 1)}><Icon name="chevron" /></button>
+        <button className="step" aria-label={t(playing ? ui.pauseSlides : ui.playSlides)} onClick={() => setPlaying(!playing)}><Icon name={playing ? 'pause' : 'play'} /></button>
       </div>
     </section>
   )

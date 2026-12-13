@@ -1,10 +1,9 @@
 import { useLayoutEffect, useState } from 'react'
 import type { Lang } from './content'
 import { LangContext } from './lang'
-import { ArchDefs } from './components/Art'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
-import { About, Admissions, Footer, Values } from './components/Sections'
+import { Admissions, About, Footer, Values } from './components/Sections'
 import { Gallery } from './components/Gallery'
 import { Videos } from './components/Videos'
 
@@ -32,11 +31,9 @@ export default function App() {
 
   return (
     <LangContext value={lang}>
-      <ArchDefs />
       <Header onToggleLang={() => setLang(lang === 'en' ? 'ar' : 'en')} />
       <main id="main">
         <Hero />
-        <div className="sadu" aria-hidden="true" />
         <About />
         <Values />
         <Gallery />

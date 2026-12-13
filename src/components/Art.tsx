@@ -1,51 +1,31 @@
 import type { IconName } from '../content'
 
-// The keel arch traced from the school logo, in a 0 to 1 box.
-const ARCH =
-  'M.5 0C.36 .1 0 .22 0 .395C0 .44 .03 .475 .065 .475L.12 .475C.075 .54 .075 .615 .13 .68L.02 .68L.02 1L.98 1L.98 .68L.87 .68C.925 .615 .925 .54 .88 .475L.935 .475C.97 .475 1 .44 1 .395C1 .22 .64 .1 .5 0Z'
-// The leading edge of the same arch, with the photo running off the far side.
-const HALF =
-  'M.46 0C.33 .12 0 .25 0 .44C0 .49 .02 .525 .05 .525L.1 .525C.065 .585 .065 .66 .11 .72L.02 .72L.02 1L1 1L1 0Z'
-const HALF_EDGE =
-  'M.46 0C.33 .12 0 .25 0 .44C0 .49 .02 .525 .05 .525L.1 .525C.065 .585 .065 .66 .11 .72L.02 .72L.02 1'
-
-/** Shared clip shapes, referenced from CSS by id. */
-export function ArchDefs() {
+/** A gold rosette built from turned squares and petals, used in section corners. */
+export function Rosette({ className = '' }: { className?: string }) {
+  const turns = [0, 22.5, 45, 67.5]
   return (
-    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
-      <defs>
-        <clipPath id="arch" clipPathUnits="objectBoundingBox">
-          <path d={ARCH} />
-        </clipPath>
-        <clipPath id="half" clipPathUnits="objectBoundingBox">
-          <path d={HALF} />
-        </clipPath>
-        <clipPath id="half-rtl" clipPathUnits="objectBoundingBox">
-          <path d={HALF} transform="translate(1 0) scale(-1 1)" />
-        </clipPath>
-      </defs>
+    <svg className={`rosette ${className}`} viewBox="-100 -100 200 200" aria-hidden="true">
+      {turns.map((a) => (
+        <g key={a} transform={`rotate(${a})`}>
+          <path d="M-68-68H68V68H-68zM-38-38H38V38H-38z" />
+          <path d="M0-96C18-70 18-52 0-38-18-52-18-70 0-96zM0 96C18 70 18 52 0 38-18 52-18 70 0 96zM-96 0C-70 18-52 18-38 0-52-18-70-18-96 0zM96 0C70 18 52 18 38 0 52-18 70-18 96 0z" />
+        </g>
+      ))}
+      <circle r="97" />
+      <circle r="20" />
     </svg>
   )
 }
 
-export function ArchLine({ half = false }: { half?: boolean }) {
+/** Flowing ribbons in the four colours of the Union. */
+export function Ribbon() {
   return (
-    <svg className="arch-line" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
-      <path d={half ? HALF_EDGE : ARCH} vectorEffect="non-scaling-stroke" />
-    </svg>
-  )
-}
-
-/** A fanous, the hanging lamp in the logo. */
-export function Lantern({ className = '' }: { className?: string }) {
-  return (
-    <svg className={`lantern ${className}`} viewBox="0 0 40 72" aria-hidden="true">
-      <path className="lantern-glass" d="M10 27h20l4 14-7 17H13L6 41z" />
-      <g className="lantern-frame">
-        <circle cx="20" cy="5" r="3.5" />
-        <path d="M20 8.500v3M20 11.500c-2 5-10 6-11 13h22c-1-7-9-8-11-13zM7 24.500h26v3H7zM10 27.500 6 41l7 17M30 27.500 34 41l-7 17M6 41h28M20 27.500v30M12 58h16v3H12zM15 61l5 8 5-8" />
-        <path d="m20 34 5 7-5 8-5-8z" />
-      </g>
+    <svg className="ribbon" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#fff" d="M0 84C280 176 560 148 840 88S1260 22 1440 40V181H0z" />
+      <path fill="#c9a04a" d="M0 52C270 152 560 122 830 62S1250-6 1440 8V14C1250 0 1100 8 830 68S270 158 0 58z" />
+      <path fill="#0b6b45" d="M0 58C270 158 560 128 830 68 950 41 1050 24 1150 18 1060 36 960 62 840 92 560 160 280 188 0 100z" />
+      <path fill="#b5122b" d="M985 38C1150 6 1300 2 1440 14V66C1290 34 1140 26 985 38z" />
+      <path fill="#151515" d="M790 142C1000 92 1230 70 1440 106V158C1240 112 1010 112 790 142z" />
     </svg>
   )
 }
@@ -75,10 +55,26 @@ const icons: Record<IconName, React.ReactNode> = {
   innovation: <path d="M18 35c0-5-7-8-7-17a13 13 0 0 1 26 0c0 9-7 12-7 17zM18 39h12M20 43h8M24 35V24l-4-4M24 24l4-4M3 18h3M42 18h3M8 5l2 2M40 5l-2 2" />,
 }
 
-export function ValueIcon({ name }: { name: IconName }) {
+const aboutIcons = {
+  vision: (
+    <>
+      <path d="M2 24c7-9 14-13 22-13s15 4 22 13c-7 9-14 13-22 13S9 33 2 24z" />
+      <circle cx="24" cy="24" r="8.500" />
+      <circle cx="24" cy="24" r="3" />
+    </>
+  ),
+  mission: (
+    <>
+      <path d="M33 10.500A18 18 0 1 0 39 18M28.500 17.500A10 10 0 1 0 32 23M22 27l17-17M39 10V3l-6 6v7h7l6-6z" />
+      <circle cx="22" cy="27" r="2.500" />
+    </>
+  ),
+}
+
+export function LineIcon({ name }: { name: IconName | keyof typeof aboutIcons }) {
   return (
-    <svg className="value-icon" viewBox="0 0 48 48" aria-hidden="true">
-      {icons[name]}
+    <svg className="line-icon" viewBox="0 0 48 48" aria-hidden="true">
+      {name in aboutIcons ? aboutIcons[name as keyof typeof aboutIcons] : icons[name as IconName]}
     </svg>
   )
 }
@@ -88,6 +84,9 @@ const paths = {
   youtube: 'M5 5.500h14a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3zM10 9v6l5-3z',
   facebook: 'M14 21v-8h3l.500-3.500H14V7.500c0-1 .500-2 2-2h1.500V2.600C17 2.500 16 2.400 15 2.400c-2.700 0-4.500 1.600-4.500 4.600v2.500h-3V13h3v8z',
   arrow: 'M4 12h15M13 6l6 6-6 6',
+  chevron: 'M9 4l8 8-8 8',
+  globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c6 5 6 13 0 18-6-5-6-13 0-18z',
+  person: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-5 3.500-7 8-7s8 2 8 7',
   play: 'M8 5v14l11-7z',
   pause: 'M8 5v14M16 5v14',
   sound: 'M4 9v6h4l5 4V5L8 9zM16 9c1.500 1.500 1.500 4.500 0 6M18.500 6.500c3 3 3 8 0 11',
@@ -117,48 +116,45 @@ function Palm({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   )
 }
 
-function Minaret({ x }: { x: number }) {
+/** Left of the admissions banner: a sandstone arcade in evening light. */
+export function Arcade() {
   return (
-    <path
-      transform={`translate(${x} 0)`}
-      d="M-9 250V120h-4v-7h4V74h-3v-6h3c0-14 5-24 9-36 4 12 9 22 9 36h3v6h-3v39h4v7h-4v130z"
-    />
+    <svg className="banner-art arcade-art" viewBox="0 0 420 320" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
+      <path fill="#d8b67c" d="M0 60h250l70 46v194H0z" />
+      <path fill="#e9cfa0" d="M0 60h250v240H0z" />
+      <path fill="#c79f5f" d="M0 48h256v14H0zM0 88h250v5H0zM250 62l74 48v-9l-68-53zM0 292h330v10H0z" />
+      {[14, 98, 182].map((x) => (
+        <g key={x} transform={`translate(${x} 0)`}>
+          <path fill="#c79f5f" d="M-5 292V170C-5 138 14 124 27 108 40 124 59 138 59 170v122z" />
+          <path fill="#0f4a41" d="M2 292V172C2 144 16 132 27 119 38 132 52 144 52 172v120z" />
+          <path fill="#e0b558" opacity=".85" d="M20 200c0-8 3-11 7-16 4 5 7 8 7 16v18H20z" />
+          <path stroke="#c79f5f" strokeWidth="2" d="M27 119v65M2 236h50" fill="none" />
+        </g>
+      ))}
+      <path fill="#0f4a41" d="M268 292V190c0-18 7-26 14-32 6 8 12 16 12 34v100zM302 292v-92c0-14 5-20 9-25 5 6 9 14 9 28v89z" />
+      <g fill="#0b6b45"><Palm x={352} y={302} s={1.15} /><Palm x={392} y={302} s={0.75} /></g>
+    </svg>
   )
 }
 
-/** Sharjah at dusk: mosque, wind towers, palms, a dhow, and the flag in its true 2:1 shape. */
+/** Right of the admissions banner: a hazy Emirates skyline behind a Sharjah mosque. */
 export function Skyline() {
   return (
-    <svg className="skyline" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path className="sky-far" d="M0 232c150-50 310-20 470-38s280-60 450-30 330 20 520-10v146H0z" />
-      <g className="sky-main">
-        <Minaret x={590} />
-        <Minaret x={850} />
-        <path d="M620 250v-72h40c0-34 34-48 60-84 26 36 60 50 60 84h40v72z" />
-        <path d="M718 96V74h4v22z" />
-        <path d="M724 56a11 11 0 1 0 4 16 9 9 0 1 1-4-16z" />
-        <path d="M624 180c0-16 12-20 20-34 8 14 20 18 20 34zM776 180c0-16 12-20 20-34 8 14 20 18 20 34z" />
-        <path d="M250 260V128h-5v-8h66v8h-5v46h70v86zM960 260v-76h84v-42h-5v-7h56v7h-5v118z" />
-        <path d="M0 252c120-26 230-14 340-8s240 6 380 0 260-14 400-6 220 10 320-4v66H0z" />
-        <Palm x={170} y={250} s={1.05} />
-        <Palm x={212} y={252} s={0.75} />
-        <Palm x={440} y={250} s={0.9} />
-        <Palm x={1150} y={248} s={0.8} />
-        <Palm x={1330} y={246} s={1.1} />
-        <Palm x={1385} y={246} s={0.8} />
+    <svg className="banner-art skyline-art" viewBox="0 0 720 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+      <g fill="#b9c9c0" opacity=".75">
+        <path d="M40 302V214h26v-18h20v106zM96 302v-70h30v70zM134 302V184l16-14 16 14v118zM176 302v-92h24v92zM430 302V196h22v-20h16v126zM478 302v-84h30v84zM516 302V170l14-16 14 16v132zM556 302v-74h34v74zM600 302V202h24v-14h18v114zM650 302v-64h40v64z" />
       </g>
-      <g className="sky-light">
-        <path d="M706 250v-36c0-10 8-14 14-22 6 8 14 12 14 22v36zM646 250v-26c0-7 5-9 9-14 4 5 9 7 9 14v26zM776 250v-26c0-7 5-9 9-14 4 5 9 7 9 14v26z" />
-        <path d="M257 136h8v26h-8zM271 136h8v26h-8zM285 136h8v26h-8zM1052 150h7v22h-7zM1066 150h7v22h-7zM1080 150h7v22h-7z" />
+      <path fill="#8fa99d" d="M300 302v-64h6v-44h6v-44h6v-42h5V60h3l3-52 3 52h3v48h5v42h6v44h6v44h6v64z" />
+      <g fill="#0f5a48">
+        <path d="M420 302V150h-4v-6h4v-38h-3v-5h3c0-13 4-21 7-31 3 10 7 18 7 31h3v5h-3v38h4v6h-4v152zM602 302V150h-4v-6h4v-38h-3v-5h3c0-13 4-21 7-31 3 10 7 18 7 31h3v5h-3v38h4v6h-4v152z" />
+        <path d="M444 302v-72h30c0-34 24-48 44-78 20 30 44 44 44 78h30v72z" />
+        <path d="M516 152v-16h3v16z" />
+        <path d="M448 232c0-15 10-19 16-31 7 12 16 16 16 31zM556 232c0-15 9-19 16-31 6 12 16 16 16 31z" />
+        <Palm x={392} y={304} s={0.9} /><Palm x={650} y={304} s={1.2} /><Palm x={694} y={304} s={0.85} />
       </g>
-      <g transform="translate(880 0)">
-        <path className="sky-main" d="M0 250V30h5v220z" />
-        <circle className="sky-light" cx="2.5" cy="27" r="4" />
-        <path fill="#fff" d="M5 36h112v56H5z" />
-        <path fill="#00843d" d="M5 36h112v18.67H5z" />
-        <path fill="#111" d="M5 73.33h112V92H5z" />
-        <path fill="#c8102e" d="M5 36h28v56H5z" />
-      </g>
+      <path fill="#0f5a48" d="M520 122a9 9 0 1 0 4 13 7.500 7.500 0 1 1-4-13z" />
+      <path fill="#f5d48a" d="M508 302v-34c0-9 5-12 10-19 5 7 10 10 10 19v34zM466 302v-24c0-6 3-8 7-13 4 5 7 7 7 13v24zM556 302v-24c0-6 3-8 7-13 4 5 7 7 7 13v24z" />
+      <path fill="#d8b67c" d="M0 320c150-24 420-32 720-20v20z" />
     </svg>
   )
 }

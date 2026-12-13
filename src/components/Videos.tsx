@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { videoIntro, videoUi, videos } from '../content'
 import { useLang } from '../lang'
 import { loadYouTube, YTState, type YTPlayer } from '../youtube'
-import { Icon, Lantern } from './Art'
+import { Icon } from './Art'
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 const still = (id: string, size = 'maxresdefault') => `https://i.ytimg.com/vi/${id}/${size}.jpg`
@@ -145,8 +145,8 @@ export function Videos() {
   return (
     <section id="videos" className="videos">
       <div className="wrap">
-        <h2>{t(videoIntro.title)}</h2>
         <div className="cinema">
+          <h2>{t(videoIntro.title)}</h2>
           <div ref={frame} className={full ? 'player full' : 'player'}>
             <div className="screen">
               <div ref={mount} className="yt" aria-hidden="true" />
@@ -197,13 +197,14 @@ export function Videos() {
               <button aria-label={t(full ? videoUi.exitFull : videoUi.full)} onClick={toggleFull}><Icon name={full ? 'shrink' : 'expand'} /></button>
             </div>
           </div>
+          <h3 className="playlist-title">{t(videoIntro.more)}</h3>
           <ul className="playlist">
             {videos.map((item, i) => (
               <li key={item.id}>
                 <button className={i === index ? 'on' : ''} aria-current={i === index} onClick={() => choose(i)}>
                   <img src={still(item.id, 'mqdefault')} alt="" loading="lazy" width="320" height="180" />
                   <span>{t(item.title)}</span>
-                  <Lantern />
+                  <Icon name="arrow" />
                 </button>
               </li>
             ))}

@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { galleryIntro, links, photos, ui } from '../content'
 import { useLang } from '../lang'
-import { ArchLine, Icon } from './Art'
+import { Icon } from './Art'
 
 export function Gallery() {
   const { lang, t } = useLang()
@@ -9,61 +9,37 @@ export function Gallery() {
   const dialog = useRef<HTMLDialogElement>(null)
   const [shown, setShown] = useState(0)
 
-  // Shutters open the first time each window scrolls into view.
-  useEffect(() => {
-    const seen = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return
-          entry.target.classList.add('opened')
-          seen.unobserve(entry.target)
-        }),
-      { threshold: 0.35 },
-    )
-    strip.current!.querySelectorAll('li').forEach((li) => seen.observe(li))
-    return () => seen.disconnect()
-  }, [])
-
   const ahead = lang === 'ar' ? -1 : 1
-  const scroll = (by: number) => strip.current!.scrollBy({ left: by * ahead * strip.current!.clientWidth * 0.7, behavior: 'smooth' })
+  const scroll = (by: number) => strip.current!.scrollBy({ left: by * ahead * strip.current!.clientWidth * 0.75, behavior: 'smooth' })
   const turn = (by: number) => setShown((shown + by + photos.length) % photos.length)
 
   return (
     <section id="gallery" className="gallery">
-      <div className="wrap gallery-head">
-        <div>
-          <h2>{t(galleryIntro.title)}</h2>
-          <p>{t(galleryIntro.body)}</p>
-        </div>
-        <div className="gallery-nav">
-          <button className="round flip" aria-label={t(ui.previous)} onClick={() => scroll(-1)}><Icon name="arrow" /></button>
-          <button className="round" aria-label={t(ui.next)} onClick={() => scroll(1)}><Icon name="arrow" /></button>
-        </div>
-      </div>
-      <ul className="arcade" ref={strip}>
-        {photos.map((photo, i) => (
-          <li key={photo.src}>
-            <button
-              className="window"
-              aria-label={`${t(ui.opens)}: ${t(photo.caption)}`}
-              onClick={() => {
-                setShown(i)
-                dialog.current!.showModal()
-              }}
-            >
-              <span className="window-view">
-                <img src={photo.src} alt="" loading="lazy" style={{ objectPosition: photo.focus }} />
-                <span className="shutter start" />
-                <span className="shutter end" />
-              </span>
-              <ArchLine />
-            </button>
-            <p>{t(photo.caption)}</p>
-          </li>
-        ))}
-      </ul>
       <div className="wrap">
-        <a className="text-link" href={links.albums}>{t(galleryIntro.all)} <Icon name="arrow" /></a>
+        <div className="gallery-head">
+          <h2>{t(galleryIntro.title)}</h2>
+          <a className="text-link" href={links.albums}>{t(galleryIntro.all)} <Icon name="arrow" /></a>
+        </div>
+        <div className="strip-frame">
+          <button className="strip-arrow flip" aria-label={t(ui.previous)} onClick={() => scroll(-1)}><Icon name="chevron" /></button>
+          <ul className="strip" ref={strip}>
+            {photos.map((photo, i) => (
+              <li key={photo.src}>
+                <button
+                  aria-label={`${t(ui.opens)}: ${t(photo.caption)}`}
+                  onClick={() => {
+                    setShown(i)
+                    dialog.current!.showModal()
+                  }}
+                >
+                  <img src={photo.src} alt="" loading="lazy" style={{ objectPosition: photo.focus }} />
+                  <span>{t(photo.caption)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <button className="strip-arrow" aria-label={t(ui.next)} onClick={() => scroll(1)}><Icon name="chevron" /></button>
+        </div>
       </div>
 
       <dialog
