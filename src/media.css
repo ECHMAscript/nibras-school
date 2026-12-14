@@ -172,6 +172,8 @@ button.glass:hover { background: #0a3a33e6; border-color: var(--gold-light); }
 .invite { display: flex; flex-direction: column; align-items: start; justify-content: center; gap: 8px; padding: 20px 28px; border-radius: 16px; background: var(--green) var(--lattice) center / 60px; background-blend-mode: soft-light; color: #fff; }
 .invite h3 { font: 700 1.6rem/1.25 var(--display); }
 .invite .btn { margin-top: 8px; }
+
+.credit { margin-top: 18px; font-size: .92rem; color: var(--muted); }
 /* Photos rise into place as they scroll into view. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {

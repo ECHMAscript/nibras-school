@@ -3,12 +3,12 @@
 export type Lang = 'en' | 'ar'
 export type Text = Record<Lang, string>
 
-// Photos are served from the school's current website. Move them into the project
-// before that website is switched off.
 const SCHOOL = 'https://www.nibrasimansch.com'
-const PHOTOS: string = import.meta.env.VITE_PHOTO_BASE ?? `${SCHOOL}/uploads`
-const gallery = (file: string) => `${PHOTOS}/gallery/${file}.jpg`
-const post = (file: string) => `${PHOTOS}/posts/${file}.jpg`
+
+// Stand-in photos from Unsplash, free to use, until the school's own arrive.
+// None of them show Nibras students, so captions must not suggest they do.
+const stock = (id: string, width = 1100) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=max&q=75&w=${width}`
 
 export const links = {
   register: `${SCHOOL}/register`,
@@ -79,9 +79,9 @@ export const slides: Slide[] = [
       en: 'An American-curriculum school in Al Azra, Sharjah, nurturing knowledgeable and ethical learners in the spirit of the UAE.',
       ar: 'مدرسة بمنهاج أمريكي في العزرة بالشارقة، تُنشئ متعلمين ذوي علم وخُلق بروح الإمارات.',
     },
-    image: gallery('1c0137a9edf67d5f55cafd91e7486151'),
-    alt: { en: 'Young students holding Ramadan lanterns in the school courtyard', ar: 'أطفال يحملون فوانيس رمضان في ساحة المدرسة' },
-    focus: '50% 4%',
+    image: stock('1713071088166-9fd3a06d65b8', 1600),
+    alt: { en: 'A father and son in traditional Gulf dress', ar: 'أب وابنه بالزي الخليجي التقليدي' },
+    focus: '50% 27%',
   },
   {
     title: { en: 'Proud of our Emirates, educating for tomorrow', ar: 'فخورون بإماراتنا، نعلّم لأجل الغد' },
@@ -89,29 +89,29 @@ export const slides: Slide[] = [
       en: 'On Flag Day and National Day our courtyard fills with poetry, traditional dress and love for the Union.',
       ar: 'في يوم العلم واليوم الوطني تمتلئ ساحة مدرستنا بالشعر والزي التراثي وحب الاتحاد.',
     },
-    image: 'https://i.ytimg.com/vi/KVaNW7RfDNA/maxresdefault.jpg',
-    alt: { en: 'Students in Emirati dress carrying the UAE flag on National Day', ar: 'طلاب بالزي الإماراتي يحملون علم الدولة في اليوم الوطني' },
-    focus: '50% 30%',
+    image: stock('1720722023447-b00d085369d6', 1600),
+    alt: { en: 'A man in a kandura carrying the UAE flag across the desert', ar: 'رجل بالكندورة يحمل علم الإمارات في الصحراء' },
+    focus: '50% 48%',
   },
   {
     title: { en: 'Faith and knowledge, side by side', ar: 'الإيمان والعلم جنبًا إلى جنب' },
     body: {
-      en: 'Each year we honour the students who take part in our Holy Quran competition.',
-      ar: 'نكرّم كل عام طلابنا المشاركين في مسابقة القرآن الكريم.',
+      en: 'Islamic values guide how we teach, from the Holy Quran to the science lab.',
+      ar: 'القيم الإسلامية تهدي تعليمنا، من القرآن الكريم إلى مختبر العلوم.',
     },
-    image: gallery('d0cf64627456acf907d5d763f9cc023d'),
-    alt: { en: 'Students on stage at the Holy Quran competition ceremony', ar: 'طالبات على المسرح في حفل مسابقة القرآن الكريم' },
-    focus: '50% 40%',
+    image: stock('1629273229664-11fabc0becc0', 1600),
+    alt: { en: 'Boys reading the Quran together', ar: 'أولاد يقرؤون القرآن معًا' },
+    focus: '50% 50%',
   },
   {
     title: { en: 'Rooted in heritage, sailing ahead', ar: 'جذورنا تراث، ووجهتنا المستقبل' },
     body: {
-      en: 'On their trip to Sharjah Aquarium, our kindergarten children stood beside the wooden dhows that once carried this coast to the world.',
-      ar: 'في رحلتهم إلى مربى الشارقة للأحياء المائية، وقف أطفال الروضة بجانب السفن الخشبية التي حملت أهل هذا الساحل إلى العالم.',
+      en: 'Wooden dhows once carried this coast to the world. Knowledge will carry our students even further.',
+      ar: 'حملت السفن الخشبية أهل هذا الساحل إلى العالم، وسيحمل العلم طلابنا إلى أبعد من ذلك.',
     },
-    image: gallery('5cea10a6fdff4a2ff5c4157b34259432'),
-    alt: { en: 'Kindergarten children in front of a traditional wooden dhow', ar: 'أطفال الروضة أمام سفينة خشبية تقليدية' },
-    focus: '50% 78%',
+    image: stock('1615399144021-822ba908c6f3', 1600),
+    alt: { en: 'A wooden boat sailing past desert mountains', ar: 'سفينة خشبية تبحر أمام جبال صحراوية' },
+    focus: '60% 55%',
   },
 ]
 
@@ -168,28 +168,28 @@ export const values: { icon: IconName; title: Text; body: Text }[] = [
 ]
 
 export const features: { title: Text; image: string; focus: string; href: string }[] = [
-  { title: { en: 'Academic Excellence', ar: 'التميز الأكاديمي' }, image: post('425a2480b0d484e262f373a9fd3466ec'), focus: '50% 25%', href: links.curriculum },
-  { title: { en: 'UAE Identity and Values', ar: 'الهوية والقيم الإماراتية' }, image: gallery('73f8ed741818b01c3643c790bc59a1a8'), focus: '50% 55%', href: '#videos' },
-  { title: { en: 'Innovation and Skills', ar: 'الابتكار والمهارات' }, image: post('97f6e40fcaa9c24a233f712ede18714c'), focus: '50% 30%', href: galleryHref },
+  { title: { en: 'Academic Excellence', ar: 'التميز الأكاديمي' }, image: stock('1759922378123-a1f4f1e39bae'), focus: '50% 60%', href: links.curriculum },
+  { title: { en: 'UAE Identity and Values', ar: 'الهوية والقيم الإماراتية' }, image: stock('1713668834451-d47330647707'), focus: '50% 45%', href: '#videos' },
+  { title: { en: 'Innovation and Skills', ar: 'الابتكار والمهارات' }, image: stock('1743677077216-00a458eff9e0'), focus: '50% 45%', href: galleryHref },
 ]
 
 export const galleryIntro = {
   title: { en: 'School Life', ar: 'الحياة المدرسية' },
   body: {
-    en: 'Turn the dial to explore a year at Nibras, from Ramadan mornings to the science lab.',
-    ar: 'أدر القرص لتستكشف عامًا في نبراس، من صباحات رمضان إلى مختبر العلوم.',
+    en: 'Turn the dial to explore the world our students are growing up in: faith, learning and the Emirates.',
+    ar: 'أدر القرص لتستكشف العالم الذي ينشأ فيه طلابنا: الإيمان والعلم والإمارات.',
   },
   open: { en: 'Open the full gallery', ar: 'افتح المعرض كاملًا' },
 } satisfies Record<string, Text>
 
-export type Topic = 'celebrations' | 'faith' | 'learning' | 'trips'
+export type Topic = 'heritage' | 'faith' | 'learning' | 'emirates'
 
 export const topics: { id: Topic | 'all'; label: Text }[] = [
   { id: 'all', label: { en: 'All photos', ar: 'كل الصور' } },
-  { id: 'celebrations', label: { en: 'Celebrations', ar: 'الاحتفالات' } },
+  { id: 'heritage', label: { en: 'Heritage', ar: 'التراث' } },
   { id: 'faith', label: { en: 'Faith', ar: 'الإيمان' } },
   { id: 'learning', label: { en: 'Learning', ar: 'التعلّم' } },
-  { id: 'trips', label: { en: 'Trips', ar: 'الرحلات' } },
+  { id: 'emirates', label: { en: 'The Emirates', ar: 'الإمارات' } },
 ]
 
 export interface PhotoItem {
@@ -204,36 +204,40 @@ export interface PhotoItem {
 }
 
 export const photos: PhotoItem[] = [
-  { src: gallery('e3978992b575df33674648573d4ed9bb'), caption: { en: 'Ramadan at school', ar: 'رمضان في المدرسة' }, topic: 'faith', focus: '50% 25%', size: 'tall', dial: true },
-  { src: gallery('5bdde7cab0742834677c6af9a5289f93'), caption: { en: 'Global Day 2025', ar: 'اليوم العالمي 2025' }, topic: 'celebrations', focus: '50% 50%', size: 'wide', dial: true },
-  { src: post('425a2480b0d484e262f373a9fd3466ec'), caption: { en: 'Science experiments', ar: 'تجارب العلوم' }, topic: 'learning', focus: '55% 30%', dial: true },
-  { src: gallery('5cea10a6fdff4a2ff5c4157b34259432'), caption: { en: 'Beside a wooden dhow', ar: 'بجانب سفينة خشبية' }, topic: 'trips', focus: '50% 65%', size: 'big', dial: true },
-  { src: gallery('d0cf64627456acf907d5d763f9cc023d'), caption: { en: 'Holy Quran competition ceremony', ar: 'حفل مسابقة القرآن الكريم' }, topic: 'faith', focus: '62% 50%', size: 'wide', dial: true },
-  { src: gallery('7c1ee1d560644dbc7ae981c5737c19b0'), caption: { en: 'Inside a giant bubble', ar: 'داخل فقاعة عملاقة' }, topic: 'trips', focus: '50% 45%', size: 'tall', dial: true },
-  { src: post('97f6e40fcaa9c24a233f712ede18714c'), caption: { en: 'Our Green City model', ar: 'نموذج مدينتنا الخضراء' }, topic: 'learning', focus: '55% 35%', size: 'wide', dial: true },
-  { src: post('e4ff4d4259d6fcfb0cd765f4c506af4d'), caption: { en: 'KG2 graduation', ar: 'تخريج الروضة الثانية' }, topic: 'celebrations', focus: '55% 60%', dial: true },
-  { src: gallery('a66a96dd87845108619187be6390ca80'), caption: { en: 'Ramadan morning in the courtyard', ar: 'صباح رمضاني في الساحة' }, topic: 'faith', focus: '50% 40%' },
-  { src: gallery('9d1c63f1530d20cd52ddade12133f55f'), caption: { en: 'Dressed for Ramadan', ar: 'بأزياء رمضان' }, topic: 'faith', focus: '50% 60%', size: 'wide' },
-  { src: gallery('f3063f1bc6b45bb42792edc861f9655f'), caption: { en: 'Sharjah Aquarium', ar: 'مربى الشارقة للأحياء المائية' }, topic: 'trips', focus: '50% 75%' },
-  { src: gallery('2a5536363e6ba2ecac80966549fee3ed'), caption: { en: 'Carrying the lantern', ar: 'حاملة الفانوس' }, topic: 'faith', focus: '50% 40%', size: 'tall' },
-  { src: gallery('73f8ed741818b01c3643c790bc59a1a8'), caption: { en: 'Learning our heritage', ar: 'نتعلّم تراثنا' }, topic: 'trips', focus: '50% 55%' },
-  { src: gallery('f4745bd02d622b5a7c9b6d64d57f5632'), caption: { en: 'Friends on Global Day', ar: 'صديقات في اليوم العالمي' }, topic: 'celebrations', focus: '50% 40%' },
-  { src: gallery('1b4b4131d01ffd6839b39160336e90f0'), caption: { en: 'Together in the courtyard', ar: 'معًا في ساحة المدرسة' }, topic: 'celebrations', focus: '50% 60%', size: 'wide' },
-  { src: gallery('ac5d22eb859834ee369de86e2cfad52f'), caption: { en: 'Quran competition students', ar: 'طلاب مسابقة القرآن الكريم' }, topic: 'faith', focus: '50% 55%' },
-  { src: gallery('bef516ed70b123b9cd9e7edc5759b976'), caption: { en: 'Tracing the old sea routes', ar: 'نتتبع طرق البحر القديمة' }, topic: 'trips', focus: '50% 60%' },
-  { src: gallery('0891c224b1e217bda80cb1f1895d4534'), caption: { en: 'Certificates for our stars', ar: 'شهادات لنجومنا' }, topic: 'celebrations', focus: '50% 60%', size: 'wide' },
+  { src: stock('1621878166843-d060a5ff51ea'), caption: { en: 'Dressed in tradition', ar: 'بالزي التقليدي' }, topic: 'heritage', focus: '50% 25%', size: 'tall', dial: true },
+  { src: stock('1743677077216-00a458eff9e0'), caption: { en: 'Meeting the future', ar: 'لقاء مع المستقبل' }, topic: 'learning', focus: '50% 40%', size: 'wide', dial: true },
+  { src: stock('1765878108610-1797ff4d5fef'), caption: { en: 'A Ramadan lantern', ar: 'فانوس رمضان' }, topic: 'faith', focus: '50% 60%', dial: true },
+  { src: stock('1720722023447-b00d085369d6'), caption: { en: 'Pride in the Union', ar: 'الفخر بالاتحاد' }, topic: 'emirates', focus: '60% 50%', size: 'big', dial: true },
+  { src: stock('1629273229664-11fabc0becc0'), caption: { en: 'Reading the Quran', ar: 'قراءة القرآن الكريم' }, topic: 'faith', focus: '45% 50%', size: 'wide', dial: true },
+  { src: stock('1707057919783-8d7263383864'), caption: { en: 'White stone and palms', ar: 'حجر أبيض ونخيل' }, topic: 'emirates', focus: '50% 40%', size: 'tall', dial: true },
+  { src: stock('1666281134747-caa676fc2201'), caption: { en: 'Learning side by side', ar: 'نتعلّم معًا' }, topic: 'learning', focus: '50% 45%', size: 'wide', dial: true },
+  { src: stock('1615399144021-822ba908c6f3'), caption: { en: 'Wooden boat at sea', ar: 'سفينة خشبية في البحر' }, topic: 'heritage', focus: '72% 60%', dial: true },
+  { src: stock('1633828763399-e29f1cd3f4c1'), caption: { en: 'Young scientist', ar: 'عالمة صغيرة' }, topic: 'learning', focus: '50% 35%' },
+  { src: stock('1778067217860-971b430b84c6'), caption: { en: 'Mosque by night', ar: 'مسجد في الليل' }, topic: 'faith', focus: '50% 55%', size: 'wide' },
+  { src: stock('1644461561575-646221bef671'), caption: { en: 'The Holy Quran', ar: 'القرآن الكريم' }, topic: 'faith', focus: '55% 50%' },
+  { src: stock('1707745736009-21c1af000560'), caption: { en: 'Ramadan smiles', ar: 'ابتسامات رمضان' }, topic: 'faith', focus: '50% 35%', size: 'tall' },
+  { src: stock('1737228813532-9cd720824ba7'), caption: { en: 'Built to explore', ar: 'صُنع ليستكشف' }, topic: 'learning', focus: '50% 50%' },
+  { src: stock('1713072048185-fc0a44cd3eb4'), caption: { en: 'From father to son', ar: 'من الأب إلى الابن' }, topic: 'heritage', focus: '50% 30%' },
+  { src: stock('1687754715959-41fed2161528'), caption: { en: 'Museum of the Future, Dubai', ar: 'متحف المستقبل، دبي' }, topic: 'emirates', focus: '50% 50%', size: 'wide' },
+  { src: stock('1646229227468-ba6eb534d368'), caption: { en: 'Arabic calligraphy', ar: 'الخط العربي' }, topic: 'heritage', focus: '50% 50%' },
+  { src: stock('1713668834451-d47330647707'), caption: { en: 'Flag above the palms', ar: 'العلم فوق النخيل' }, topic: 'emirates', focus: '50% 40%' },
+  { src: stock('1629273229214-d96be4552b9a'), caption: { en: 'A circle of learning', ar: 'حلقة علم' }, topic: 'faith', focus: '50% 45%', size: 'wide' },
 ]
+
+export const galleryCover = stock('1771148886150-fe1784951a68', 1200)
 
 export const galleryPage = {
   title: { en: 'Gallery', ar: 'معرض نبراس' },
   body: {
-    en: 'Our celebrations, classrooms and trips around the Emirates, in films and photographs.',
-    ar: 'احتفالاتنا وفصولنا ورحلاتنا في أنحاء الإمارات، بالفيديو والصور.',
+    en: 'The faith, learning and heritage that shape life at Nibras, in films and photographs.',
+    ar: 'الإيمان والعلم والتراث الذي يشكّل الحياة في نبراس، بالفيديو والصور.',
   },
   watch: { en: 'Watch the videos', ar: 'شاهد الفيديو' },
   browse: { en: 'Browse the photos', ar: 'تصفح الصور' },
   photos: { en: 'Photographs', ar: 'الصور' },
   filter: { en: 'Filter photos', ar: 'تصفية الصور' },
+  cover: { en: 'Colourful metal lanterns glowing in a market', ar: 'فوانيس معدنية ملونة مضيئة في سوق' },
+  credit: { en: 'Illustrative photos from Unsplash.', ar: 'صور توضيحية من Unsplash.' },
   inviteTitle: { en: 'Come and see for yourself', ar: 'تعالوا وشاهدوا بأنفسكم' },
   inviteBody: { en: 'The best view of Nibras is from inside it.', ar: 'أجمل مشهد لنبراس هو من داخلها.' },
 } satisfies Record<string, Text>

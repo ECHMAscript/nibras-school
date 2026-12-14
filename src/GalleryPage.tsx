@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { galleryPage, links, photos, topics, ui, type Topic } from './content'
+import { galleryCover, galleryPage, links, photos, topics, ui, type Topic } from './content'
 import { useLang } from './lang'
 import { Icon, Rosette } from './components/Art'
 import { Lightbox } from './components/Lightbox'
@@ -21,11 +21,10 @@ export function GalleryPage() {
 
 function Opening() {
   const { t } = useLang()
-  const cover = photos[1]
   return (
     <section className="opening">
       <div className="opening-block"><Rosette /></div>
-      <Photo className="opening-photo" src={cover.src} alt={t(cover.caption)} style={{ objectPosition: '50% 45%' }} />
+      <Photo className="opening-photo" src={galleryCover} alt={t(galleryPage.cover)} style={{ objectPosition: '50% 50%' }} />
       <div className="wrap opening-copy">
         <h1>{t(galleryPage.title)}</h1>
         <div>
@@ -72,6 +71,7 @@ function Photographs() {
             <a className="btn btn-gold" href={links.map}>{t(ui.visitSchool)} <Icon name="arrow" /></a>
           </li>
         </ul>
+        <p className="credit">{t(galleryPage.credit)}</p>
       </div>
       <Lightbox photos={list} shown={shown} onShow={setShown} />
     </section>

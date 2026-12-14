@@ -13,4 +13,4 @@ npm run dev
 
 The gallery is a separate page, at `gallery/index.html`.
 
-Photos currently load from the school's existing website. Copy them into this project before that site is switched off. Set `VITE_PHOTO_BASE` to load them from another place.
+Photos are stand-ins from Unsplash until the school's own are added. They do not show Nibras students, so keep captions general.
