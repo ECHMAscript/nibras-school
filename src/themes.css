@@ -48,7 +48,11 @@
   --haze-deep: #8fa99d;
 }
 
-/* Dark blue, light blue and gold: the colours of the logo. */
+/*
+ * Dark blue takes the place of green, and light blue is a small accent.
+ * Everything not listed here (white navbar, flag ribbons, gold icons, red
+ * accents) is shared with the block above.
+ */
 [data-theme='blue'] {
   --sky: #77b5df;
   --brand: #0a2a48;
@@ -59,43 +63,30 @@
   --shade: 6 29 53;
   --shade-deep: 3 15 29;
   --glow: #1d5c92;
-  --accent: #1f6fa8;
-  --rule: #77b5df;
-  --main: #e0b558;
-  --main-ink: #061d35;
-  --main-hover: #f1cd7e;
   --ink: #10202f;
   --muted: #475a6c;
-  --soft: #cfe3f2;
-  --soft-2: #a5c8e1;
-  --ring: #77b5df;
-  --stone: #e9f3fa;
-  --line: #d3e2ed;
-  --button-line: #77b5df;
+  --soft: #d5e0ea;
+  --soft-2: #b3c6d6;
+  --stone: #eef5fa;
+  --line: #d8e2ea;
 
-  --head: #0a2a48;
-  --head-ink: #fff;
-  --head-brand: #fff;
-  --head-line: #ffffff33;
-  --head-hover: #77b5df;
-  --visit-line: #e0b558;
+  --head-ink: #10202f;
+  --head-brand: #0a2a48;
+  --head-line: #d8e2ea;
+  --visit-line: #0a2a48;
 
-  --ribbon-1: #1b5285;
-  --ribbon-2: #77b5df;
-  --ribbon-3: #0a2a48;
-  --banner: linear-gradient(#b9dcf2, #e6f2f9 55%, #fbeed2 90%);
-  --banner-title: #0a2a48;
-  --palm: #1b5285;
   --mosque: #123d66;
-  --haze: #a9cde6;
-  --haze-deep: #77a9cd;
-}
+  --haze: #b5d3e8;
+  --haze-deep: #8ab6d6;
+  --banner: linear-gradient(#d3e8f5, #fbeed2 78%, #ecd3a0);
 
-/* Where the blue theme uses the light blue more freely than a colour swap would. */
-[data-theme='blue'] .about > .wrap > div + div .line-icon { color: var(--gold); }
-[data-theme='blue'] .values-grid li { border-color: rgb(119 181 223 / 45%); }
+  /* Light blue accents */
+  --rule: var(--sky);
+  --ring: var(--sky);
+  --button-line: var(--sky);
+}
 [data-theme='blue'] .values-grid li:hover { border-color: var(--sky); }
-[data-theme='blue'] .values-grid li:nth-child(even) .line-icon { color: var(--sky); }
 [data-theme='blue'] .opening-block .rosette { stroke: var(--sky); }
-[data-theme='blue'] .star::before { background: var(--sky); }
-[data-theme='blue'] .star.lit::before { background: var(--gold-light); }
+/* The carousel stars stay green and gold. */
+[data-theme='blue'] .star:not(.lit)::before { background: #6fb795; }
+[data-theme='blue'] .star:not(.lit):hover::before { background: #a4dcc2; }

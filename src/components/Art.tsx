@@ -21,7 +21,7 @@ export function Rosette({ className = '' }: { className?: string }) {
 export function Ribbon() {
   return (
     <svg className="ribbon" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="#fff" d="M0 84C280 176 560 148 840 88S1260 22 1440 40V181H0z" />
+      <path fill="#fff" d="M0 58C270 158 560 128 830 68S1250 0 1440 14V181H0z" />
       <path fill="#c9a04a" d="M0 52C270 152 560 122 830 62S1250-6 1440 8V14C1250 0 1100 8 830 68S270 158 0 58z" />
       <path fill="var(--ribbon-1)" d="M0 58C270 158 560 128 830 68 950 41 1050 24 1150 18 1060 36 960 62 840 92 560 160 280 188 0 100z" />
       <path fill="var(--ribbon-2)" d="M985 38C1150 6 1300 2 1440 14V66C1290 34 1140 26 985 38z" />
