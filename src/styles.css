@@ -13,6 +13,7 @@
   --display: 'Source Serif 4 Variable', Georgia, serif;
   --body: 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif;
   --header: 124px;
+  --ribbon: clamp(90px, 12vw, 175px);
   --ahead: 1;
   --star: polygon(50% 0, 64% 15%, 85% 15%, 85% 36%, 100% 50%, 85% 64%, 85% 85%, 64% 85%, 50% 100%, 36% 85%, 15% 85%, 15% 64%, 0 50%, 15% 36%, 15% 15%, 36% 15%);
   /* Khatam lattice: eight-point stars joined at their tips. */
@@ -53,6 +54,8 @@ h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; text-wrap: balance
 .btn-line { border: 1.5px solid #fff; color: #fff; background: #06282366; }
 .btn-line:hover { background: #fff; color: var(--green); }
 .btn-white { background: #fff; color: var(--green); border: 1.5px solid #d8c18c; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-green:hover { background: #146053; }
 .btn-white:hover { border-color: var(--green); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .text-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; text-decoration: none; color: var(--green); }
@@ -99,18 +102,18 @@ h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; text-wrap: balance
 .slide-photo { position: absolute; inset-block: 0; inset-inline-end: 0; width: 74%; height: 100%; object-fit: cover; mask-image: linear-gradient(to right, transparent 2%, #0005 22%, #000 46%); }
 [dir='rtl'] .slide-photo { mask-image: linear-gradient(to left, transparent 2%, #0005 22%, #000 46%); }
 .slide .rosette { width: 250px; height: 250px; top: -60px; inset-inline-start: -125px; opacity: .7; }
-.slide-copy { position: relative; display: flex; flex-direction: column; align-items: start; justify-content: center; gap: 20px; padding-block: 40px 215px; }
+.slide-copy { position: relative; display: flex; flex-direction: column; align-items: start; justify-content: center; gap: 20px; padding-block: 40px calc(var(--ribbon) + 88px); }
 .slide-copy > * { max-width: min(470px, 42%); }
 .slide-copy .actions { max-width: none; }
 .slide-copy :is(h1, h2) { font-size: clamp(2.3rem, 4.1vw, 3.5rem); line-height: 1.1; }
 [lang='ar'] .slide-copy :is(h1, h2) { line-height: 1.4; }
 .slide-copy :is(h1, h2)::after { content: ''; display: block; width: 72px; height: 4px; margin-top: 20px; background: #d8203c; }
 .slide-copy p { font-size: 1.1rem; text-shadow: 0 1px 8px #062823; }
-.ribbon { position: absolute; inset-inline: 0; bottom: -1px; z-index: 4; width: 100%; height: clamp(90px, 12vw, 175px); pointer-events: none; animation: unfurl 1.6s cubic-bezier(.3, 0, .2, 1) both; }
+.ribbon { position: absolute; inset-inline: 0; bottom: -1px; z-index: 4; width: 100%; height: var(--ribbon); pointer-events: none; animation: unfurl 1.6s cubic-bezier(.3, 0, .2, 1) both; }
 [dir='rtl'] .ribbon { transform: scaleX(-1); }
 .ribbon path:first-child { animation: none; }
 @keyframes unfurl { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-.hero-controls { position: absolute; inset-inline: 0; bottom: clamp(104px, 12.6vw, 180px); z-index: 5; display: flex; align-items: center; pointer-events: none; }
+.hero-controls { position: absolute; inset-inline: 0; bottom: calc(var(--ribbon) + 8px); z-index: 5; display: flex; align-items: center; pointer-events: none; }
 .hero-controls button { pointer-events: auto; display: grid; place-items: center; width: 40px; height: 44px; }
 .hero-controls .step .icon { width: 20px; }
 .hero-controls .step:first-child { margin-inline-start: -10px; }
@@ -151,82 +154,6 @@ h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; text-wrap: balance
 .features a:hover img { scale: 1.05; }
 .feature-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 20px; font-size: 1.1rem; font-weight: 600; }
 .feature-title .icon { color: var(--gold); }
-
-/* School life */
-.gallery { padding-block: 64px 72px; }
-.gallery-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; }
-.gallery h2, .videos h2 { color: var(--green); }
-.strip-frame { position: relative; margin-top: 22px; }
-.strip { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 14px; }
-.strip::-webkit-scrollbar { display: none; }
-.strip li { flex: none; width: calc((100% - 3 * 18px) / 4); scroll-snap-align: start; }
-.strip button { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3.4; border-radius: 14px; overflow: hidden; }
-.strip button:focus-visible { outline-offset: -5px; }
-.strip img { width: 100%; height: 100%; object-fit: cover; transition: scale .7s; }
-.strip button:hover img { scale: 1.06; }
-.strip span { position: absolute; inset: auto 0 0; padding: 44px 16px 13px; text-align: start; font-weight: 600; line-height: 1.35; color: #fff; background: linear-gradient(transparent, #062823e6); }
-.strip-arrow { position: absolute; top: 50%; translate: 0 -50%; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--green); box-shadow: 0 4px 16px #0628234d; transition: background-color .2s, color .2s; }
-.strip-arrow:first-child { inset-inline-start: -24px; }
-.strip-arrow:last-child { inset-inline-end: -24px; }
-.strip-arrow:hover { background: var(--green); color: #fff; }
-
-.lightbox { width: min(1080px, 94vw); max-width: none; max-height: 94svh; padding: 0; border: 4px solid var(--gold-light); background: var(--green-deep); color: #fff; overflow: hidden; }
-.lightbox::backdrop { background: #041b18e6; }
-.lightbox > img { width: 100%; height: min(74svh, 760px); object-fit: contain; }
-.lightbox-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
-.lightbox-bar p { flex: 1; text-align: center; font-weight: 500; }
-.lightbox .round:hover { background: var(--gold-light); color: var(--green-deep); }
-
-/* Videos */
-.videos { padding-block: 64px 80px; background: var(--stone); }
-.cinema { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(28px, 4vw, 56px); row-gap: 22px; align-items: start; }
-.cinema > h2 { grid-area: 1 / 1; }
-.playlist-title { grid-area: 1 / 2; align-self: end; font: 700 1.45rem/1.3 var(--display); color: var(--green); }
-.cinema > .player { grid-area: 2 / 1; color: #fff; }
-.playlist { grid-area: 2 / 2; }
-.player { display: flex; flex-direction: column; align-self: start; border-radius: 14px; overflow: hidden; background: var(--green); box-shadow: 0 14px 34px #06282326; }
-.screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
-/* Taller than the screen, so YouTube's title bar falls outside the visible area. */
-.yt { position: absolute; inset: -70px 0; }
-.yt iframe { display: block; width: 100%; height: 100%; border: 0; }
-.cover { position: absolute; inset: 0; background: #000 center / cover; transition: opacity .5s; }
-.cover::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, #06282399, #06282326 60%); }
-.cover.gone { opacity: 0; }
-.stage { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; }
-.stage:focus-visible { outline-offset: -6px; }
-.play-star { display: grid; place-items: center; width: 108px; height: 108px; background: var(--gold-light); color: var(--green-deep); clip-path: polygon(50% 0, 64% 15%, 85% 15%, 85% 36%, 100% 50%, 85% 64%, 85% 85%, 64% 85%, 50% 100%, 36% 85%, 15% 85%, 15% 64%, 0 50%, 15% 36%, 15% 15%, 36% 15%); transition: scale .3s, opacity .3s, rotate .6s; }
-.play-star .icon { width: 38px; height: 38px; transition: rotate .6s; }
-.stage:hover .play-star { scale: 1.08; rotate: 45deg; }
-.stage:hover .icon { rotate: -45deg; }
-.stage.playing .play-star { opacity: 0; scale: .6; }
-.stage.loading .play-star { animation: turn 2.4s linear infinite; }
-.stage.loading .icon { opacity: 0; }
-@keyframes turn { to { rotate: 360deg; } }
-.player-error { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 20px; text-align: center; background: #062823d9; }
-.controls { display: flex; align-items: center; gap: 12px; padding: 8px 14px; }
-.controls button { display: grid; place-items: center; width: 44px; height: 44px; color: var(--gold-light); }
-.controls button:hover { color: #fff; }
-.time { font-size: .9rem; font-variant-numeric: tabular-nums; min-width: 4ch; }
-.range { appearance: none; height: 24px; margin: 0; background: none; cursor: pointer; }
-.range:disabled { cursor: default; }
-.seek { flex: 1; min-width: 40px; }
-.volume { width: 84px; }
-.range::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(to right, var(--gold-light) var(--fill), #ffffff38 var(--fill)); }
-.range::-moz-range-track { height: 6px; background: linear-gradient(to right, var(--gold-light) var(--fill), #ffffff38 var(--fill)); }
-.range::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -5px; background: #fff; rotate: 45deg; }
-.range::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 0; background: #fff; rotate: 45deg; }
-.player.full { border-radius: 0; position: fixed; inset: 0; z-index: 50; border: 0; }
-.player.full .screen { flex: 1; aspect-ratio: auto; }
-.playlist li + li { border-top: 1px solid var(--line); }
-.playlist button { display: flex; align-items: center; gap: 18px; width: 100%; padding-block: 16px; text-align: start; font-weight: 600; line-height: 1.35; }
-.playlist li:first-child button { padding-top: 0; }
-.playlist img { width: 124px; height: auto; border-radius: 10px; outline: 3px solid transparent; transition: outline-color .2s; }
-.playlist span { flex: 1; }
-.playlist button .icon { color: var(--gold); transition: translate .2s; }
-.playlist button:hover .icon { translate: calc(4px * var(--ahead)) 0; }
-.playlist .on { color: var(--red); }
-.playlist .on img { outline-color: var(--gold-light); }
-.playlist .text-link { margin-top: 6px; }
 
 /* Admissions */
 .admissions { position: relative; overflow: clip; background: linear-gradient(#dfeae6, #fbeed2 78%, #ecd3a0); }
@@ -271,16 +198,11 @@ h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; text-wrap: balance
   .nav-cta { margin-top: 18px; }
   .nav-cta .pill { flex: 1; min-height: 48px; }
   .values-grid { grid-template-columns: repeat(3, 1fr); }
-  .strip li { width: calc((100% - 2 * 18px) / 3); }
-  .strip-arrow:first-child { inset-inline-start: -14px; }
-  .strip-arrow:last-child { inset-inline-end: -14px; }
   .footer-grid { grid-template-columns: repeat(4, auto); }
   .footer-brand { grid-column: 1 / -1; }
 }
 @media (max-width: 860px) {
-  .cinema { display: flex; flex-direction: column; align-items: stretch; }
-  .cinema > .player { align-self: stretch; }
-  .playlist-title { align-self: start; margin-top: 12px; }
+  :root { --ribbon: 96px; }
   .about-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .about-grid > div, .about-grid > div:first-child { padding: 0; }
   .about-grid > div + div { padding: 28px 0 0; border: 0; border-top: 2px solid var(--gold-light); }
@@ -289,13 +211,11 @@ h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; text-wrap: balance
   .slide { min-height: 0; }
   .slide-photo, [dir='rtl'] .slide-photo { inset: 0 0 auto; width: 100%; height: clamp(300px, 52vw, 440px); mask-image: linear-gradient(#000 62%, transparent); }
   .slide .rosette { display: none; }
-  .slide-copy { justify-content: start; gap: 14px; padding-top: calc(clamp(300px, 52vw, 440px) - 34px); padding-bottom: 176px; }
+  .slide-copy { justify-content: start; gap: 14px; padding-top: calc(clamp(300px, 52vw, 440px) - 34px); }
   .slide-copy > * { max-width: 560px; }
   .slide-copy :is(h1, h2) { font-size: clamp(2rem, 8.2vw, 2.7rem); }
   .slide-copy :is(h1, h2)::after { margin-top: 14px; }
   .slide-copy p { font-size: 1.03rem; }
-  .hero-controls { bottom: 106px; }
-  .ribbon { height: 100px; }
 
   .admissions .wrap { align-items: start; min-height: 0; padding-block: 52px 240px; }
   .admissions-copy { margin: 0; }
@@ -323,20 +243,9 @@ h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; text-wrap: balance
   .values-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .values-grid li { padding: 20px 10px; }
   .features { grid-template-columns: minmax(0, 1fr); }
-  .strip { gap: 14px; }
-  .strip li { width: 76%; }
-  .strip-arrow { display: none; }
-  .controls { gap: 6px; padding-inline: 6px; }
-  .volume { display: none; }
-  .play-star { width: 84px; height: 84px; }
-  .playlist img { width: 108px; }
   .footer-brand img { width: 58px; }
   .footer-grid { gap: 28px 20px; }
   .rights { padding-top: 4px; }
-}
-@media (max-width: 860px) {
-  /* YouTube adds its own pause button to small frames, so give it a large one and shrink it. */
-  .yt { inset: auto; top: -35px; left: 0; width: 300%; height: calc(300% + 210px); transform: scale(.33333); transform-origin: 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

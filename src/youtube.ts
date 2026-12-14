@@ -5,6 +5,7 @@ export interface YTPlayer {
   seekTo(seconds: number, allowSeekAhead: boolean): void
   getCurrentTime(): number
   getDuration(): number
+  setPlaybackRate(rate: number): void
   mute(): void
   unMute(): void
   setVolume(volume: number): void

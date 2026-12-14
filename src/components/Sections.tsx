@@ -1,6 +1,7 @@
 import logo from '../assets/logo.png'
-import { about, admissions, contact, features, footer, links, nav, school, ui, values, valuesIntro } from '../content'
+import { about, admissions, contact, features, footer, links, nav, school, sectionHref, ui, values, valuesIntro } from '../content'
 import { useLang } from '../lang'
+import { Photo } from './Photo'
 import { Arcade, Icon, LineIcon, Rosette, Skyline } from './Art'
 
 export function About() {
@@ -48,7 +49,7 @@ export function Values() {
           {features.map((feature) => (
             <li key={feature.image}>
               <a href={feature.href}>
-                <span className="feature-photo"><img src={feature.image} alt="" loading="lazy" style={{ objectPosition: feature.focus }} /></span>
+                <span className="feature-photo"><Photo src={feature.image} alt="" loading="lazy" style={{ objectPosition: feature.focus }} /></span>
                 <span className="feature-title">{t(feature.title)} <Icon name="arrow" /></span>
               </a>
             </li>
@@ -96,7 +97,7 @@ export function Footer() {
           <h2>{t(footer.explore)}</h2>
           <ul>
             {nav.slice(0, 5).map((item) => (
-              <li key={item.id}><a href={`#${item.id}`}>{t(item.label)}</a></li>
+              <li key={item.id}><a href={sectionHref(item.id)}>{t(item.label)}</a></li>
             ))}
           </ul>
         </div>

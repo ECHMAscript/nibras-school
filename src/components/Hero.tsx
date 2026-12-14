@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { links, slides, ui } from '../content'
 import { prefersReducedMotion, useLang } from '../lang'
 import { Icon, Ribbon, Rosette } from './Art'
+import { Photo } from './Photo'
 import { drawStarRing } from './starRing'
 
 const HOLD = 7000
@@ -96,6 +97,11 @@ export function Hero() {
   }, [move])
 
   const lit = move?.to ?? current
+  // Once a visitor picks a slide, the carousel stops moving on its own.
+  const choose = (index: number) => {
+    setPlaying(false)
+    go(index)
+  }
 
   return (
     <section
@@ -115,7 +121,7 @@ export function Hero() {
         touch.current = null
         if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return
         const forward = document.documentElement.dir === 'rtl' ? dx > 0 : dx < 0
-        go(current + (forward ? 1 : -1))
+        choose(current + (forward ? 1 : -1))
       }}
     >
       {slides.map((slide, i) => {
@@ -129,7 +135,7 @@ export function Hero() {
             aria-hidden={i !== lit}
             inert={i !== lit}
           >
-            <img className="slide-photo" src={slide.image} alt={t(slide.alt)} style={{ objectPosition: slide.focus }} fetchPriority={i === 0 ? 'high' : 'low'} />
+            <Photo className="slide-photo" src={slide.image} alt={t(slide.alt)} style={{ objectPosition: slide.focus }} fetchPriority={i === 0 ? 'high' : 'low'} />
             <Rosette />
             <div className="wrap slide-copy">
               <Title>{t(slide.title)}</Title>
@@ -145,7 +151,7 @@ export function Hero() {
       <canvas ref={canvas} className="hero-stars" aria-hidden="true" />
       <Ribbon />
       <div className="wrap hero-controls">
-        <button className="step flip" aria-label={t(ui.previous)} onClick={() => go(current - 1)}><Icon name="chevron" /></button>
+        <button className="step flip" aria-label={t(ui.previous)} onClick={() => choose(current - 1)}><Icon name="chevron" /></button>
         {slides.map((slide, i) => (
           <button
             key={slide.image}
@@ -153,11 +159,10 @@ export function Hero() {
             className={i === lit ? 'star lit' : 'star'}
             aria-label={`${t(ui.slide)} ${i + 1}: ${t(slide.title)}`}
             aria-current={i === lit}
-            onClick={() => go(i)}
+            onClick={() => choose(i)}
           />
         ))}
-        <button className="step" aria-label={t(ui.next)} onClick={() => go(current + 1)}><Icon name="chevron" /></button>
-        <button className="step" aria-label={t(playing ? ui.pauseSlides : ui.playSlides)} onClick={() => setPlaying(!playing)}><Icon name={playing ? 'pause' : 'play'} /></button>
+        <button className="step" aria-label={t(ui.next)} onClick={() => choose(current + 1)}><Icon name="chevron" /></button>
       </div>
     </section>
   )

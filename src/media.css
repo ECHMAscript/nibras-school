@@ -1,0 +1,228 @@
+/* Video player, photo dial and gallery page. */
+
+@property --turn { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+
+.photo-missing { display: block; background: var(--lattice) center / 60px, var(--green-mid); }
+
+.range { appearance: none; height: 24px; margin: 0; background: none; cursor: pointer; }
+.range:disabled { cursor: default; }
+.range::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, var(--gold-light) var(--fill), #ffffff47 var(--fill)); }
+.range::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, var(--gold-light) var(--fill), #ffffff47 var(--fill)); }
+.range::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px #e0b55859; }
+.range::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
+
+/* Theatre */
+.videos { padding-block: 64px 80px; background: var(--stone); }
+.videos h2 { margin-bottom: 24px; color: var(--green); }
+.theatre { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 20px; padding: 20px; border-radius: 26px; background: var(--green-deep); color: #fff; }
+.player-slot { position: relative; align-self: start; aspect-ratio: 16 / 9; border-radius: 16px; background: #0a3a33; }
+.player { position: absolute; inset: 0; overflow: hidden; border-radius: 16px; background: #000; color: #fff; outline: 1px solid #ffffff24; }
+/* Taller than the screen, so YouTube's title bar falls outside the visible area. */
+.yt { position: absolute; inset: -70px 0; }
+.yt iframe { display: block; width: 100%; height: 100%; border: 0; }
+.cover { position: absolute; inset: 0; background: #0a3a33 center / cover; transition: opacity .5s; }
+.player.playing .cover { opacity: 0; }
+.stage { position: absolute; inset: 0; width: 100%; cursor: pointer; }
+.player-error { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 20px; text-align: center; background: #062823e0; }
+
+.hud { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; padding: clamp(12px, 2vw, 22px); pointer-events: none; background: linear-gradient(#06282394, transparent 26%, transparent 55%, #062823eb); transition: opacity .35s; }
+.hud :is(button, input, .glass) { pointer-events: auto; }
+.player.quiet { cursor: none; }
+.player.quiet .stage { cursor: none; }
+.player.quiet:not(:has(:focus-visible)) .hud { opacity: 0; }
+.player.quiet:not(:has(:focus-visible)) .hud * { pointer-events: none; }
+.glass { display: grid; place-items: center; border-radius: 99px; color: #fff; background: #06282380; border: 1px solid #ffffff2e; backdrop-filter: blur(14px) saturate(1.3); transition: background-color .2s, border-color .2s, scale .2s; }
+button.glass:hover { background: #0a3a33e6; border-color: var(--gold-light); }
+.glass:disabled { opacity: .5; cursor: default; }
+.hud-top { display: flex; justify-content: flex-end; gap: 8px; }
+.hud-top .glass { height: 44px; min-width: 44px; }
+.hud-top .icon { width: 19px; height: 19px; stroke-width: 1.8; }
+.hud-speed { padding-inline: 12px; font-size: .92rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hud-sound { display: flex; }
+.hud-sound button { display: grid; place-items: center; width: 42px; height: 42px; }
+.hud-sound .range { width: 0; opacity: 0; transition: width .3s, margin .3s, opacity .3s; }
+.hud-sound:is(:hover, :focus-within) .range { width: 84px; margin-inline-start: 16px; opacity: 1; }
+.hud-dock { display: none; }
+.hud-centre { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2.4vw, 28px); }
+.play { position: relative; width: clamp(76px, 9vw, 104px); aspect-ratio: 1; }
+.play > .icon { width: 38%; height: 38%; }
+.play > .icon-play { translate: 4% 0; }
+.play:hover { scale: 1.05; }
+/* The play button is ringed with the tick marks of a measuring dial. */
+.play-dial { position: absolute; inset: -9px; width: calc(100% + 18px); height: calc(100% + 18px); fill: none; stroke: #ffffffb3; stroke-width: 5; rotate: -90deg; }
+.play-dial circle:first-child { stroke-dasharray: .24 .76; }
+.play-dial .play-progress { stroke: var(--gold-light); stroke-width: 3; }
+.loading .play-dial { animation: turn 3s linear infinite; }
+@keyframes turn { to { rotate: 270deg; } }
+.skip-ten { position: relative; width: 54px; height: 54px; }
+.skip-ten .icon { width: 32px; height: 32px; stroke-width: 1.3; }
+.skip-ten span { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 2px; font-size: .68rem; font-weight: 600; }
+.hud-foot { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4px 16px; }
+.hud-title strong, .hud-title span { display: block; line-height: 1.4; }
+.hud-title strong { font-size: 1.2rem; font-weight: 600; }
+.hud-title span { font-size: .92rem; color: #d3dfda; }
+.hud-time { font-size: .95rem; font-variant-numeric: tabular-nums; }
+.seek { grid-column: 1 / -1; width: 100%; }
+
+.player.full { position: fixed; inset: 0; z-index: 50; border-radius: 0; }
+
+/* Parked in the corner while the page scrolls on. */
+.player.docked { position: fixed; inset: auto auto 20px; left: auto; right: 20px; z-index: 30; width: min(380px, 62vw); aspect-ratio: 16 / 9; border-radius: 14px; box-shadow: 0 18px 50px #03161380, 0 0 0 2px var(--gold-light); }
+[dir='rtl'] .player.docked { right: auto; left: 20px; }
+/* YouTube adds its own pause button to small frames, so keep its frame large and shrink it. */
+.docked .yt { inset: auto; top: -35px; left: 0; width: 300%; height: calc(300% + 210px); transform: scale(.33333); transform-origin: 0 0; }
+.docked .hud { padding: 10px; }
+.docked :is(.hud-speed, .hud-sound, .hud-full, .skip-ten, .hud-title) { display: none; }
+.docked .hud-dock { display: grid; }
+.docked .hud-top .glass { height: 40px; min-width: 40px; }
+.docked .play { width: 58px; }
+.docked .hud-time { grid-column: 1 / -1; font-size: .82rem; }
+
+.films { display: flex; flex-direction: column; }
+.films-head { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 12px 14px; }
+.films-head span, .film-time { font-size: .92rem; font-variant-numeric: tabular-nums; color: #b9cac4; }
+.films ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.films li button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px 10px 10px; border-radius: 14px; border: 1px solid #ffffff1f; text-align: start; transition: background-color .2s, border-color .2s; }
+[dir='rtl'] .films li button { padding: 10px 10px 10px 14px; }
+.films li button:hover { background: #ffffff14; border-color: #ffffff40; }
+.films li .on, .films li .on:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--green-deep); }
+.film-mark { display: grid; place-items: center; width: 22px; font-size: .95rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.film-mark .icon { width: 17px; height: 17px; }
+.films img { width: 76px; height: auto; border-radius: 8px; }
+.film-title { flex: 1; font-weight: 600; line-height: 1.35; }
+.on .film-time { color: inherit; }
+.films-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: auto; padding-inline: 12px; align-self: start; font-size: .98rem; text-decoration: none; color: #d3dfda; }
+.films-link:hover { color: var(--gold-light); }
+.films-link .icon { width: 17px; height: 17px; stroke-width: 1.8; }
+
+/* School life: the photo dial */
+.life { position: relative; overflow: clip; padding-block: 72px; background: radial-gradient(circle at 72% 50%, #14594d, var(--green) 38%, var(--green-deep) 80%); color: #fff; }
+[dir='rtl'] .life { background: radial-gradient(circle at 28% 50%, #14594d, var(--green) 38%, var(--green-deep) 80%); }
+.life-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 40px; }
+.life-copy > p { margin-top: 12px; max-width: 40ch; font-size: 1.1rem; color: #d3dfda; }
+.life-now { margin-block: 36px 24px; padding-inline-start: 22px; border-inline-start: 2px solid var(--gold-light); }
+.life-count { font-variant-numeric: tabular-nums; color: #b9cac4; text-align: start; }
+[dir='rtl'] .life-count { text-align: right; }
+.life-count strong { color: var(--gold-light); font-weight: 600; }
+.life-caption { min-height: 2.5em; font: 700 clamp(1.5rem, 2.5vw, 2rem)/1.25 var(--display); text-wrap: balance; animation: settle .5s both; }
+[lang='ar'] .life-caption { line-height: 1.5; }
+@keyframes settle { from { opacity: 0; translate: 0 10px; } }
+.life-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.life-actions .btn { margin-inline-start: 8px; }
+.life-actions .round:hover { background: #fff; color: var(--green); }
+.astrolabe { --d: min(600px, 46vw); position: relative; width: var(--d); aspect-ratio: 1; margin-inline: auto; transition: --turn 1s cubic-bezier(.3, .9, .3, 1); }
+.astrolabe > svg { position: absolute; inset: 0; overflow: visible; fill: none; stroke: var(--gold-light); }
+.astrolabe svg circle, .astrolabe svg path { stroke-width: 1; opacity: .6; }
+.dial-outer { transform: rotate(calc(var(--turn) * -.5)); }
+.dial-inner { transform: rotate(var(--turn)); }
+.astrolabe .ticks { stroke-width: 9; stroke-dasharray: .7 9.3; stroke-dashoffset: -.2; opacity: .55; }
+.astrolabe .ticks.major { stroke-width: 21; stroke-dasharray: 1.2 88.8; stroke-dashoffset: -.2; opacity: 1; }
+.astrolabe .pointer { fill: var(--gold-light); stroke: none; opacity: 1; }
+.dial-centre { position: absolute; inset: 29%; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 5px var(--gold-light), 0 0 70px 8px #e0b55873; transition: box-shadow .3s; }
+.dial-centre:hover { box-shadow: 0 0 0 5px #fff, 0 0 80px 14px #e0b558a6; }
+.dial-centre > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.12; transition: opacity .6s, scale 1s; }
+.dial-centre > .on { opacity: 1; scale: 1; }
+.dial-photos { --r: calc(var(--d) * .3417); }
+.dial-photos li { position: absolute; top: 50%; left: 50%; width: 17%; aspect-ratio: 1; margin: -8.5% 0 0 -8.5%; --a: calc(var(--at) + var(--turn)); transform: rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(calc(var(--a) * -1)); }
+.dial-photos button { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 3px #d9e4df, 0 8px 22px #03161399; transition: scale .3s, box-shadow .3s, filter .3s, opacity .3s; }
+.dial-photos :is(img, .photo-missing) { width: 100%; height: 100%; object-fit: cover; }
+.dial-photos .on { box-shadow: 0 0 0 4px var(--gold-light), 0 0 30px #e0b558b3; }
+.dial-photos button:hover { scale: 1.14; }
+.dial-photos:has(button:hover) button:not(:hover) { filter: grayscale(.8) brightness(.6); }
+
+.lightbox { width: min(1080px, 94vw); max-width: none; max-height: 94svh; padding: 0; border: 1px solid #e0b55899; border-radius: 20px; background: var(--green-deep); color: #fff; overflow: hidden; }
+.lightbox::backdrop { background: #03161ce6; backdrop-filter: blur(8px); }
+.lightbox > :first-child { width: 100%; height: min(74svh, 760px); object-fit: contain; }
+.lightbox-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+.lightbox-bar p { flex: 1; text-align: center; font-weight: 500; }
+.lightbox .round:hover { background: var(--gold-light); color: var(--green-deep); }
+
+/* Gallery page */
+.opening { position: relative; display: grid; min-height: 460px; background: #fff; overflow: clip; }
+.opening-block { position: absolute; inset-block: 0; inset-inline-start: 0; width: 31%; background: var(--green); overflow: clip; }
+.opening-block .rosette { width: 380px; height: 380px; inset-inline-start: -150px; bottom: -150px; opacity: .45; }
+.opening-photo { position: absolute; inset-block: 0; inset-inline-start: 31%; width: 34%; height: 100%; object-fit: cover; }
+.opening-copy { position: relative; display: grid; grid-template-columns: 70% 1fr; align-items: center; }
+.opening h1 { font-size: clamp(3.8rem, 11.5vw, 10rem); line-height: 1; letter-spacing: -.03em; color: #fff; text-shadow: 0 4px 34px #0628238c; }
+[lang='ar'] .opening h1 { font-size: clamp(3.2rem, 8vw, 7rem); letter-spacing: 0; line-height: 1.5; }
+.opening-copy > div { padding-inline-start: 24px; }
+.opening-copy p { margin-bottom: 22px; font-size: 1.1rem; }
+.opening .btn { width: 100%; }
+.cinema-hall { padding-block: 56px 64px; background: var(--green-deep); }
+.cinema-hall .theatre { padding: 0; border-radius: 0; gap: 28px; }
+.photographs { padding-block: 64px 88px; }
+.photographs-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-bottom: 28px; }
+.photographs h2 { color: var(--green); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { min-height: 44px; padding-inline: 18px; border: 1.5px solid var(--line); border-radius: 99px; font-weight: 500; transition: background-color .2s, color .2s, border-color .2s; }
+.filters button:hover { border-color: var(--green); }
+.filters [aria-pressed='true'] { background: var(--green); border-color: var(--green); color: #fff; }
+.mosaic { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 224px; grid-auto-flow: dense; gap: 16px; }
+.mosaic .wide { grid-column: span 2; }
+.mosaic .tall { grid-row: span 2; }
+.mosaic .big { grid-area: span 2 / span 2; }
+.mosaic button { position: relative; display: block; width: 100%; height: 100%; border-radius: 16px; overflow: hidden; transition: filter .35s, scale .35s; }
+.mosaic :is(img, .photo-missing) { width: 100%; height: 100%; object-fit: cover; transition: scale .7s; }
+.mosaic button > span:last-child { position: absolute; inset: auto 0 0; padding: 48px 18px 14px; text-align: start; font-weight: 600; line-height: 1.35; color: #fff; background: linear-gradient(transparent, #062823e6); }
+/* Spotlight: the photo under the pointer stays lit while the rest dim. */
+@media (hover: hover) {
+  .mosaic:has(button:hover) button:not(:hover) { filter: grayscale(.85) brightness(.55); scale: .985; }
+  .mosaic button:hover img { scale: 1.05; }
+}
+.invite { display: flex; flex-direction: column; align-items: start; justify-content: center; gap: 8px; padding: 20px 28px; border-radius: 16px; background: var(--green) var(--lattice) center / 60px; background-blend-mode: soft-light; color: #fff; }
+.invite h3 { font: 700 1.6rem/1.25 var(--display); }
+.invite .btn { margin-top: 8px; }
+/* Photos rise into place as they scroll into view. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .mosaic li { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+  }
+}
+@keyframes rise { from { opacity: .2; transform: translateY(70px) scale(.94); } }
+
+@media (max-width: 1080px) {
+  .theatre { grid-template-columns: minmax(0, 1fr); }
+  .mosaic { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 200px; }
+  .mosaic .invite { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .theatre { padding: 12px; gap: 12px; border-radius: 20px; }
+  .life { padding-block: 56px 64px; }
+  .life-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .astrolabe { --d: min(560px, 88vw); order: -1; margin-top: 12px; }
+  .life-now { margin-block: 24px 20px; }
+  .life-caption { min-height: 0; }
+  .opening { min-height: 0; }
+  .opening-block { width: 24%; bottom: auto; height: 330px; }
+  .opening-photo { inset-inline-start: 24%; width: 76%; height: 330px; }
+  .opening-copy { grid-template-columns: minmax(0, 1fr); }
+  .opening h1 { height: 330px; display: flex; align-items: end; padding-bottom: 20px; }
+  .opening-copy > div { padding: 24px 0 36px; }
+  .opening .btn { width: auto; }
+  .cinema-hall { padding-block: 28px 36px; }
+
+  /* YouTube adds its own pause button to small frames, so give it a large one and shrink it. */
+  .yt { inset: auto; top: -35px; left: 0; width: 300%; height: calc(300% + 210px); transform: scale(.33333); transform-origin: 0 0; }
+}
+@media (max-width: 560px) {
+  .life-actions .btn { flex: 1; margin: 0; padding-inline: 14px; }
+  .hud-sound .range { display: none; }
+  .hud-top .glass { background: #062823a6; }
+  .skip-ten { width: 46px; height: 46px; }
+  .play { width: 62px; }
+  .play-dial { inset: -7px; width: calc(100% + 14px); height: calc(100% + 14px); }
+  .hud { padding: 8px 12px 4px; }
+  .hud-title strong { font-size: 1rem; }
+  .hud-title span { display: none; }
+  .hud-time { font-size: .85rem; }
+  .player.docked { right: 12px; bottom: 12px; }
+  [dir='rtl'] .player.docked { left: 12px; }
+  .docked .play { width: 46px; }
+  .mosaic { grid-template-columns: 1fr 1fr; grid-auto-rows: 176px; gap: 10px; }
+  .mosaic button > span:last-child { padding: 40px 12px 10px; font-size: .95rem; }
+  .invite { padding: 18px; }
+  .opening .actions { flex-direction: column; align-items: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .astrolabe { transition: none; }
+}

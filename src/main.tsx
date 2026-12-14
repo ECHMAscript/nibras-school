@@ -6,10 +6,11 @@ import '@fontsource/ibm-plex-sans-arabic/400.css'
 import '@fontsource/ibm-plex-sans-arabic/500.css'
 import '@fontsource/ibm-plex-sans-arabic/600.css'
 import './styles.css'
+import './media.css'
 import App from './App'
+import { GalleryPage } from './GalleryPage'
+import { isGalleryPage } from './content'
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+  <StrictMode>{isGalleryPage ? <GalleryPage /> : <App />}</StrictMode>,
 )

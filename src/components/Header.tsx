@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import logo from '../assets/logo.png'
-import { links, nav, school, ui } from '../content'
+import { homeHref, isGalleryPage, links, nav, school, sectionHref, ui } from '../content'
 import { useLang } from '../lang'
 import { Icon } from './Art'
 
 export function Header({ onToggleLang }: { onToggleLang: () => void }) {
   const { lang, t } = useLang()
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState('')
+  const [active, setActive] = useState(isGalleryPage ? 'gallery' : '')
 
   useEffect(() => {
     if (!open) return
@@ -18,6 +18,7 @@ export function Header({ onToggleLang }: { onToggleLang: () => void }) {
 
   // Underline the section crossing the middle of the window.
   useEffect(() => {
+    if (isGalleryPage) return
     const spy = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) =>
@@ -36,7 +37,7 @@ export function Header({ onToggleLang }: { onToggleLang: () => void }) {
     <header className="header">
       <a className="skip" href="#main">{t(ui.skip)}</a>
       <div className="wrap header-grid">
-        <a className="brand" href="#main" aria-label={t(ui.home)}>
+        <a className="brand" href={homeHref} aria-label={t(ui.home)}>
           <img src={logo} width="177" height="225" alt="" />
           <span>
             <span className="brand-ar" lang="ar">{school.ar}</span>
@@ -64,7 +65,7 @@ export function Header({ onToggleLang }: { onToggleLang: () => void }) {
               key={item.id}
               className={active === item.id ? 'active' : undefined}
               aria-current={active === item.id ? 'true' : undefined}
-              href={`#${item.id}`}
+              href={sectionHref(item.id)}
               onClick={() => setOpen(false)}
             >
               {t(item.label)}

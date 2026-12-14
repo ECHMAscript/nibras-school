@@ -6,14 +6,14 @@ export type Text = Record<Lang, string>
 // Photos are served from the school's current website. Move them into the project
 // before that website is switched off.
 const SCHOOL = 'https://www.nibrasimansch.com'
-const gallery = (file: string) => `${SCHOOL}/uploads/gallery/${file}.jpg`
-const post = (file: string) => `${SCHOOL}/uploads/posts/${file}.jpg`
+const PHOTOS: string = import.meta.env.VITE_PHOTO_BASE ?? `${SCHOOL}/uploads`
+const gallery = (file: string) => `${PHOTOS}/gallery/${file}.jpg`
+const post = (file: string) => `${PHOTOS}/posts/${file}.jpg`
 
 export const links = {
   register: `${SCHOOL}/register`,
   curriculum: `${SCHOOL}/module/curriculum`,
   documents: `${SCHOOL}/details/required-documents`,
-  albums: `${SCHOOL}/module/albums`,
   portal: 'http://nibrasimansch.net/',
   facebook: 'https://www.facebook.com/nibrasalimanschool',
   instagram: 'https://instagram.com/nibrasaliman/',
@@ -26,11 +26,18 @@ export const contact = {
   email: 'nibras.aliman@hotmail.com',
 }
 
+// The gallery is its own page, so links change with the page being read.
+export const isGalleryPage = document.documentElement.dataset.page === 'gallery'
+const home = isGalleryPage ? '../' : ''
+export const homeHref = home || '#main'
+export const galleryHref = isGalleryPage ? '#main' : 'gallery/'
+export const sectionHref = (id: string) => (id === 'gallery' ? galleryHref : id === 'contact' ? '#contact' : `${home}#${id}`)
+
 export const nav: { id: string; label: Text }[] = [
   { id: 'about', label: { en: 'About', ar: 'عن المدرسة' } },
   { id: 'values', label: { en: 'Our values', ar: 'قيمنا' } },
-  { id: 'gallery', label: { en: 'School life', ar: 'الحياة المدرسية' } },
   { id: 'videos', label: { en: 'Videos', ar: 'الفيديو' } },
+  { id: 'gallery', label: { en: 'Gallery', ar: 'معرض الصور' } },
   { id: 'admissions', label: { en: 'Admissions', ar: 'القبول' } },
   { id: 'contact', label: { en: 'Contact', ar: 'تواصل معنا' } },
 ]
@@ -47,8 +54,6 @@ export const ui = {
   visitSchool: { en: 'Visit our school', ar: 'زر مدرستنا' },
   highlights: { en: 'School highlights', ar: 'أبرز اللحظات' },
   slide: { en: 'Show slide', ar: 'اعرض الشريحة' },
-  pauseSlides: { en: 'Pause slides', ar: 'إيقاف العرض' },
-  playSlides: { en: 'Play slides', ar: 'تشغيل العرض' },
   next: { en: 'Next', ar: 'التالي' },
   previous: { en: 'Previous', ar: 'السابق' },
   opens: { en: 'Open photo', ar: 'افتح الصورة' },
@@ -165,47 +170,102 @@ export const values: { icon: IconName; title: Text; body: Text }[] = [
 export const features: { title: Text; image: string; focus: string; href: string }[] = [
   { title: { en: 'Academic Excellence', ar: 'التميز الأكاديمي' }, image: post('425a2480b0d484e262f373a9fd3466ec'), focus: '50% 25%', href: links.curriculum },
   { title: { en: 'UAE Identity and Values', ar: 'الهوية والقيم الإماراتية' }, image: gallery('73f8ed741818b01c3643c790bc59a1a8'), focus: '50% 55%', href: '#videos' },
-  { title: { en: 'Innovation and Skills', ar: 'الابتكار والمهارات' }, image: post('97f6e40fcaa9c24a233f712ede18714c'), focus: '50% 30%', href: '#gallery' },
+  { title: { en: 'Innovation and Skills', ar: 'الابتكار والمهارات' }, image: post('97f6e40fcaa9c24a233f712ede18714c'), focus: '50% 30%', href: galleryHref },
 ]
 
 export const galleryIntro = {
   title: { en: 'School Life', ar: 'الحياة المدرسية' },
-  all: { en: 'See all photo albums', ar: 'كل ألبومات الصور' },
+  body: {
+    en: 'Turn the dial to explore a year at Nibras, from Ramadan mornings to the science lab.',
+    ar: 'أدر القرص لتستكشف عامًا في نبراس، من صباحات رمضان إلى مختبر العلوم.',
+  },
+  open: { en: 'Open the full gallery', ar: 'افتح المعرض كاملًا' },
 } satisfies Record<string, Text>
 
-export const photos: { src: string; caption: Text; focus?: string }[] = [
-  { src: gallery('e3978992b575df33674648573d4ed9bb'), caption: { en: 'Ramadan at school', ar: 'رمضان في المدرسة' }, focus: '50% 30%' },
-  { src: post('425a2480b0d484e262f373a9fd3466ec'), caption: { en: 'Science experiments', ar: 'تجارب العلوم' }, focus: '60% 50%' },
-  { src: gallery('5bdde7cab0742834677c6af9a5289f93'), caption: { en: 'Global Day 2025', ar: 'اليوم العالمي 2025' }, focus: '45% 50%' },
-  { src: gallery('d0cf64627456acf907d5d763f9cc023d'), caption: { en: 'Holy Quran competition ceremony', ar: 'حفل مسابقة القرآن الكريم' }, focus: '62% 50%' },
-  { src: gallery('7c1ee1d560644dbc7ae981c5737c19b0'), caption: { en: 'Science museum trip', ar: 'رحلة إلى متحف العلوم' }, focus: '50% 40%' },
-  { src: gallery('2a5536363e6ba2ecac80966549fee3ed'), caption: { en: 'Carrying the lantern', ar: 'حاملة الفانوس' }, focus: '50% 45%' },
-  { src: gallery('f3063f1bc6b45bb42792edc861f9655f'), caption: { en: 'Sharjah Aquarium', ar: 'مربى الشارقة للأحياء المائية' }, focus: '50% 70%' },
-  { src: post('e4ff4d4259d6fcfb0cd765f4c506af4d'), caption: { en: 'KG2 graduation', ar: 'تخريج الروضة الثانية' }, focus: '55% 50%' },
+export type Topic = 'celebrations' | 'faith' | 'learning' | 'trips'
+
+export const topics: { id: Topic | 'all'; label: Text }[] = [
+  { id: 'all', label: { en: 'All photos', ar: 'كل الصور' } },
+  { id: 'celebrations', label: { en: 'Celebrations', ar: 'الاحتفالات' } },
+  { id: 'faith', label: { en: 'Faith', ar: 'الإيمان' } },
+  { id: 'learning', label: { en: 'Learning', ar: 'التعلّم' } },
+  { id: 'trips', label: { en: 'Trips', ar: 'الرحلات' } },
 ]
+
+export interface PhotoItem {
+  src: string
+  caption: Text
+  topic: Topic
+  focus?: string
+  /** How much of the gallery grid it fills. */
+  size?: 'wide' | 'tall' | 'big'
+  /** Shown on the home page dial. Exactly eight photos carry this. */
+  dial?: boolean
+}
+
+export const photos: PhotoItem[] = [
+  { src: gallery('e3978992b575df33674648573d4ed9bb'), caption: { en: 'Ramadan at school', ar: 'رمضان في المدرسة' }, topic: 'faith', focus: '50% 25%', size: 'tall', dial: true },
+  { src: gallery('5bdde7cab0742834677c6af9a5289f93'), caption: { en: 'Global Day 2025', ar: 'اليوم العالمي 2025' }, topic: 'celebrations', focus: '50% 50%', size: 'wide', dial: true },
+  { src: post('425a2480b0d484e262f373a9fd3466ec'), caption: { en: 'Science experiments', ar: 'تجارب العلوم' }, topic: 'learning', focus: '55% 30%', dial: true },
+  { src: gallery('5cea10a6fdff4a2ff5c4157b34259432'), caption: { en: 'Beside a wooden dhow', ar: 'بجانب سفينة خشبية' }, topic: 'trips', focus: '50% 65%', size: 'big', dial: true },
+  { src: gallery('d0cf64627456acf907d5d763f9cc023d'), caption: { en: 'Holy Quran competition ceremony', ar: 'حفل مسابقة القرآن الكريم' }, topic: 'faith', focus: '62% 50%', size: 'wide', dial: true },
+  { src: gallery('7c1ee1d560644dbc7ae981c5737c19b0'), caption: { en: 'Inside a giant bubble', ar: 'داخل فقاعة عملاقة' }, topic: 'trips', focus: '50% 45%', size: 'tall', dial: true },
+  { src: post('97f6e40fcaa9c24a233f712ede18714c'), caption: { en: 'Our Green City model', ar: 'نموذج مدينتنا الخضراء' }, topic: 'learning', focus: '55% 35%', size: 'wide', dial: true },
+  { src: post('e4ff4d4259d6fcfb0cd765f4c506af4d'), caption: { en: 'KG2 graduation', ar: 'تخريج الروضة الثانية' }, topic: 'celebrations', focus: '55% 60%', dial: true },
+  { src: gallery('a66a96dd87845108619187be6390ca80'), caption: { en: 'Ramadan morning in the courtyard', ar: 'صباح رمضاني في الساحة' }, topic: 'faith', focus: '50% 40%' },
+  { src: gallery('9d1c63f1530d20cd52ddade12133f55f'), caption: { en: 'Dressed for Ramadan', ar: 'بأزياء رمضان' }, topic: 'faith', focus: '50% 60%', size: 'wide' },
+  { src: gallery('f3063f1bc6b45bb42792edc861f9655f'), caption: { en: 'Sharjah Aquarium', ar: 'مربى الشارقة للأحياء المائية' }, topic: 'trips', focus: '50% 75%' },
+  { src: gallery('2a5536363e6ba2ecac80966549fee3ed'), caption: { en: 'Carrying the lantern', ar: 'حاملة الفانوس' }, topic: 'faith', focus: '50% 40%', size: 'tall' },
+  { src: gallery('73f8ed741818b01c3643c790bc59a1a8'), caption: { en: 'Learning our heritage', ar: 'نتعلّم تراثنا' }, topic: 'trips', focus: '50% 55%' },
+  { src: gallery('f4745bd02d622b5a7c9b6d64d57f5632'), caption: { en: 'Friends on Global Day', ar: 'صديقات في اليوم العالمي' }, topic: 'celebrations', focus: '50% 40%' },
+  { src: gallery('1b4b4131d01ffd6839b39160336e90f0'), caption: { en: 'Together in the courtyard', ar: 'معًا في ساحة المدرسة' }, topic: 'celebrations', focus: '50% 60%', size: 'wide' },
+  { src: gallery('ac5d22eb859834ee369de86e2cfad52f'), caption: { en: 'Quran competition students', ar: 'طلاب مسابقة القرآن الكريم' }, topic: 'faith', focus: '50% 55%' },
+  { src: gallery('bef516ed70b123b9cd9e7edc5759b976'), caption: { en: 'Tracing the old sea routes', ar: 'نتتبع طرق البحر القديمة' }, topic: 'trips', focus: '50% 60%' },
+  { src: gallery('0891c224b1e217bda80cb1f1895d4534'), caption: { en: 'Certificates for our stars', ar: 'شهادات لنجومنا' }, topic: 'celebrations', focus: '50% 60%', size: 'wide' },
+]
+
+export const galleryPage = {
+  title: { en: 'Gallery', ar: 'معرض نبراس' },
+  body: {
+    en: 'Our celebrations, classrooms and trips around the Emirates, in films and photographs.',
+    ar: 'احتفالاتنا وفصولنا ورحلاتنا في أنحاء الإمارات، بالفيديو والصور.',
+  },
+  watch: { en: 'Watch the videos', ar: 'شاهد الفيديو' },
+  browse: { en: 'Browse the photos', ar: 'تصفح الصور' },
+  photos: { en: 'Photographs', ar: 'الصور' },
+  filter: { en: 'Filter photos', ar: 'تصفية الصور' },
+  inviteTitle: { en: 'Come and see for yourself', ar: 'تعالوا وشاهدوا بأنفسكم' },
+  inviteBody: { en: 'The best view of Nibras is from inside it.', ar: 'أجمل مشهد لنبراس هو من داخلها.' },
+} satisfies Record<string, Text>
 
 export const videoIntro = {
   title: { en: 'A Vibrant School Life', ar: 'حياة مدرسية نابضة' },
-  more: { en: 'Our Celebrations', ar: 'احتفالاتنا' },
+  kind: { en: 'School celebrations', ar: 'احتفالات المدرسة' },
+  list: { en: 'Videos', ar: 'مقاطع فيديو' },
 } satisfies Record<string, Text>
 
 export const videoUi = {
   play: { en: 'Play', ar: 'تشغيل' },
   pause: { en: 'Pause', ar: 'إيقاف مؤقت' },
+  back: { en: 'Back 10 seconds', ar: 'رجوع 10 ثوانٍ' },
+  forward: { en: 'Forward 10 seconds', ar: 'تقديم 10 ثوانٍ' },
+  speed: { en: 'Playback speed', ar: 'سرعة التشغيل' },
   mute: { en: 'Mute', ar: 'كتم الصوت' },
   unmute: { en: 'Unmute', ar: 'تشغيل الصوت' },
   volume: { en: 'Volume', ar: 'مستوى الصوت' },
   seek: { en: 'Video position', ar: 'موضع الفيديو' },
   full: { en: 'Full screen', ar: 'ملء الشاشة' },
   exitFull: { en: 'Exit full screen', ar: 'الخروج من ملء الشاشة' },
+  return: { en: 'Back to the large player', ar: 'العودة إلى المشغل الكبير' },
+  closeMini: { en: 'Close the small player', ar: 'إغلاق المشغل الصغير' },
   error: { en: 'This video could not load here.', ar: 'تعذّر تحميل الفيديو هنا.' },
   onYoutube: { en: 'Watch on YouTube', ar: 'شاهده على يوتيوب' },
 } satisfies Record<string, Text>
 
-export const videos: { id: string; title: Text }[] = [
-  { id: 'KVaNW7RfDNA', title: { en: 'UAE National Day', ar: 'اليوم الوطني الإماراتي' } },
-  { id: 'DHPJLlLCK8E', title: { en: 'Flag Day', ar: 'يوم العلم' } },
-  { id: '94BjfQmpkSA', title: { en: 'Red Day', ar: 'اليوم الأحمر' } },
+export const videos: { id: string; title: Text; seconds: number }[] = [
+  { id: 'KVaNW7RfDNA', title: { en: 'UAE National Day', ar: 'اليوم الوطني الإماراتي' }, seconds: 722 },
+  { id: 'DHPJLlLCK8E', title: { en: 'Flag Day', ar: 'يوم العلم' }, seconds: 279 },
+  { id: '94BjfQmpkSA', title: { en: 'Red Day', ar: 'اليوم الأحمر' }, seconds: 400 },
 ]
 
 export const admissions = {
