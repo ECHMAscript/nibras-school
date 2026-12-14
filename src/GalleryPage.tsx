@@ -30,7 +30,7 @@ function Opening() {
         <div>
           <p>{t(galleryPage.body)}</p>
           <div className="actions">
-            <a className="btn btn-green" href="#films">{t(galleryPage.watch)} <Icon name="play" /></a>
+            <a className="btn btn-brand" href="#films">{t(galleryPage.watch)} <Icon name="play" /></a>
             <a className="btn btn-white" href="#photos">{t(galleryPage.browse)}</a>
           </div>
         </div>

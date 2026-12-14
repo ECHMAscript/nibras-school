@@ -3,6 +3,7 @@ import logo from '../assets/logo.png'
 import { homeHref, isGalleryPage, links, nav, school, sectionHref, ui } from '../content'
 import { useLang } from '../lang'
 import { Icon } from './Art'
+import { ThemeButton } from './ThemeButton'
 
 export function Header({ onToggleLang }: { onToggleLang: () => void }) {
   const { lang, t } = useLang()
@@ -45,6 +46,7 @@ export function Header({ onToggleLang }: { onToggleLang: () => void }) {
           </span>
         </a>
         <div className="header-tools">
+          <ThemeButton />
           <button className="lang" onClick={onToggleLang} lang={lang === 'en' ? 'ar' : 'en'}>
             <Icon name="globe" /> {lang === 'en' ? 'العربية' : 'English'}
           </button>
@@ -72,9 +74,10 @@ export function Header({ onToggleLang }: { onToggleLang: () => void }) {
             </a>
           ))}
           <a className="nav-portal" href={links.portal}>{t(ui.portal)}</a>
+          <ThemeButton />
           <span className="nav-cta">
             <a className="pill pill-gold" href={links.register}>{t(ui.apply)}</a>
-            <a className="pill pill-green" href={links.map}>{t(ui.visit)}</a>
+            <a className="pill pill-brand" href={links.map}>{t(ui.visit)}</a>
           </span>
         </nav>
       </div>

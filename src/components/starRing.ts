@@ -6,6 +6,7 @@ interface Ring {
   radius: number
   cell: number
   band: number
+  colours: { base: string; mid: string; gold: string }
 }
 
 /** Traces an eight-point star (khatam): two squares, one turned 45 degrees. */
@@ -22,7 +23,7 @@ function star(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, tu
 
 /** Draws a ring of stars that grow and shrink as the light passes over them. */
 export function drawStarRing(ctx: CanvasRenderingContext2D, ring: Ring) {
-  const { width, height, x, y, radius, cell, band } = ring
+  const { width, height, x, y, radius, cell, band, colours } = ring
   ctx.clearRect(0, 0, width, height)
   ctx.lineWidth = 1.5
   const stars: { x: number; y: number; size: number; odd: boolean }[] = []
@@ -38,17 +39,17 @@ export function drawStarRing(ctx: CanvasRenderingContext2D, ring: Ring) {
   // Fills first, then gold, so overlapping neighbours never cut into the line work.
   for (const s of stars) {
     star(ctx, s.x, s.y, cell * 0.96 * s.size, (1 - s.size) * Math.PI * 0.5)
-    ctx.fillStyle = '#0a3a33'
+    ctx.fillStyle = colours.base
     ctx.fill()
   }
-  ctx.strokeStyle = '#d9ab4b'
+  ctx.strokeStyle = colours.gold
   for (const s of stars) {
     star(ctx, s.x, s.y, cell * 0.54 * s.size, (1 - s.size) * Math.PI * 0.5)
-    ctx.fillStyle = '#0f4a41'
+    ctx.fillStyle = colours.mid
     ctx.fill()
     ctx.stroke()
     star(ctx, s.x, s.y, cell * 0.3 * s.size, (1 - s.size) * -Math.PI)
-    ctx.fillStyle = s.odd ? '#d9ab4b' : '#0a3a33'
+    ctx.fillStyle = s.odd ? colours.gold : colours.base
     ctx.fill()
     ctx.stroke()
   }

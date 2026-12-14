@@ -1,6 +1,7 @@
 import { useLayoutEffect, useState, type ReactNode } from 'react'
 import type { Lang } from './content'
 import { LangContext } from './lang'
+import { ThemeProvider } from './components/ThemeButton'
 import { Header } from './components/Header'
 import { Footer } from './components/Sections'
 
@@ -29,9 +30,11 @@ export function Shell({ children }: { children: ReactNode }) {
 
   return (
     <LangContext value={lang}>
-      <Header onToggleLang={() => setLang(lang === 'en' ? 'ar' : 'en')} />
-      <main id="main">{children}</main>
-      <Footer />
+      <ThemeProvider>
+        <Header onToggleLang={() => setLang(lang === 'en' ? 'ar' : 'en')} />
+        <main id="main">{children}</main>
+        <Footer />
+      </ThemeProvider>
     </LangContext>
   )
 }

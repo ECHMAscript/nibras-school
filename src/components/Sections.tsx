@@ -71,7 +71,7 @@ export function Admissions() {
           <h2>{t(admissions.title)}</h2>
           <p>{t(admissions.body)}</p>
           <div className="actions">
-            <a className="btn btn-red" href={links.register}>{t(ui.applyNow)} <Icon name="arrow" /></a>
+            <a className="btn btn-main" href={links.register}>{t(ui.applyNow)} <Icon name="arrow" /></a>
             <a className="btn btn-white" href={links.documents}>{t(admissions.documents)}</a>
           </div>
         </div>

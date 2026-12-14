@@ -63,6 +63,8 @@ export function Hero() {
     const reach = Math.hypot(Math.max(move.x, width - move.x), Math.max(move.y, height - move.y))
     const cell = width < 700 ? 44 : 64
     const band = cell * 3.2
+    const css = getComputedStyle(document.documentElement)
+    const colours = { base: css.getPropertyValue('--brand'), mid: css.getPropertyValue('--brand-mid'), gold: css.getPropertyValue('--gold-light') }
     let frame = 0
     let start = 0
 
@@ -79,7 +81,7 @@ export function Hero() {
       const eased = p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2
       const r = -band + eased * (reach + band * 2)
       clip(r)
-      drawStarRing(ctx, { width, height, x: move.x, y: move.y, radius: r, cell, band })
+      drawStarRing(ctx, { width, height, x: move.x, y: move.y, radius: r, cell, band, colours })
       if (p < 1) {
         frame = requestAnimationFrame(step)
       } else {

@@ -17,15 +17,15 @@ export function Rosette({ className = '' }: { className?: string }) {
   )
 }
 
-/** Flowing ribbons in the four colours of the Union. */
+/** Flowing ribbons: the colours of the Union, or the blues of the logo. */
 export function Ribbon() {
   return (
     <svg className="ribbon" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
       <path fill="#fff" d="M0 84C280 176 560 148 840 88S1260 22 1440 40V181H0z" />
       <path fill="#c9a04a" d="M0 52C270 152 560 122 830 62S1250-6 1440 8V14C1250 0 1100 8 830 68S270 158 0 58z" />
-      <path fill="#0b6b45" d="M0 58C270 158 560 128 830 68 950 41 1050 24 1150 18 1060 36 960 62 840 92 560 160 280 188 0 100z" />
-      <path fill="#b5122b" d="M985 38C1150 6 1300 2 1440 14V66C1290 34 1140 26 985 38z" />
-      <path fill="#151515" d="M790 142C1000 92 1230 70 1440 106V158C1240 112 1010 112 790 142z" />
+      <path fill="var(--ribbon-1)" d="M0 58C270 158 560 128 830 68 950 41 1050 24 1150 18 1060 36 960 62 840 92 560 160 280 188 0 100z" />
+      <path fill="var(--ribbon-2)" d="M985 38C1150 6 1300 2 1440 14V66C1290 34 1140 26 985 38z" />
+      <path fill="var(--ribbon-3)" d="M790 142C1000 92 1230 70 1440 106V158C1240 112 1010 112 790 142z" />
     </svg>
   )
 }
@@ -129,13 +129,13 @@ export function Arcade() {
       {[14, 98, 182].map((x) => (
         <g key={x} transform={`translate(${x} 0)`}>
           <path fill="#c79f5f" d="M-5 292V170C-5 138 14 124 27 108 40 124 59 138 59 170v122z" />
-          <path fill="#0f4a41" d="M2 292V172C2 144 16 132 27 119 38 132 52 144 52 172v120z" />
+          <path fill="var(--brand-mid)" d="M2 292V172C2 144 16 132 27 119 38 132 52 144 52 172v120z" />
           <path fill="#e0b558" opacity=".85" d="M20 200c0-8 3-11 7-16 4 5 7 8 7 16v18H20z" />
           <path stroke="#c79f5f" strokeWidth="2" d="M27 119v65M2 236h50" fill="none" />
         </g>
       ))}
-      <path fill="#0f4a41" d="M268 292V190c0-18 7-26 14-32 6 8 12 16 12 34v100zM302 292v-92c0-14 5-20 9-25 5 6 9 14 9 28v89z" />
-      <g fill="#0b6b45"><Palm x={352} y={302} s={1.15} /><Palm x={392} y={302} s={0.75} /></g>
+      <path fill="var(--brand-mid)" d="M268 292V190c0-18 7-26 14-32 6 8 12 16 12 34v100zM302 292v-92c0-14 5-20 9-25 5 6 9 14 9 28v89z" />
+      <g fill="var(--palm)"><Palm x={352} y={302} s={1.15} /><Palm x={392} y={302} s={0.75} /></g>
     </svg>
   )
 }
@@ -144,18 +144,18 @@ export function Arcade() {
 export function Skyline() {
   return (
     <svg className="banner-art skyline-art" viewBox="0 0 720 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-      <g fill="#b9c9c0" opacity=".75">
+      <g fill="var(--haze)" opacity=".75">
         <path d="M40 302V214h26v-18h20v106zM96 302v-70h30v70zM134 302V184l16-14 16 14v118zM176 302v-92h24v92zM430 302V196h22v-20h16v126zM478 302v-84h30v84zM516 302V170l14-16 14 16v132zM556 302v-74h34v74zM600 302V202h24v-14h18v114zM650 302v-64h40v64z" />
       </g>
-      <path fill="#8fa99d" d="M300 302v-64h6v-44h6v-44h6v-42h5V60h3l3-52 3 52h3v48h5v42h6v44h6v44h6v64z" />
-      <g fill="#0f5a48">
+      <path fill="var(--haze-deep)" d="M300 302v-64h6v-44h6v-44h6v-42h5V60h3l3-52 3 52h3v48h5v42h6v44h6v44h6v64z" />
+      <g fill="var(--mosque)">
         <path d="M420 302V150h-4v-6h4v-38h-3v-5h3c0-13 4-21 7-31 3 10 7 18 7 31h3v5h-3v38h4v6h-4v152zM602 302V150h-4v-6h4v-38h-3v-5h3c0-13 4-21 7-31 3 10 7 18 7 31h3v5h-3v38h4v6h-4v152z" />
         <path d="M444 302v-72h30c0-34 24-48 44-78 20 30 44 44 44 78h30v72z" />
         <path d="M516 152v-16h3v16z" />
         <path d="M448 232c0-15 10-19 16-31 7 12 16 16 16 31zM556 232c0-15 9-19 16-31 6 12 16 16 16 31z" />
         <Palm x={392} y={304} s={0.9} /><Palm x={650} y={304} s={1.2} /><Palm x={694} y={304} s={0.85} />
       </g>
-      <path fill="#0f5a48" d="M520 122a9 9 0 1 0 4 13 7.500 7.500 0 1 1-4-13z" />
+      <path fill="var(--mosque)" d="M520 122a9 9 0 1 0 4 13 7.500 7.500 0 1 1-4-13z" />
       <path fill="#f5d48a" d="M508 302v-34c0-9 5-12 10-19 5 7 10 10 10 19v34zM466 302v-24c0-6 3-8 7-13 4 5 7 7 7 13v24zM556 302v-24c0-6 3-8 7-13 4 5 7 7 7 13v24z" />
       <path fill="#d8b67c" d="M0 320c150-24 420-32 720-20v20z" />
     </svg>
