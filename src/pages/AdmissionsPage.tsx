@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { contact, links, ui } from '../content'
+import { contact, links, school, ui } from '../content'
 import { useLang } from '../lang'
 import { Icon } from '../components/Art'
 import { Shell } from '../Shell'
@@ -127,6 +127,7 @@ function Folder() {
             ))}
           </ul>
           <p className="folder-privacy">{t(folder.privacy)}</p>
+          <p className="print-only">{t(school)} · {contact.phones.join(' · ')} · {contact.email}</p>
           <div className="actions folder-actions">
             <button className="btn btn-brand" onClick={() => window.print()}>{t(folder.print)}</button>
             <button className="btn btn-white" onClick={() => setTicks(ticks.map(() => false))} disabled={count === 0}>{t(folder.clear)}</button>

@@ -274,7 +274,10 @@
   .adm-ask a { justify-content: center; }
 }
 
+/* Shown only on paper, so a printed checklist says whose it is. */
+.print-only { display: none; }
 @media print {
+  .print-only { display: block; margin-top: 18px; font-size: .9rem; }
   .header, .footer, main > section:not(.folder) { display: none !important; }
   .folder { padding: 0; background: none; }
   .folder-grid { display: block; }
