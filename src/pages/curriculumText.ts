@@ -55,10 +55,11 @@ export const block = {
 
 export const scale = {
   title: { en: 'KG to Grade 12', ar: 'من الروضة إلى الصف الثاني عشر' },
-  lede: { en: 'One bay for each year: two in kindergarten, then twelve grades.', ar: 'لكل سنة قوس: سنتان في الروضة، ثم اثنا عشر صفًا.' },
+  lede: { en: 'One arch for each year: two in kindergarten, then twelve grades.', ar: 'لكل سنة قوس: سنتان في الروضة، ثم اثنا عشر صفًا.' },
   kg: { en: 'KG', ar: 'الروضة' },
   grades: { en: 'Grades', ar: 'الصفوف' },
-  kgYear: { en: 'KG', ar: 'روضة' },
+  /** KG1 and KG2 as on the Admissions page; Arabic keeps a space before the digit. */
+  kgYear: { en: 'KG', ar: 'روضة ' },
   grade: { en: 'Grade', ar: 'الصف' },
   missing: {
     en: 'Subjects and programs, stage by stage: to be supplied by the school.',

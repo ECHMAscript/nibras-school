@@ -181,7 +181,7 @@ function TitleBlock() {
 }
 
 /*
- * The scale bar under the plan: one pointed arch per year, KG1 to Grade 12.
+ * The row of arches under the plan: one pointed arch per year, KG1 to Grade 12.
  * Each arch is equilateral (two arcs whose radius is the span, centred on the opposite
  * springing point), and each starts where the last ends, so the piers are shared exactly.
  */
@@ -211,7 +211,7 @@ function Scale() {
       <p>{t(scale.lede)}</p>
       <ol className="visually-hidden">
         {Array.from({ length: BAYS }, (_, i) => (
-          <li key={i}>{i < 2 ? `${t(scale.kgYear)} ${num(i + 1, lang)}` : `${t(scale.grade)} ${num(i - 1, lang)}`}</li>
+          <li key={i}>{i < 2 ? `${t(scale.kgYear)}${num(i + 1, lang)}` : `${t(scale.grade)} ${num(i - 1, lang)}`}</li>
         ))}
       </ol>
       <svg className="scale" viewBox={`0 0 ${width} 184`} aria-hidden="true">
