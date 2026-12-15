@@ -25,19 +25,36 @@ export function Hero() {
   const slideRefs = useRef<(HTMLDivElement | null)[]>([])
   const stars = useRef<(HTMLButtonElement | null)[]>([])
   const touch = useRef<{ x: number; y: number } | null>(null)
+  // Only the first photo loads with the page; each other one loads just before it can be shown.
+  const [wanted, setWanted] = useState(() => new Set([0]))
+  const want = useCallback((i: number) => setWanted((had) => (had.has(i) ? had : new Set(had).add(i))), [])
 
   // Every change spreads from the star of the slide being chosen.
   const go = useCallback(
     (index: number) => {
       const to = (index + slides.length) % slides.length
       if (move || to === current) return
+      want(to)
       if (prefersReducedMotion()) return setCurrent(to)
       const box = root.current!.getBoundingClientRect()
       const mark = stars.current[to]!.getBoundingClientRect()
       setMove({ to, x: mark.x - box.x + mark.width / 2, y: mark.y - box.y + mark.height / 2 })
     },
-    [current, move],
+    [current, move, want],
   )
+
+  // Once the photo on show has arrived, fetch the one that comes next.
+  useEffect(() => {
+    const next = () => want((current + 1) % slides.length)
+    const shown = slideRefs.current[current]?.querySelector('img')
+    if (!shown || shown.complete) return next()
+    shown.addEventListener('load', next, { once: true })
+    shown.addEventListener('error', next, { once: true })
+    return () => {
+      shown.removeEventListener('load', next)
+      shown.removeEventListener('error', next)
+    }
+  }, [current, want])
 
   useEffect(() => {
     if (!playing || held || move) return
@@ -137,7 +154,7 @@ export function Hero() {
             aria-hidden={i !== lit}
             inert={i !== lit}
           >
-            <Photo className="slide-photo" src={slide.image} alt={t(slide.alt)} style={{ objectPosition: slide.focus }} fetchPriority={i === 0 ? 'high' : 'low'} />
+            <Photo className="slide-photo" src={wanted.has(i) ? slide.image : undefined} alt={t(slide.alt)} style={{ objectPosition: slide.focus }} fetchPriority={i === 0 ? 'high' : 'low'} />
             <Rosette />
             <div className="wrap slide-copy">
               <Title>{t(slide.title)}</Title>
