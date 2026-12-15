@@ -12,10 +12,11 @@ import './pages.css'
 import App from './App'
 import { GalleryPage } from './GalleryPage'
 import { AboutPage } from './pages/AboutPage'
+import { AdmissionsPage } from './pages/AdmissionsPage'
 import { page, type Page } from './content'
 import type { ComponentType } from 'react'
 
-const pages: Partial<Record<Page, ComponentType>> = { gallery: GalleryPage, about: AboutPage }
+const pages: Partial<Record<Page, ComponentType>> = { gallery: GalleryPage, about: AboutPage, admissions: AdmissionsPage }
 const Current = pages[page] ?? App
 
 createRoot(document.getElementById('root')!).render(

@@ -31,7 +31,7 @@ export type Page = 'home' | 'gallery' | 'about' | 'admissions' | 'contact' | 'cu
 export const page = (document.documentElement.dataset.page ?? 'home') as Page
 export const isGalleryPage = page === 'gallery'
 /** Pages that exist so far. A nav item for any other id points at a section of the home page. */
-export const builtPages = new Set<string>(['gallery', 'about'])
+export const builtPages = new Set<string>(['gallery', 'about', 'admissions'])
 const home = page === 'home' ? '' : '../'
 export const homeHref = home || '#main'
 export const pageHref = (id: string) => (id === page ? '#main' : `${home}${id}/`)
