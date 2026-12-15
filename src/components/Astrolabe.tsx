@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import { galleryHref, galleryIntro, photos, ui } from '../content'
 import { useLang } from '../lang'
 import { Icon } from './Art'
@@ -27,6 +27,9 @@ export function Astrolabe() {
   const [step, setStep] = useState(0)
   const [shown, setShown] = useState<number | null>(null)
   const active = ((step % dial.length) + dial.length) % dial.length
+  // The centre shows one photo at a time: fetch it and its two neighbours, and keep any already fetched.
+  const fetched = useRef(new Set<number>()).current
+  for (const by of [-1, 0, 1]) fetched.add((active + by + dial.length) % dial.length)
 
   const pick = (i: number) => {
     let by = (i - active + dial.length) % dial.length
@@ -68,7 +71,7 @@ export function Astrolabe() {
           </svg>
           <button className="dial-centre" aria-label={`${t(ui.opens)}: ${t(dial[active].caption)}`} onClick={() => setShown(active)}>
             {dial.map((photo, i) => (
-              <Photo key={photo.src} className={i === active ? 'on' : ''} src={photo.src} alt="" loading="lazy" sizes="(max-width: 860px) 66vw, 450px" style={{ objectPosition: photo.focus }} />
+              <Photo key={photo.src} className={i === active ? 'on' : ''} src={fetched.has(i) ? photo.src : undefined} alt="" loading="lazy" sizes="(max-width: 860px) 66vw, 450px" style={{ objectPosition: photo.focus }} />
             ))}
           </button>
           <ul className="dial-photos">
