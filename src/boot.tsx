@@ -8,7 +8,6 @@ import '@fontsource/ibm-plex-sans-arabic/600.css'
 import './themes.css'
 import './styles.css'
 import './media.css'
-import './pages.css'
 
 /**
  * Shows one page. Each page's HTML loads its own entry in src/entries, so a
