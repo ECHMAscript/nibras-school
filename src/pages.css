@@ -366,96 +366,99 @@
 
 /* ---------- Curriculum ---------- */
 
-/* A blueprint sheet: fine gold grid on the deepest brand colour. */
-.blueprint { --bp-line: color-mix(in srgb, var(--gold-light) 70%, transparent); --bp-faint: color-mix(in srgb, var(--gold-light) 10%, transparent); padding-block: clamp(40px, 6vw, 80px); color: var(--paper); background: linear-gradient(var(--bp-faint) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, var(--bp-faint) 1px, transparent 1px) 0 0 / 24px 24px, var(--brand-deep); }
-.blueprint .kicker { color: var(--gold-light); }
-.bp-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 6px 48px; }
-.bp-head .kicker { grid-column: 1 / -1; }
-.bp-head h1 { font-size: clamp(3rem, 7vw, 5.6rem); line-height: 1; }
-[lang='ar'] .bp-head h1 { line-height: 1.4; }
-.bp-head p:last-child { max-width: 52ch; padding-bottom: 8px; font-size: 1.12rem; color: var(--soft); }
-.bp-sheet { margin: clamp(32px, 4vw, 56px) 0 0; padding: clamp(16px, 2.5vw, 32px); border: 1px solid var(--bp-line); outline: 1px solid var(--bp-line); outline-offset: 6px; }
+/* One architect's sheet on the deepest brand colour. The only grid is the plan's own. */
+.cur { --cur-line: color-mix(in srgb, var(--gold-light) 72%, transparent); --cur-faint: color-mix(in srgb, var(--gold-light) 14%, transparent); padding-block: clamp(40px, 6vw, 80px); background: var(--brand-deep); color: var(--paper); }
+.cur .kicker { color: var(--gold-light); }
+.cur-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 6px 48px; }
+.cur-head .kicker { grid-column: 1 / -1; }
+.cur-head h1 { font-size: clamp(3rem, 7vw, 5.6rem); line-height: 1; }
+[lang='ar'] .cur-head h1 { line-height: 1.4; }
+.cur-lede { max-width: 52ch; padding-bottom: 8px; font-size: 1.12rem; color: var(--soft); }
 
-.bp-dimension { position: relative; display: flex; justify-content: space-between; margin-bottom: 18px; padding-inline: 2px; font: 600 .9rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-light); }
-[lang='ar'] .bp-dimension { letter-spacing: 0; font-size: 1rem; }
-.bp-dimension::before { content: ''; position: absolute; inset: auto 0 -9px; height: 1px; background: var(--gold-light); }
-.bp-dimension::after { content: ''; position: absolute; inset: auto 0 -14px; height: 11px; border-inline: 1px solid var(--gold-light); }
-.bp-dimension span { padding-bottom: 4px; background: var(--brand-deep); padding-inline: 6px; }
+.cur-sheet { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: 32px clamp(32px, 4vw, 64px); margin-top: clamp(32px, 4vw, 56px); }
+.cur-plan { margin: 0; container-type: inline-size; }
+.cur-plan figcaption { margin-top: 12px; font-size: .92rem; color: var(--soft-2); }
 
-/* Four rooms in a pinwheel round the court. Walls are double lines. */
-.bp-plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: minmax(150px, auto) minmax(260px, auto) minmax(150px, auto); grid-template-areas: 'a a b' 'd c b' 'd e e'; border: 6px double var(--gold-light); }
-.bp-room, .bp-court { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 28px; border: 3px double var(--bp-line); }
-.bp-room.r1 { grid-area: a; }
-.bp-room.r2 { grid-area: b; }
-.bp-room.r3 { grid-area: e; }
-.bp-room.r4 { grid-area: d; }
-.bp-court { grid-area: c; align-items: center; text-align: center; background: color-mix(in srgb, var(--gold-light) 6%, transparent); }
-/* Tiled floor at the edges of the court, clear in the middle where the words are. */
-.bp-court::before { content: ''; position: absolute; inset: 0; background: var(--lattice) center / 48px; opacity: .45; mask-image: radial-gradient(closest-side, transparent 55%, #000); pointer-events: none; }
-.bp-court > * { position: relative; }
-.bp-tag { font: 600 .74rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); }
-[lang='ar'] .bp-tag { font-size: .88rem; letter-spacing: 0; }
-.bp-room h2 { margin-top: 10px; font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
-/* Door symbols: a gap in the wall and the arc of the door swinging into the court. */
-.bp-door { position: absolute; width: 46px; height: 46px; border: 0 solid var(--gold-light); }
-.r1 .bp-door { bottom: -3px; inset-inline-start: 46%; border-top-width: 1px; border-inline-start-width: 1px; border-start-start-radius: 100%; translate: 0 100%; background: linear-gradient(var(--brand-deep), var(--brand-deep)) top / 100% 4px no-repeat; }
-.r2 .bp-door { inset-inline-start: -3px; top: 46%; translate: -100% 0; border-top-width: 1px; border-inline-end-width: 1px; border-start-end-radius: 100%; }
-.r3 .bp-door { top: -3px; inset-inline-end: 46%; translate: 0 -100%; border-bottom-width: 1px; border-inline-end-width: 1px; border-end-end-radius: 100%; }
-.r4 .bp-door { inset-inline-end: -3px; bottom: 46%; translate: 100% 0; border-bottom-width: 1px; border-inline-start-width: 1px; border-end-start-radius: 100%; }
-[dir='rtl'] .r2 .bp-door { translate: 100% 0; }
-[dir='rtl'] .r4 .bp-door { translate: -100% 0; }
-.bp-fountain { width: 92px; height: 92px; margin-block: 14px 10px; fill: none; stroke: var(--gold-light); stroke-width: 1.4; }
-.bp-court h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
-.bp-court ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-top: 12px; font-size: .95rem; color: var(--soft); }
-.bp-court li { display: inline-flex; align-items: center; gap: 8px; }
-.bp-court li::before { content: ''; width: 7px; height: 7px; rotate: 45deg; background: var(--gold-light); }
+/* The drawing. Stroke widths are in the plan's own units, so they scale with it. */
+.plan { display: block; width: 100%; height: auto; fill: none; shape-rendering: geometricPrecision; }
+.plan-grid { stroke: var(--cur-faint); stroke-width: 1; }
+.plan-ring { stroke: var(--cur-line); stroke-width: 1.25; }
+.plan-line { stroke: var(--cur-line); stroke-width: 1.5; }
+.plan-wall { stroke: var(--gold-light); stroke-width: 4; stroke-linecap: square; }
+.plan text { fill: var(--paper); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--brand-deep); stroke-width: 8px; stroke-linejoin: round; }
+.plan-tag { fill: var(--brand-deep); stroke: var(--gold-light); stroke-width: 1.5; }
+.plan-num { font: 600 18px var(--body); fill: var(--gold-light) !important; stroke: none !important; }
+.plan-name { font: 600 24px var(--display); }
+.plan-court-tag { font: 600 15px var(--body); letter-spacing: .16em; fill: var(--gold-light) !important; }
+[lang='ar'] .plan-court-tag { font-size: 18px; letter-spacing: 0; }
+.plan-court { font: 700 31px var(--display); stroke-width: 12px !important; }
+/* Below this width the room names would be smaller than body text: the schedule names them. */
+@container (max-width: 520px) {
+  .plan-name { display: none; }
+  .plan-num { font-size: 24px; }
+  .plan-tag { r: 22px; }
+  .plan-court { font-size: 36px; }
+}
+
+/* Schedule of spaces */
+.cur-schedule { width: 100%; border-collapse: collapse; }
+.cur-schedule caption { display: table-caption; padding-bottom: 12px; text-align: start; }
+.cur-schedule thead th { padding: 0 0 8px; border-bottom: 1px solid var(--cur-line); font: 600 .78rem/1.2 var(--body); letter-spacing: .1em; text-transform: uppercase; text-align: start; color: var(--soft-2); }
+[lang='ar'] .cur-schedule thead th { font-size: .9rem; letter-spacing: 0; }
+.cur-schedule td, .cur-schedule tbody th { padding: 14px 0; border-bottom: 1px solid var(--cur-faint); vertical-align: top; text-align: start; }
+.cur-schedule td { width: 56px; }
+.cur-schedule tbody th { font: 600 clamp(1.25rem, 2vw, 1.5rem)/1.3 var(--display); }
+.cur-kind { display: block; margin-bottom: 2px; font: 600 .74rem/1.4 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); }
+[lang='ar'] .cur-kind { font-size: .86rem; letter-spacing: 0; }
+/* The same tag as on the plan: a gold ring round the number. */
+.cur-no { font-variant-numeric: lining-nums; display: inline-grid; place-items: center; width: 34px; height: 34px; border: 1.5px solid var(--gold-light); border-radius: 50%; font: 600 .9rem/1 var(--body); color: var(--gold-light); }
+.cur-no.court { position: relative; }
+.cur-no.court::before, .cur-no.court::after { content: ''; position: absolute; width: 14px; height: 14px; border: 1.5px solid var(--gold-light); }
+.cur-no.court::after { rotate: 45deg; }
+.cur-court-row td, .cur-court-row th { border-bottom: 0; }
+.cur-schedule ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; margin: 12px 0 0; padding: 0; list-style: none; font: 400 .98rem/1.4 var(--body); color: var(--soft); }
+.cur-schedule li { display: flex; align-items: baseline; gap: 8px; }
+.cur-schedule li::before { content: ''; flex: none; width: 7px; height: 7px; rotate: 45deg; translate: 0 -2px; background: var(--gold-light); }
 
 /* Title block, as in the corner of a drawing */
-.bp-block { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 24px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--bp-line); }
-.bp-block dl { display: flex; flex-wrap: wrap; margin: 0; border: 1px solid var(--bp-line); }
-.bp-block dl > div { padding: 10px 16px; border-inline-end: 1px solid var(--bp-line); }
-.bp-block dl > div:last-child { border-inline-end: 0; }
-.bp-block dt { font-size: .78rem; color: var(--soft-2); }
-.bp-block dd { margin: 0; font: 600 1.02rem/1.35 var(--display); }
-.bp-block .bp-school { display: flex; align-items: center; }
-.bp-block .bp-school dd { color: var(--gold-light); }
-.bp-block p { grid-column: 1; font-size: .92rem; color: var(--soft-2); }
-.bp-north { grid-column: 2; grid-row: 1 / span 2; width: 52px; height: 62px; fill: none; stroke: var(--gold-light); stroke-width: 1.2; }
-.bp-north path { fill: var(--gold-light); }
-.bp-north text { fill: var(--gold-light); stroke: none; font: 600 11px var(--body); text-anchor: middle; }
+.cur-block { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 24px 0 0; border: 1px solid var(--cur-line); }
+.cur-block > div { padding: 10px 16px; border-top: 1px solid var(--cur-line); }
+.cur-block > div:nth-child(even) { border-inline-end: 1px solid var(--cur-line); }
+.cur-block .cur-school, .cur-block .cur-span { grid-column: 1 / -1; border-inline-end: 0; }
+.cur-block .cur-school { border-top: 0; }
+.cur-block dt { font-size: .78rem; color: var(--soft-2); }
+.cur-block dd { margin: 0; font: 600 1.02rem/1.35 var(--display); }
+.cur-block .cur-school dd { color: var(--gold-light); }
 
-/* The colonnade: one arch per year, KG1 to Grade 12 */
-.colonnade { margin-top: clamp(40px, 5vw, 64px); }
-.colonnade ol { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 8px; margin: 16px 0 0; padding: 0 0 0; list-style: none; border-bottom: 3px double var(--gold-light); }
-.colonnade li { display: grid; place-items: end center; height: clamp(84px, 9vw, 128px); padding-bottom: 12px; border: 1.5px solid var(--bp-line); border-bottom: 0; border-radius: 999px 999px 0 0; font: 600 clamp(1.05rem, 1.6vw, 1.5rem)/1 var(--display); color: var(--paper); }
-.colonnade li.kg { font-size: clamp(.8rem, 1.1vw, 1rem); color: var(--gold-light); border-color: var(--gold-light); background: color-mix(in srgb, var(--gold-light) 8%, transparent); }
-.colonnade-legend { margin-block: 12px 20px; font-size: .95rem; color: var(--soft-2); }
-.colonnade .placeholder { margin-bottom: 14px; }
-.colonnade .text-link { color: var(--gold-light); }
-.colonnade .text-link .icon { color: var(--gold-light); }
+/* Scale bar: one arch per year */
+.cur-scale { margin-top: clamp(48px, 6vw, 80px); }
+.cur-scale h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+.cur-scale > p { margin-top: 6px; color: var(--soft); }
+.scale { display: block; width: 100%; max-width: 900px; height: auto; margin-block: 20px 28px; fill: none; shape-rendering: geometricPrecision; }
+.scale-line { stroke: var(--cur-line); stroke-width: 1.5; }
+.scale-wall { stroke: var(--gold-light); stroke-width: 3; }
+.scale-kg { fill: color-mix(in srgb, var(--gold-light) 18%, transparent); }
+.scale text { text-anchor: middle; fill: var(--paper); }
+.scale-group { font: 600 15px var(--body); letter-spacing: .14em; text-transform: uppercase; fill: var(--gold-light) !important; }
+[lang='ar'] .scale-group { font-size: 17px; letter-spacing: 0; }
+.scale-num { font: 600 20px var(--display); font-variant-numeric: lining-nums; }
+.scale-num.kg { fill: var(--gold-light); }
+.cur-scale .placeholder { max-width: 900px; margin-bottom: 14px; }
+.cur-scale .text-link, .cur-scale .text-link .icon { color: var(--gold-light); }
 
-@media (max-width: 860px) {
-  .bp-head { grid-template-columns: minmax(0, 1fr); }
-  .bp-plan { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: 'c c' 'a b' 'e d'; }
-  .bp-room { min-height: 130px; padding: 20px; }
-  .bp-court { padding-block: 28px; }
-  /* Rooms sit below the court here: each keeps a doorway in its top wall. */
-  .bp-door, .r1 .bp-door, .r2 .bp-door, .r3 .bp-door, .r4 .bp-door, [dir='rtl'] .r2 .bp-door, [dir='rtl'] .r4 .bp-door { inset: -3px auto auto 28px; width: 46px; height: 3px; border: 0; border-radius: 0; translate: none; background: var(--brand-deep); }
-  [dir='rtl'] .bp-door, [dir='rtl'] .bp-room .bp-door { inset: -3px 28px auto auto; }
-  .bp-block { grid-template-columns: minmax(0, 1fr); }
-  .bp-north { display: none; }
-  .colonnade ol { grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 14px; border-bottom: 0; }
-  .colonnade li { border-bottom: 3px double var(--gold-light); }
-  .colonnade li.kg { padding-inline: 2px; font-size: .72rem; line-height: 1.25; text-align: center; }
+@media (max-width: 900px) {
+  .cur-head { grid-template-columns: minmax(0, 1fr); }
+  .cur-sheet { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
-  .bp-sheet { padding: 12px; outline-offset: 4px; }
-  .bp-plan { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'c' 'a' 'b' 'e' 'd'; }
-  .bp-room { min-height: 0; padding: 18px; }
-  .bp-room h2 { font-size: 1.4rem; }
-  .bp-block dl { flex-direction: column; }
-  .bp-block dl > div { border-inline-end: 0; border-bottom: 1px solid var(--bp-line); }
-  .bp-block dl > div:last-child { border-bottom: 0; }
+  /* The scale bar shrinks with the screen; its words grow inside it to stay readable. */
+  .scale-group, [lang='ar'] .scale-group { font-size: 24px; letter-spacing: .06em; }
+  .scale-num { font-size: 27px; }
+}
+@media (max-width: 480px) {
+  .cur-schedule ul { grid-template-columns: minmax(0, 1fr); }
+  .cur-block { grid-template-columns: minmax(0, 1fr); }
+  .cur-block > div:nth-child(even) { border-inline-end: 0; }
 }
 
 /* ---------- Careers ---------- */
