@@ -87,22 +87,7 @@ function Schedule() {
           <h2 id="schedule-title">{t(schedule.title)}</h2>
           <p className="schedule-body">{t(schedule.body)}</p>
           <Placeholder>
-            <div className="table-scroll">
-              <table>
-                <thead>
-                  <tr>{schedule.cols.map((col) => <th key={col.en} scope="col">{t(col)}</th>)}</tr>
-                </thead>
-                <tbody>
-                  {schedule.rows.map((row) => (
-                    <tr key={row.en}>
-                      <th scope="row">{t(row)}</th>
-                      <td data-label={t(schedule.cols[1])}>{t(schedule.missing)}</td>
-                      <td data-label={t(schedule.cols[2])}>{t(schedule.missing)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <p>{t(schedule.missing)}</p>
           </Placeholder>
           <a className="text-link" href={links.curriculum}>{t(schedule.official)} <Icon name="external" /></a>
         </div>

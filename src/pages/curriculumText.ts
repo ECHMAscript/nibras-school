@@ -44,19 +44,13 @@ export const schedule = {
   kicker: { en: 'Schedule', ar: 'الجدول' },
   title: { en: 'Subjects, stage by stage', ar: 'المواد، مرحلة بمرحلة' },
   body: {
-    en: 'The school has not yet supplied its subject list for this site. The table keeps a place for it.',
-    ar: 'لم تزوّدنا المدرسة بعد بقائمة موادها لهذا الموقع، ويحفظ الجدول مكانها.',
+    en: 'The school has not yet supplied its subject list for this site. This space is kept for it.',
+    ar: 'لم تزوّدنا المدرسة بعد بقائمة موادها لهذا الموقع، وهذه المساحة محفوظة لها.',
   },
-  cols: [
-    { en: 'Stage', ar: 'المرحلة' },
-    { en: 'Subjects', ar: 'المواد' },
-    { en: 'Languages of teaching', ar: 'لغات التدريس' },
-  ] satisfies Text[],
-  rows: [
-    { en: 'Kindergarten', ar: 'رياض الأطفال' },
-    { en: 'Grades 1 to 12', ar: 'الصفوف من ١ إلى ١٢' },
-  ] satisfies Text[],
-  missing: { en: 'To be supplied by the school', ar: 'تُضاف عند استلامها من المدرسة' },
+  missing: {
+    en: 'Subjects and programmes, stage by stage, from KG to Grade 12: to be supplied by the school.',
+    ar: 'المواد والبرامج لكل مرحلة، من الروضة حتى الصف الثاني عشر: تُضاف عند استلامها من المدرسة.',
+  },
   official: { en: 'Curriculum page on the school’s current website', ar: 'صفحة المنهاج على موقع المدرسة الحالي' },
 }
 

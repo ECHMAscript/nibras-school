@@ -330,6 +330,8 @@
 .message { display: block; margin-top: 22px; }
 .message textarea { display: block; width: 100%; min-height: 160px; padding: 4px 16px; border: 1.5px solid var(--line); border-radius: 8px; background: repeating-linear-gradient(transparent 0 33px, var(--line) 33px 34px) 0 4px; background-attachment: local; font: 400 1.05rem/34px var(--body); color: var(--ink); resize: vertical; }
 .message textarea:focus { border-color: var(--brand); }
+.cv-note { display: flex; gap: 8px; margin-top: 12px; font-size: .95rem; font-weight: 500; color: var(--accent); }
+.cv-note .icon { flex: none; margin-top: 2px; color: var(--gold); }
 .sign { margin-top: 18px; font: italic 400 1.1rem/1.6 var(--display); color: var(--muted); }
 .sign span { font-style: normal; font-weight: 700; color: var(--brand); }
 .letter-send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
@@ -395,8 +397,6 @@
 .bp-tag { font: 600 .74rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); }
 [lang='ar'] .bp-tag { font-size: .88rem; letter-spacing: 0; }
 .bp-room h2 { margin-top: 10px; font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
-.bp-room { transition: background-color .3s; }
-.bp-room:hover { background: color-mix(in srgb, var(--gold-light) 12%, transparent); }
 /* Door symbols: a gap in the wall and the arc of the door swinging into the court. */
 .bp-door { position: absolute; width: 46px; height: 46px; border: 0 solid var(--gold-light); }
 .r1 .bp-door { bottom: -3px; inset-inline-start: 46%; border-top-width: 1px; border-inline-start-width: 1px; border-start-start-radius: 100%; translate: 0 100%; background: linear-gradient(var(--brand-deep), var(--brand-deep)) top / 100% 4px no-repeat; }
@@ -430,13 +430,7 @@
 .schedule-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px clamp(32px, 5vw, 72px); align-items: start; }
 .schedule h2 { margin-top: 8px; color: var(--brand); }
 .schedule-body { margin-block: 10px 30px; color: var(--muted); }
-.schedule .placeholder { font-style: normal; margin-bottom: 18px; }
-.table-scroll { overflow-x: auto; }
-.schedule table { width: 100%; border-collapse: collapse; font-size: .98rem; }
-.schedule th, .schedule td { padding: 14px 12px; border-bottom: 1px dashed var(--gold); text-align: start; vertical-align: top; }
-.schedule thead th { font-size: .85rem; color: var(--brand); border-bottom: 2px solid var(--brand); }
-.schedule tbody th { font-weight: 600; color: var(--ink); white-space: nowrap; }
-.schedule td { font-style: italic; color: var(--muted); }
+.schedule .placeholder { margin-bottom: 18px; }
 .benchmark { position: relative; padding: 32px; border-radius: 18px; background: var(--stone); overflow: hidden; }
 .benchmark-star { position: absolute; top: -56px; inset-inline-end: -56px; width: 150px; height: 150px; fill: none; stroke: var(--gold-light); stroke-width: 1.5; opacity: .6; }
 .benchmark h2 { position: relative; margin: 0 0 12px; font-size: 1.6rem; }
@@ -461,11 +455,6 @@
   .bp-block dl > div { border-inline-end: 0; border-bottom: 1px solid var(--bp-line); }
   .bp-block dl > div:last-child { border-bottom: 0; }
   .benchmark { padding: 24px; }
-  /* The schedule reads as cards of label and value rather than a squeezed table. */
-  .schedule thead { display: none; }
-  .schedule tr { display: grid; padding-block: 8px; border-bottom: 1px dashed var(--gold); }
-  .schedule :is(th, td) { padding: 4px 0; border: 0; white-space: normal; }
-  .schedule td::before { content: attr(data-label) ': '; font-style: normal; font-weight: 600; color: var(--brand); }
 }
 
 /* ---------- Careers ---------- */

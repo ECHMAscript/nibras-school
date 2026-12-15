@@ -25,6 +25,7 @@ export const letter = {
   reply: { en: 'Your email or phone number', ar: 'بريدك الإلكتروني أو رقم هاتفك' },
   message: { en: 'Your message', ar: 'رسالتك' },
   thanks: { en: 'With thanks,', ar: 'مع الشكر،' },
+  cv: { en: 'Email cannot carry attachments from this page: attach your CV in your email app before sending.', ar: 'لا يمكن إرفاق الملفات من هذه الصفحة: أرفق سيرتك الذاتية في تطبيق البريد قبل الإرسال.' },
   send: { en: 'Open in my email app', ar: 'افتح في تطبيق البريد' },
   how: {
     en: 'This opens your own email app with the letter written out, ready to send to',

@@ -22,8 +22,8 @@ export const board = {
   stage: { en: 'KG to Grade 12', ar: 'من الروضة إلى الصف ١٢' },
   status: { en: 'To be supplied by the school', ar: 'تُضاف عند استلامها من المدرسة' },
   note: {
-    en: 'No vacancies are listed on this site yet. When the school supplies them, each role will take a row on this board.',
-    ar: 'لا توجد شواغر معروضة على هذا الموقع بعد. وعندما تزوّدنا بها المدرسة، ستأخذ كل وظيفة سطرًا في هذه اللوحة.',
+    en: 'Vacancies: to be supplied by the school. Each role will take a row on this board.',
+    ar: 'الشواغر: تُضاف عند استلامها من المدرسة، وستأخذ كل وظيفة سطرًا في هذه اللوحة.',
   },
 }
 

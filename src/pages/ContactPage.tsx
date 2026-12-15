@@ -119,8 +119,9 @@ function Letter() {
       </p>
       <label className="message">
         <span className="visually-hidden">{t(letter.message)}</span>
-        <textarea required rows={6} placeholder={t(letter.message)} value={message} onChange={(e) => setMessage(e.target.value)} />
+        <textarea required rows={6} maxLength={1200} placeholder={t(letter.message)} value={message} onChange={(e) => setMessage(e.target.value)} />
       </label>
+      {topic === 2 && <p className="cv-note"><Icon name="arrow" /> {t(letter.cv)}</p>}
       <p className="sign">{t(letter.thanks)}<br /><span>{name || '…'}</span></p>
       <div className="letter-send">
         <button className="btn btn-main" type="submit">{t(letter.send)} <Icon name="arrow" /></button>
