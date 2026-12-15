@@ -1,5 +1,5 @@
 import logo from '../assets/logo.png'
-import { about, admissions, builtPages, contact, features, footer, links, nav, school, sectionHref, ui, values, valuesIntro } from '../content'
+import { about, admissions, builtPages, contact, features, footer, links, nav, school, socialLabel, sectionHref, ui, values, valuesIntro } from '../content'
 import { useLang } from '../lang'
 import { Photo } from './Photo'
 import { Arcade, Icon, LineIcon, Rosette, Skyline } from './Art'
@@ -123,7 +123,7 @@ export function Footer() {
           <h2>{t(footer.follow)}</h2>
           <div className="socials">
             {socials.map((name) => (
-              <a key={name} href={links[name]} aria-label={name[0].toUpperCase() + name.slice(1)}><Icon name={name} /></a>
+              <a key={name} href={links[name]} aria-label={socialLabel[name]}><Icon name={name} /></a>
             ))}
           </div>
         </div>

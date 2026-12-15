@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import logo from '../assets/logo.png'
-import { contact, footer, links, pageHref, ui } from '../content'
+import { contact, footer, links, pageHref, socialLabel, ui } from '../content'
 import { useLang } from '../lang'
 import { Icon } from '../components/Art'
 import { Placeholder } from '../components/Placeholder'
@@ -60,7 +60,7 @@ function Channels() {
           <dt>{t(contactPage.follow)}</dt>
           <dd className="channel-socials">
             {socials.map((name) => (
-              <a key={name} href={links[name]} aria-label={name[0].toUpperCase() + name.slice(1)}><Icon name={name} /></a>
+              <a key={name} href={links[name]} aria-label={socialLabel[name]}><Icon name={name} /></a>
             ))}
             <a className="channel-portal" href={links.portal}><Icon name="person" /> {t(ui.portal)}</a>
           </dd>

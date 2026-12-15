@@ -4,7 +4,7 @@ import type { Text } from '../content'
 export const intro = {
   title: { en: 'Admissions', ar: 'القبول والتسجيل' },
   lede: {
-    en: 'Five steps from first enquiry to registration, the eight documents to bring, and the age for each grade.',
+    en: 'Five steps from first inquiry to registration, the eight documents to bring, and the age for each grade.',
     ar: 'خمس خطوات من أول استفسار حتى إتمام التسجيل، والمستندات الثمانية المطلوبة، والعمر المناسب لكل صف.',
   },
   jump: { en: 'On this page', ar: 'في هذه الصفحة' },
@@ -14,7 +14,7 @@ export const intro = {
 } satisfies Record<string, Text>
 
 export const route = {
-  title: { en: 'From enquiry to enrolment', ar: 'من الاستفسار إلى التسجيل' },
+  title: { en: 'From inquiry to enrollment', ar: 'من الاستفسار إلى التسجيل' },
   steps: [
     {
       title: { en: 'Apply', ar: 'قدّم طلبك' },
@@ -45,7 +45,7 @@ export const route = {
 export const folder = {
   title: { en: 'Your registration folder', ar: 'ملف التسجيل' },
   body: {
-    en: 'Bring these eight documents when you are invited to complete registration. Tick each one as you gather it.',
+    en: 'Bring these eight documents when you are invited to complete registration. Check off each one as you gather it.',
     ar: 'أحضر هذه المستندات الثمانية عند دعوتك لاستكمال التسجيل. ضع علامة على كل مستند عند تجهيزه.',
   },
   docs: [
@@ -62,9 +62,9 @@ export const folder = {
   of: { en: 'of', ar: 'من' },
   done: { en: 'Your folder is ready.', ar: 'ملفك جاهز.' },
   print: { en: 'Print the list', ar: 'اطبع القائمة' },
-  clear: { en: 'Clear ticks', ar: 'امسح العلامات' },
+  clear: { en: 'Clear checks', ar: 'امسح العلامات' },
   privacy: {
-    en: 'Ticks stay on this device only. Nothing is sent to the school.',
+    en: 'Checkmarks stay on this device only. Nothing is sent to the school.',
     ar: 'تبقى العلامات على هذا الجهاز فقط، ولا يُرسل شيء إلى المدرسة.',
   },
   official: { en: 'The school’s own documents page', ar: 'صفحة المستندات على موقع المدرسة' },

@@ -21,6 +21,9 @@ export const links = {
   map: 'https://www.google.com/maps/search/?api=1&query=Nibras+Al+Iman+Private+School+Sharjah',
 }
 
+/** Screen-reader names for the social icons, spelled the way each brand spells itself. */
+export const socialLabel = { instagram: 'Instagram', youtube: 'YouTube', facebook: 'Facebook' } as const
+
 export const contact = {
   phones: ['06-562 7288', '050-506 7954', '056-621 4483'],
   email: 'nibras.aliman@hotmail.com',
@@ -242,7 +245,7 @@ export const galleryPage = {
   browse: { en: 'Browse the photos', ar: 'تصفح الصور' },
   photos: { en: 'Photographs', ar: 'الصور' },
   filter: { en: 'Filter photos', ar: 'تصفية الصور' },
-  cover: { en: 'Colourful metal lanterns glowing in a market', ar: 'فوانيس معدنية ملونة مضيئة في سوق' },
+  cover: { en: 'Colorful metal lanterns glowing in a market', ar: 'فوانيس معدنية ملونة مضيئة في سوق' },
   credit: { en: 'Illustrative photos from Unsplash.', ar: 'صور توضيحية من Unsplash.' },
   inviteTitle: { en: 'Come and see for yourself', ar: 'تعالوا وشاهدوا بأنفسكم' },
   inviteBody: { en: 'The best view of Nibras is from inside it.', ar: 'أجمل مشهد لنبراس هو من داخلها.' },
