@@ -449,6 +449,7 @@
 @media (max-width: 900px) {
   .cur-head { grid-template-columns: minmax(0, 1fr); }
   .cur-sheet { grid-template-columns: minmax(0, 1fr); }
+  .cur-plan { max-width: 680px; }
 }
 @media (max-width: 560px) {
   /* The scale bar shrinks with the screen; its words grow inside it to stay readable. */
