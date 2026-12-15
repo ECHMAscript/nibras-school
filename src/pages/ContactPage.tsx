@@ -79,7 +79,8 @@ function Channels() {
 function Letter() {
   const { t } = useLang()
   const [name, setName] = useState('')
-  const [topic, setTopic] = useState(0)
+  // ?topic=careers (from the Careers page) starts the letter on that subject.
+  const [topic, setTopic] = useState(() => (new URLSearchParams(location.search).get('topic') === 'careers' ? 2 : 0))
   const [reply, setReply] = useState('')
   const [message, setMessage] = useState('')
   const [opened, setOpened] = useState(false)

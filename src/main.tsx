@@ -15,10 +15,11 @@ import { AboutPage } from './pages/AboutPage'
 import { AdmissionsPage } from './pages/AdmissionsPage'
 import { ContactPage } from './pages/ContactPage'
 import { CurriculumPage } from './pages/CurriculumPage'
+import { CareersPage } from './pages/CareersPage'
 import { page, type Page } from './content'
 import type { ComponentType } from 'react'
 
-const pages: Partial<Record<Page, ComponentType>> = { gallery: GalleryPage, about: AboutPage, admissions: AdmissionsPage, contact: ContactPage, curriculum: CurriculumPage }
+const pages: Partial<Record<Page, ComponentType>> = { gallery: GalleryPage, about: AboutPage, admissions: AdmissionsPage, contact: ContactPage, curriculum: CurriculumPage, careers: CareersPage }
 const Current = pages[page] ?? App
 
 createRoot(document.getElementById('root')!).render(
