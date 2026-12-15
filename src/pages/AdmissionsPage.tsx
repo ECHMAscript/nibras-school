@@ -127,7 +127,12 @@ function Folder() {
             ))}
           </ul>
           <p className="folder-privacy">{t(folder.privacy)}</p>
-          <p className="print-only">{t(school)} · {contact.phones.join(' · ')} · {contact.email}</p>
+          <p className="print-only">
+            {t(school)}
+            {/* Phone numbers keep their left-to-right order inside Arabic text. */}
+            {contact.phones.map((phone) => <span key={phone}> · <bdi dir="ltr">{phone}</bdi></span>)}
+            {' · '}<bdi dir="ltr">{contact.email}</bdi>
+          </p>
           <div className="actions folder-actions">
             <button className="btn btn-brand" onClick={() => window.print()}>{t(folder.print)}</button>
             <button className="btn btn-white" onClick={() => setTicks(ticks.map(() => false))} disabled={count === 0}>{t(folder.clear)}</button>
