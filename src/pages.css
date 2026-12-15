@@ -394,6 +394,11 @@
 .plan-court { font: 700 31px var(--display); stroke-width: 12px !important; }
 /* Below this width the room names would be smaller than body text: the schedule names them. */
 @container (max-width: 520px) {
+  /* The drawing is under half size here: thicker strokes keep hairlines at least 0.7px. */
+  .plan-grid { stroke-width: 1.6; }
+  .plan-ring { stroke-width: 2; }
+  .plan-line, .plan-tag { stroke-width: 2.4; }
+  .plan-wall { stroke-width: 5; }
   .plan-name { display: none; }
   .plan-num { font-size: 24px; }
   .plan-tag { r: 22px; }

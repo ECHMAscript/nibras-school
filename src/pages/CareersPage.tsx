@@ -120,7 +120,7 @@ function Board() {
               {open.map((role, i) => {
                 const mail = `mailto:${contact.email}?subject=${encodeURIComponent(`${t(board.subject)}: ${t(role.title)}`)}`
                 return (
-                  <li key={role.title.en} className="role">
+                  <li key={`${i}-${role.title.en}`} className="role">
                     <Door label={(i + 1).toLocaleString(lang === 'ar' ? 'ar-AE-u-nu-arab' : 'en')} />
                     <h3>{t(role.title)}</h3>
                     <dl>
