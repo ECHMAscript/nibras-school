@@ -30,7 +30,8 @@ export const plan = {
     { en: 'Global citizenship', ar: 'المواطنة العالمية' },
   ] satisfies Text[],
   block: {
-    school: { en: 'Nibras Al-Iman Private School', ar: 'مدرسة نبراس الإيمان الخاصة' },
+    drawing: { en: 'Drawing for', ar: 'مخطط لـ' },
+    school: { en: 'Nibras Al‑Iman Private School', ar: 'مدرسة نبراس الإيمان الخاصة' },
     curriculum: { en: 'Curriculum', ar: 'المنهاج' },
     american: { en: 'American', ar: 'أمريكي' },
     accredited: { en: 'Accreditation', ar: 'الاعتماد' },
@@ -40,25 +41,18 @@ export const plan = {
   },
 }
 
-export const schedule = {
-  kicker: { en: 'Schedule', ar: 'الجدول' },
-  title: { en: 'Subjects, stage by stage', ar: 'المواد، مرحلة بمرحلة' },
-  body: {
-    en: 'The school has not yet supplied its subject list for this site. This space is kept for it.',
-    ar: 'لم تزوّدنا المدرسة بعد بقائمة موادها لهذا الموقع، وهذه المساحة محفوظة لها.',
-  },
+export const colonnade = {
+  title: { en: 'KG to Grade 12', ar: 'من الروضة إلى الصف الثاني عشر' },
+  label: { en: 'Kindergarten years and grades', ar: 'سنوات الروضة والصفوف' },
+  kg: [
+    { en: 'KG1', ar: 'روضة ١' },
+    { en: 'KG2', ar: 'روضة ٢' },
+  ] satisfies Text[],
+  grade: { en: 'Grades', ar: 'الصفوف' },
+  legend: { en: 'Two kindergarten years, then Grades 1 to 12.', ar: 'سنتان في الروضة، ثم الصفوف من الأول إلى الثاني عشر.' },
   missing: {
-    en: 'Subjects and programmes, stage by stage, from KG to Grade 12: to be supplied by the school.',
-    ar: 'المواد والبرامج لكل مرحلة، من الروضة حتى الصف الثاني عشر: تُضاف عند استلامها من المدرسة.',
+    en: 'Subjects and programmes, stage by stage: to be supplied by the school.',
+    ar: 'المواد والبرامج لكل مرحلة: تُضاف عند استلامها من المدرسة.',
   },
   official: { en: 'Curriculum page on the school’s current website', ar: 'صفحة المنهاج على موقع المدرسة الحالي' },
-}
-
-export const cognia = {
-  title: { en: 'Measured against international benchmarks', ar: 'وفق المعايير الدولية' },
-  body: {
-    en: 'Nibras Al Iman American Private School is proudly accredited by Cognia, the recognized American accreditation body, ensuring that our educational standards meet international benchmarks of quality and excellence.',
-    ar: 'تفخر مدرسة نبراس الإيمان الأمريكية الخاصة باعتمادها من Cognia، هيئة الاعتماد الأمريكية المعترف بها، بما يضمن أن معاييرنا التعليمية تلبّي المعايير الدولية للجودة والتميّز.',
-  },
-  more: { en: 'More about the school', ar: 'المزيد عن المدرسة' },
 }

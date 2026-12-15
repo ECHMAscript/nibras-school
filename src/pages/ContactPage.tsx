@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import logo from '../assets/logo.png'
 import { contact, footer, links, pageHref, ui } from '../content'
 import { useLang } from '../lang'
 import { Icon } from '../components/Art'
@@ -87,21 +88,24 @@ function Letter() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
-    const subject = `${t(letter.topics[topic])}: ${name}`
+    const topicText = t(letter.topics[topic])
+    const subject = `${topicText[0].toUpperCase()}${topicText.slice(1)}: ${name.trim()}`
     const body = `${t(letter.dear)}\n\n${message}\n\n${t(letter.thanks)}\n${name}\n${t(letter.reply1)}: ${reply}`
-    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    // Mail apps expect CRLF line breaks in a mailto body.
+    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body).replace(/%0A/g, '%0D%0A')}`
     setOpened(true)
   }
 
   return (
     <form className="letter-form" onSubmit={handleSubmit} aria-labelledby="letter-form-title">
+      <span className="stamp" aria-hidden="true"><img src={logo} alt="" width="177" height="225" /></span>
       <h2 id="letter-form-title" className="kicker">{t(letter.title)}</h2>
       <p className="lines">
         <span className="dear">{t(letter.dear)}</span>{' '}
         {t(letter.name1)}{' '}
         <label className="blank">
           <span className="visually-hidden">{t(letter.name)}</span>
-          <input required autoComplete="name" placeholder={t(letter.name)} value={name} onChange={(e) => setName(e.target.value)} />
+          <input required pattern=".*\S.*" autoComplete="name" placeholder={t(letter.name)} value={name} onChange={(e) => setName(e.target.value)} />
         </label>
         <span className="punct">{t({ en: ',', ar: '،' })}</span> {t(letter.about1)}{' '}
         <label className="blank">
@@ -113,13 +117,17 @@ function Letter() {
         <span className="punct">.</span> {t(letter.reply1)}{' '}
         <label className="blank wide">
           <span className="visually-hidden">{t(letter.reply)}</span>
-          <input required placeholder={t(letter.reply)} value={reply} onChange={(e) => setReply(e.target.value)} />
+          <input required pattern=".*\S.*" autoComplete="email" placeholder={t(letter.reply)} value={reply} onChange={(e) => setReply(e.target.value)} />
         </label>
         <span className="punct">.</span>
       </p>
       <label className="message">
         <span className="visually-hidden">{t(letter.message)}</span>
-        <textarea required rows={6} maxLength={1200} placeholder={t(letter.message)} value={message} onChange={(e) => setMessage(e.target.value)} />
+        <textarea required rows={6} maxLength={1200} placeholder={t(letter.message)} value={message} onChange={(e) => {
+          setMessage(e.target.value)
+          // Spaces alone are not a message.
+          e.target.setCustomValidity(e.target.value.trim() ? '' : t(letter.message))
+        }} />
       </label>
       {topic === 2 && <p className="cv-note"><Icon name="arrow" /> {t(letter.cv)}</p>}
       <p className="sign">{t(letter.thanks)}<br /><span>{name || '…'}</span></p>

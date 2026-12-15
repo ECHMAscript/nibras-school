@@ -16,7 +16,7 @@ export const contactPage = {
 
 export const letter = {
   title: { en: 'Write to the school', ar: 'راسل المدرسة' },
-  dear: { en: 'Dear Nibras Al-Iman,', ar: 'إلى مدرسة نبراس الإيمان،' },
+  dear: { en: 'Dear Nibras Al‑Iman,', ar: 'إلى مدرسة نبراس الإيمان،' },
   name1: { en: 'my name is', ar: 'اسمي' },
   name: { en: 'Your name', ar: 'اسمك' },
   about1: { en: 'and I am writing about', ar: 'وأكتب إليكم بخصوص' },

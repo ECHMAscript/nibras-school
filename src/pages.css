@@ -71,6 +71,7 @@
 .seal-star .line-icon { width: 34px; height: 34px; }
 .seal h3::before { content: none; }
 .seal p { font-size: 1.02rem; }
+.principal-note .placeholder { margin-top: 16px; }
 
 /* Vision and mission under a beam of light */
 .beam { position: relative; padding-block: clamp(64px, 9vw, 120px); background: var(--brand-deep); color: var(--paper); text-align: center; overflow: clip; }
@@ -96,13 +97,6 @@
 .index li p { margin-top: 4px; color: var(--muted); }
 .index .line-icon { width: 44px; height: 44px; color: var(--soft-2); transition: color .3s; }
 .index li:hover .line-icon { color: var(--accent); }
-
-/* The principal's letter */
-.letter-section { padding-block: clamp(56px, 7vw, 96px); background: var(--stone); }
-.letter { position: relative; max-width: 780px; margin-inline: auto; padding: clamp(32px, 5vw, 64px); border-radius: 6px; background: var(--paper); box-shadow: 0 24px 60px rgb(var(--shade) / 12%); border-top: 6px solid var(--brand); }
-.letter::after { content: ''; position: absolute; top: -34px; inset-inline-end: clamp(24px, 5vw, 56px); width: 62px; height: 62px; clip-path: var(--star); background: var(--gold-light); }
-.letter h2 { margin-block: 8px 28px; color: var(--brand); }
-.letter-school { margin-top: 24px; font: 600 1.1rem/1.4 var(--display); color: var(--brand); }
 
 /* Educators, parents, students */
 .together { padding-block: clamp(56px, 8vw, 104px); }
@@ -301,7 +295,7 @@
 .channels dt { margin-bottom: 6px; font-size: .82rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); }
 [lang='ar'] .channels dt { font-size: .95rem; letter-spacing: 0; }
 .channels dd { margin: 0; }
-.dial { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; padding-block: 8px; font: 600 1.3rem/1.3 var(--display); color: var(--paper); text-decoration: none; overflow-wrap: anywhere; }
+.dial { display: flex; flex-wrap: wrap; align-items: baseline; min-height: 44px; justify-content: space-between; gap: 2px 16px; padding-block: 8px; font: 600 1.3rem/1.3 var(--display); color: var(--paper); text-decoration: none; overflow-wrap: anywhere; }
 .dial small { display: inline-flex; align-items: center; gap: 6px; font: 400 .9rem/1.4 var(--body); color: var(--soft-2); }
 .dial small .icon { width: 15px; height: 15px; }
 .dial:hover span { color: var(--gold-light); text-decoration: underline; text-underline-offset: 5px; }
@@ -313,9 +307,12 @@
 .channel-socials .channel-portal .icon { width: 18px; height: 18px; }
 .placeholder.on-dark { background: color-mix(in srgb, var(--gold-light) 8%, transparent); border-color: var(--gold-light); color: var(--soft); }
 
-/* The letter, edged like an airmail envelope */
-.letter-form { position: relative; padding: clamp(28px, 4.5vw, 56px); border: 10px solid transparent; border-radius: 6px; background: linear-gradient(var(--paper), var(--paper)) padding-box, repeating-linear-gradient(-45deg, var(--accent) 0 14px, var(--paper) 14px 22px, var(--brand) 22px 36px, var(--paper) 36px 44px) border-box; box-shadow: 0 24px 60px rgb(var(--shade) / 12%); }
-.letter-form::after { content: ''; position: absolute; top: 22px; inset-inline-end: 22px; width: 70px; height: 84px; border: 2px dashed var(--gold); border-radius: 4px; background: var(--lattice) center / 36px, var(--brand); }
+/* The letter, edged with a woven band in the manner of Al Sadu: triangles in the theme's red and brand colours. */
+.letter-form { position: relative; padding: clamp(28px, 4.5vw, 56px); border: 14px solid transparent; border-radius: 6px; background: linear-gradient(var(--paper), var(--paper)) padding-box, linear-gradient(135deg, var(--accent) 25%, transparent 25%) -7px 0 / 14px 14px border-box, linear-gradient(225deg, var(--accent) 25%, transparent 25%) -7px 0 / 14px 14px border-box, linear-gradient(315deg, var(--brand) 25%, transparent 25%) 0 0 / 14px 14px border-box, linear-gradient(45deg, var(--brand) 25%, transparent 25%) 0 0 / 14px 14px border-box, linear-gradient(var(--paper), var(--paper)) border-box; box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--gold), 0 24px 60px rgb(var(--shade) / 12%); }
+/* A stamp with a perforated edge, carrying the school's crest. */
+.stamp { position: absolute; top: 22px; inset-inline-end: 22px; display: grid; place-items: center; width: 72px; height: 88px; padding: 9px; background: var(--brand); outline: 5px dotted var(--paper); outline-offset: -3px; rotate: 4deg; }
+[dir='rtl'] .stamp { rotate: -4deg; }
+.stamp img { width: 100%; height: 100%; object-fit: contain; background: var(--paper); padding: 3px; }
 .lines { margin-top: 18px; padding-inline-end: 84px; font: 400 clamp(1.2rem, 1.9vw, 1.45rem)/2.3 var(--display); color: var(--ink); }
 [lang='ar'] .lines { line-height: 2.5; }
 .dear { display: block; margin-bottom: 4px; font-weight: 700; color: var(--brand); white-space: nowrap; }
@@ -351,8 +348,7 @@
   .post-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
-  .letter-form { border-width: 7px; }
-  .letter-form::after { width: 48px; height: 58px; top: 14px; inset-inline-end: 14px; }
+  .stamp { width: 50px; height: 62px; padding: 6px; top: 14px; inset-inline-end: 14px; }
   .lines { padding-inline-end: 0; line-height: 2.1; }
   .dear { padding-inline-end: 56px; font-size: 1.1rem; }
   .blank :is(input, select) { font-size: 1rem; }
@@ -425,26 +421,28 @@
 .bp-north path { fill: var(--gold-light); }
 .bp-north text { fill: var(--gold-light); stroke: none; font: 600 11px var(--body); text-anchor: middle; }
 
-/* Schedule placeholder and the benchmark */
-.schedule { padding-block: clamp(56px, 7vw, 96px); }
-.schedule-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px clamp(32px, 5vw, 72px); align-items: start; }
-.schedule h2 { margin-top: 8px; color: var(--brand); }
-.schedule-body { margin-block: 10px 30px; color: var(--muted); }
-.schedule .placeholder { margin-bottom: 18px; }
-.benchmark { position: relative; padding: 32px; border-radius: 18px; background: var(--stone); overflow: hidden; }
-.benchmark-star { position: absolute; top: -56px; inset-inline-end: -56px; width: 150px; height: 150px; fill: none; stroke: var(--gold-light); stroke-width: 1.5; opacity: .6; }
-.benchmark h2 { position: relative; margin: 0 0 12px; font-size: 1.6rem; }
-.benchmark p { position: relative; margin-bottom: 22px; color: var(--muted); }
+/* The colonnade: one arch per year, KG1 to Grade 12 */
+.colonnade { margin-top: clamp(40px, 5vw, 64px); }
+.colonnade ol { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 8px; margin: 16px 0 0; padding: 0 0 0; list-style: none; border-bottom: 3px double var(--gold-light); }
+.colonnade li { display: grid; place-items: end center; height: clamp(84px, 9vw, 128px); padding-bottom: 12px; border: 1.5px solid var(--bp-line); border-bottom: 0; border-radius: 999px 999px 0 0; font: 600 clamp(1.05rem, 1.6vw, 1.5rem)/1 var(--display); color: var(--paper); }
+.colonnade li.kg { font-size: clamp(.8rem, 1.1vw, 1rem); color: var(--gold-light); border-color: var(--gold-light); background: color-mix(in srgb, var(--gold-light) 8%, transparent); }
+.colonnade-legend { margin-block: 12px 20px; font-size: .95rem; color: var(--soft-2); }
+.colonnade .placeholder { margin-bottom: 14px; }
+.colonnade .text-link { color: var(--gold-light); }
+.colonnade .text-link .icon { color: var(--gold-light); }
 
 @media (max-width: 860px) {
   .bp-head { grid-template-columns: minmax(0, 1fr); }
   .bp-plan { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: 'c c' 'a b' 'e d'; }
   .bp-room { min-height: 130px; padding: 20px; }
   .bp-court { padding-block: 28px; }
-  .bp-door { display: none; }
+  /* Rooms sit below the court here: each keeps a doorway in its top wall. */
+  .bp-door, .r1 .bp-door, .r2 .bp-door, .r3 .bp-door, .r4 .bp-door, [dir='rtl'] .r2 .bp-door, [dir='rtl'] .r4 .bp-door { inset: -3px auto auto 28px; width: 46px; height: 3px; border: 0; border-radius: 0; translate: none; background: var(--brand-deep); }
+  [dir='rtl'] .bp-door, [dir='rtl'] .bp-room .bp-door { inset: -3px 28px auto auto; }
   .bp-block { grid-template-columns: minmax(0, 1fr); }
   .bp-north { display: none; }
-  .schedule-grid { grid-template-columns: minmax(0, 1fr); }
+  .colonnade ol { grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 14px; border-bottom: 0; }
+  .colonnade li { border-bottom: 3px double var(--gold-light); }
 }
 @media (max-width: 560px) {
   .bp-sheet { padding: 12px; outline-offset: 4px; }
@@ -454,7 +452,6 @@
   .bp-block dl { flex-direction: column; }
   .bp-block dl > div { border-inline-end: 0; border-bottom: 1px solid var(--bp-line); }
   .bp-block dl > div:last-child { border-bottom: 0; }
-  .benchmark { padding: 24px; }
 }
 
 /* ---------- Careers ---------- */
@@ -473,20 +470,17 @@
 /* The board */
 .board { padding-block: clamp(48px, 6vw, 80px); background: var(--brand-deep); color: var(--paper); }
 .board h2 { margin-bottom: 26px; text-align: center; }
-.board-frame { padding: clamp(22px, 3vw, 34px); font-style: normal; }
-.flaps { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 6px; }
-.flaps th:first-child { width: 40%; }
-.flaps th { padding: 0 6px 4px; text-align: start; font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-light); }
-[lang='ar'] .flaps th { font-size: .95rem; letter-spacing: 0; }
-.flaps td { padding: 0; perspective: 600px; }
-/* Each tile is split across the middle, like a station's departures board. */
-.flap { position: relative; display: flex; align-items: center; min-height: 54px; padding: 10px 14px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--gold-light) 22%, transparent); background: linear-gradient(var(--brand-bright) 49.5%, var(--brand-deep) 49.5% 50.5%, var(--brand-mid) 50.5%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper) 10%, transparent), 0 2px 0 var(--brand-deep); font: 600 1.05rem/1.3 var(--body); color: var(--gold-light); transform-origin: 50% 50%; }
-.blank-row .flap { min-height: 46px; opacity: .55; }
+.flaps { display: grid; gap: 8px; max-width: 980px; margin-inline: auto; padding: clamp(14px, 2vw, 22px); border-radius: 14px; background: var(--brand); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold-light) 30%, transparent); perspective: 600px; }
+.flap-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.flap-row.blank .flap { flex: 1; }
+/* Each tile is split across the middle, like a station's departures board. Words stay whole, so Arabic stays joined. */
+.flap { position: relative; display: flex; align-items: center; min-height: 58px; padding: 10px 16px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--gold-light) 22%, transparent); background: linear-gradient(var(--brand-bright) 49.5%, var(--brand-deep) 49.5% 50.5%, var(--brand-mid) 50.5%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper) 10%, transparent), 0 2px 0 var(--brand-deep); font: 600 clamp(1.1rem, 2vw, 1.5rem)/1.3 var(--body); color: var(--gold-light); transform-origin: 50% 50%; }
+.flap-row.blank .flap { min-height: 46px; opacity: .5; }
 @media (prefers-reduced-motion: no-preference) {
   .flap { animation: flip .7s cubic-bezier(.3, 1.4, .5, 1) both; }
 }
 @keyframes flip { from { transform: rotateX(-80deg); } }
-.board-note { margin-top: 16px; color: var(--soft); }
+.board-note { max-width: 980px; margin: 16px auto 0; color: var(--soft); font-style: italic; }
 
 /* Why, and the introduction */
 .why { padding-block: clamp(56px, 7vw, 96px); }
@@ -506,11 +500,7 @@
 @media (max-width: 560px) {
   .arch { aspect-ratio: auto; min-height: 520px; }
   .arch-inner { inset-inline: 6%; }
-  .flaps, .flaps tbody, .flaps tr, .flaps td { display: block; }
-  .flaps thead { display: none; }
-  .flaps td { margin-bottom: 6px; }
-  .flaps td::before { content: attr(data-label); display: block; margin-bottom: 4px; font-size: .8rem; font-weight: 600; color: var(--gold-light); }
-  .blank-row { display: none !important; }
+  .flap-row.blank .flap:nth-child(n + 3) { display: none; }
   .why dl > div { grid-template-columns: minmax(0, 1fr); }
   .introduce { padding: 24px; }
   .introduce .btn { width: 100%; }

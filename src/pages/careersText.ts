@@ -5,25 +5,18 @@ export const careers = {
   kicker: { en: 'Careers', ar: 'الوظائف' },
   title: { en: 'Work with us', ar: 'انضمّ إلينا' },
   lede: {
-    en: 'Join the educators of Nibras Al-Iman: an American-curriculum school, KG to Grade 12, in Al Azra, Sharjah.',
+    en: 'Join the educators of Nibras Al‑Iman: an American-curriculum school, KG to Grade 12, in Al Azra, Sharjah.',
     ar: 'انضمّ إلى معلّمي نبراس الإيمان: مدرسة بمنهاج أمريكي، من الروضة حتى الصف الثاني عشر، في العزرة بالشارقة.',
   },
-  see: { en: 'See vacancies', ar: 'اطّلع على الشواغر' },
+  see: { en: 'Vacancies board', ar: 'لوحة الشواغر' },
 } satisfies Record<string, Text>
 
 export const board = {
-  title: { en: 'Vacancies', ar: 'الشواغر' },
-  cols: [
-    { en: 'Role', ar: 'الوظيفة' },
-    { en: 'Stage', ar: 'المرحلة' },
-    { en: 'Status', ar: 'الحالة' },
-  ] satisfies Text[],
-  role: { en: 'Current vacancies', ar: 'الشواغر الحالية' },
-  stage: { en: 'KG to Grade 12', ar: 'من الروضة إلى الصف ١٢' },
+  title: { en: 'Vacancies board', ar: 'لوحة الشواغر' },
   status: { en: 'To be supplied by the school', ar: 'تُضاف عند استلامها من المدرسة' },
   note: {
-    en: 'Vacancies: to be supplied by the school. Each role will take a row on this board.',
-    ar: 'الشواغر: تُضاف عند استلامها من المدرسة، وستأخذ كل وظيفة سطرًا في هذه اللوحة.',
+    en: 'Placeholder: when the school supplies its vacancies, each role will take a row on this board.',
+    ar: 'محتوى مؤقت: عندما تزوّدنا المدرسة بالشواغر، ستأخذ كل وظيفة سطرًا في هذه اللوحة.',
   },
 }
 

@@ -1,7 +1,6 @@
 import { pageHref } from '../content'
 import { useLang } from '../lang'
 import { Icon } from '../components/Art'
-import { Placeholder } from '../components/Placeholder'
 import { Shell } from '../Shell'
 import { board, careers, introduce, why } from './careersText'
 
@@ -38,36 +37,27 @@ function Doorway() {
   )
 }
 
-/** A split-flap board: each tile flips into place. */
+/** A split-flap board. Until the school supplies vacancies it spells out exactly that, and nothing more. */
 function Board() {
   const { t } = useLang()
-  const cells = [board.role, board.stage, board.status]
+  const words = t(board.status).split(' ')
   return (
     <section id="vacancies" className="board" aria-labelledby="board-title">
       <div className="wrap">
         <h2 id="board-title">{t(board.title)}</h2>
-        <Placeholder className="on-dark board-frame">
-          <table className="flaps">
-            <thead>
-              <tr>{board.cols.map((col) => <th key={col.en} scope="col">{t(col)}</th>)}</tr>
-            </thead>
-            <tbody>
-              <tr>
-                {cells.map((cell, i) => (
-                  <td key={cell.en} data-label={t(board.cols[i])}>
-                    <span className="flap" style={{ animationDelay: `${0.15 + i * 0.18}s` }}>{t(cell)}</span>
-                  </td>
-                ))}
-              </tr>
-              {[0, 1].map((row) => (
-                <tr key={row} className="blank-row" aria-hidden="true">
-                  {cells.map((cell) => <td key={cell.en}><span className="flap" /></td>)}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="board-note">{t(board.note)}</p>
-        </Placeholder>
+        <div className="flaps">
+          <p className="flap-row">
+            {words.map((word, i) => (
+              <span key={i} className="flap" style={{ animationDelay: `${0.1 + i * 0.12}s` }}>{word}</span>
+            ))}
+          </p>
+          {[0, 1].map((row) => (
+            <div key={row} className="flap-row blank" aria-hidden="true">
+              {[0, 1, 2, 3].map((tile) => <span key={tile} className="flap" />)}
+            </div>
+          ))}
+        </div>
+        <p className="board-note">{t(board.note)}</p>
       </div>
     </section>
   )

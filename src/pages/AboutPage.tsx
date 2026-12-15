@@ -1,4 +1,4 @@
-import { about, links, school, sectionHref, ui, values, valuesIntro } from '../content'
+import { about, links, sectionHref, ui, values, valuesIntro } from '../content'
 import { useLang } from '../lang'
 import { Icon, LineIcon } from '../components/Art'
 import { Lantern } from '../components/Lantern'
@@ -14,7 +14,6 @@ export function AboutPage() {
       <Story />
       <Beam />
       <Index />
-      <Letter />
       <Together />
     </Shell>
   )
@@ -22,7 +21,7 @@ export function AboutPage() {
 
 /** A dictionary entry for the school's name. */
 function Lexicon() {
-  const { t } = useLang()
+  const { lang, t } = useLang()
   return (
     <section className="lexicon">
       <div className="wrap lexicon-grid">
@@ -32,7 +31,8 @@ function Lexicon() {
         </h1>
         <div className="lexicon-entry">
           <p className="lexicon-say">
-            <span>{t(lexicon.say)}</span>
+            {/* In Arabic the big word above already spells it, so show only the word type. */}
+            {lang === 'en' && <span>{t(lexicon.say)}</span>}
             <i>{t(lexicon.kind)}</i>
           </p>
           <ol className="lexicon-senses">
@@ -86,6 +86,10 @@ function Story() {
               <p>{t(story.cognia.body)}</p>
             </div>
           </div>
+          <div className="story-part principal-note">
+            <h3>{t(principal.kicker)}</h3>
+            <Placeholder className="small"><p>{t(principal.body)}</p></Placeholder>
+          </div>
         </div>
       </div>
     </section>
@@ -134,28 +138,6 @@ function Index() {
             </li>
           ))}
         </ol>
-      </div>
-    </section>
-  )
-}
-
-/** The principal's letter: waiting for the school's own words. */
-function Letter() {
-  const { t } = useLang()
-  return (
-    <section className="letter-section" aria-labelledby="letter-title">
-      <div className="wrap">
-        <article className="letter">
-          <p className="kicker">{t(principal.kicker)}</p>
-          <h2 id="letter-title">{t(principal.title)}</h2>
-          <Placeholder>
-            <p>{t(principal.body)}</p>
-          </Placeholder>
-          <Placeholder className="small">
-            <p>{t(principal.sign)}</p>
-          </Placeholder>
-          <p className="letter-school">{t(school)}</p>
-        </article>
       </div>
     </section>
   )

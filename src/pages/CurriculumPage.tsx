@@ -1,9 +1,9 @@
-import { links, pageHref } from '../content'
+import { links } from '../content'
 import { useLang } from '../lang'
 import { Icon } from '../components/Art'
 import { Placeholder } from '../components/Placeholder'
 import { Shell } from '../Shell'
-import { cognia, plan, schedule } from './curriculumText'
+import { colonnade, plan } from './curriculumText'
 
 const digits = (n: number, lang: string) => n.toLocaleString(lang === 'ar' ? 'ar-AE-u-nu-arab' : 'en', { minimumIntegerDigits: 2 })
 
@@ -12,7 +12,6 @@ export function CurriculumPage() {
   return (
     <Shell>
       <Blueprint />
-      <Schedule />
     </Shell>
   )
 }
@@ -36,13 +35,6 @@ function Blueprint() {
             <span>{t(plan.spanEnd)}</span>
           </div>
           <div className="bp-plan">
-            {plan.rooms.map((room, i) => (
-              <div key={room.en} className={`bp-room r${i + 1}`}>
-                <span className="bp-tag">{t(plan.room)} {digits(i + 1, lang)}</span>
-                <h2>{t(room)}</h2>
-                <span className="bp-door" aria-hidden="true" />
-              </div>
-            ))}
             <div className="bp-court">
               <span className="bp-tag">{t(plan.courtLabel)}</span>
               <svg className="bp-fountain" viewBox="-50 -50 100 100" aria-hidden="true">
@@ -56,10 +48,17 @@ function Blueprint() {
                 {plan.focuses.map((focus) => <li key={focus.en}>{t(focus)}</li>)}
               </ul>
             </div>
+            {plan.rooms.map((room, i) => (
+              <div key={room.en} className={`bp-room r${i + 1}`}>
+                <span className="bp-tag">{t(plan.room)} {digits(i + 1, lang)}</span>
+                <h2>{t(room)}</h2>
+                <span className="bp-door" aria-hidden="true" />
+              </div>
+            ))}
           </div>
           <figcaption className="bp-block">
             <dl>
-              <div className="bp-school"><dt className="visually-hidden">{t(block.school)}</dt><dd>{t(block.school)}</dd></div>
+              <div className="bp-school"><dt className="visually-hidden">{t(block.drawing)}</dt><dd>{t(block.school)}</dd></div>
               <div><dt>{t(block.curriculum)}</dt><dd>{t(block.american)}</dd></div>
               <div><dt>{t(block.grades)}</dt><dd>{t(block.gradesValue)}</dd></div>
               <div><dt>{t(block.accredited)}</dt><dd>Cognia</dd></div>
@@ -68,38 +67,36 @@ function Blueprint() {
             <svg className="bp-north" viewBox="-20 -24 40 48" aria-hidden="true">
               <circle r="16" />
               <path d="M0-22 6 8 0 3-6 8z" />
-              <text y="21">N</text>
+              <text y="21">{t({ en: 'N', ar: 'ش' })}</text>
             </svg>
           </figcaption>
         </figure>
+        <Colonnade />
       </div>
     </section>
   )
 }
 
-function Schedule() {
-  const { t } = useLang()
+/** KG1 to Grade 12 as a colonnade of arches, with the one thing the school still has to supply. */
+function Colonnade() {
+  const { lang, t } = useLang()
+  const arches = [...colonnade.kg.map((kg) => t(kg)), ...Array.from({ length: 12 }, (_, i) => (i + 1).toLocaleString(lang === 'ar' ? 'ar-AE-u-nu-arab' : 'en'))]
   return (
-    <section className="schedule" aria-labelledby="schedule-title">
-      <div className="wrap schedule-grid">
-        <div>
-          <p className="kicker">{t(schedule.kicker)}</p>
-          <h2 id="schedule-title">{t(schedule.title)}</h2>
-          <p className="schedule-body">{t(schedule.body)}</p>
-          <Placeholder>
-            <p>{t(schedule.missing)}</p>
-          </Placeholder>
-          <a className="text-link" href={links.curriculum}>{t(schedule.official)} <Icon name="external" /></a>
-        </div>
-        <aside className="benchmark">
-          <svg className="benchmark-star" viewBox="-50 -50 100 100" aria-hidden="true">
-            <path d="M-35-35h70v70h-70zM0-49.5 49.5 0 0 49.5-49.5 0z" />
-          </svg>
-          <h2>{t(cognia.title)}</h2>
-          <p>{t(cognia.body)}</p>
-          <a className="btn btn-white" href={pageHref('about')}>{t(cognia.more)} <Icon name="arrow" /></a>
-        </aside>
-      </div>
-    </section>
+    <div className="colonnade">
+      <h2 className="kicker">{t(colonnade.title)}</h2>
+      <ol aria-label={t(colonnade.label)}>
+        {arches.map((label, i) => (
+          <li key={i} className={i < 2 ? 'kg' : undefined}>
+            {i === 2 && <span className="visually-hidden">{t(colonnade.grade)} </span>}
+            {label}
+          </li>
+        ))}
+      </ol>
+      <p className="colonnade-legend">{t(colonnade.legend)}</p>
+      <Placeholder className="on-dark small">
+        <p>{t(colonnade.missing)}</p>
+      </Placeholder>
+      <a className="text-link" href={links.curriculum}>{t(colonnade.official)} <Icon name="external" /></a>
+    </div>
   )
 }

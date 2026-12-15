@@ -254,9 +254,9 @@ h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; text-wrap: balance
 @media (max-width: 420px) {
   .header-grid { column-gap: 8px; }
   .brand { min-width: 0; gap: 8px; }
-  .brand img { width: 34px; }
+  .brand img { width: 30px; }
   .brand-ar { font-size: .86rem; }
-  .brand-en { font-size: .68rem; }
+  .brand-en { font-size: .75rem; letter-spacing: -.01em; }
   .header-tools { gap: 0; }
   .header-tools .lang { padding-inline: 4px; font-size: .9rem; }
 }

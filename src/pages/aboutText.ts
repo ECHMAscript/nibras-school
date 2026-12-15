@@ -70,14 +70,9 @@ export const beam = {
 
 export const principal = {
   kicker: { en: 'Message from the principal', ar: 'كلمة مدير المدرسة' },
-  title: { en: 'A word of welcome', ar: 'كلمة ترحيب' },
   body: {
-    en: 'Message from the principal: to be supplied by the school.',
-    ar: 'كلمة مدير المدرسة: تُضاف عند استلامها من المدرسة.',
-  },
-  sign: {
-    en: "Principal's name, title and photograph: to be supplied by the school.",
-    ar: 'اسم مدير المدرسة ومنصبه وصورته: تُضاف عند استلامها من المدرسة.',
+    en: "The principal's message, name, title and photograph: to be supplied by the school.",
+    ar: 'كلمة مدير المدرسة واسمه ومنصبه وصورته: تُضاف عند استلامها من المدرسة.',
   },
 }
 
