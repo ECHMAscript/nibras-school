@@ -5,5 +5,5 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: './',
   plugins: [react()],
-  build: { rollupOptions: { input: ['index.html', 'gallery/index.html', 'about/index.html', 'admissions/index.html'] } },
+  build: { rollupOptions: { input: ['index.html', 'gallery/index.html', 'about/index.html', 'admissions/index.html', 'contact/index.html'] } },
 })
