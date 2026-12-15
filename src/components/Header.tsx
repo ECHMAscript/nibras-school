@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import logo from '../assets/logo.png'
-import { homeHref, isGalleryPage, links, nav, school, sectionHref, ui } from '../content'
+import { builtPages, homeHref, links, nav, page, school, sectionHref, ui } from '../content'
 import { useLang } from '../lang'
 import { Icon } from './Art'
 import { ThemeButton } from './ThemeButton'
@@ -8,7 +8,7 @@ import { ThemeButton } from './ThemeButton'
 export function Header({ onToggleLang }: { onToggleLang: () => void }) {
   const { lang, t } = useLang()
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState(isGalleryPage ? 'gallery' : '')
+  const [active, setActive] = useState<string>(page)
 
   useEffect(() => {
     if (!open) return
@@ -19,7 +19,7 @@ export function Header({ onToggleLang }: { onToggleLang: () => void }) {
 
   // Underline the section crossing the middle of the window.
   useEffect(() => {
-    if (isGalleryPage) return
+    if (page !== 'home') return
     const spy = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) =>
@@ -28,7 +28,8 @@ export function Header({ onToggleLang }: { onToggleLang: () => void }) {
       { rootMargin: '-50% 0px -50% 0px' },
     )
     nav.forEach(({ id }) => {
-      const el = document.getElementById(id)
+      // A nav item for a page of its own is not a section here.
+      const el = builtPages.has(id) ? null : document.getElementById(id)
       if (el) spy.observe(el)
     })
     return () => spy.disconnect()
@@ -66,7 +67,7 @@ export function Header({ onToggleLang }: { onToggleLang: () => void }) {
             <a
               key={item.id}
               className={active === item.id ? 'active' : undefined}
-              aria-current={active === item.id ? 'true' : undefined}
+              aria-current={active === item.id ? (item.id === page ? 'page' : 'true') : undefined}
               href={sectionHref(item.id)}
               onClick={() => setOpen(false)}
             >

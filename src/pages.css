@@ -1,0 +1,149 @@
+/* The pages beyond home and gallery. Colours come only from themes.css. */
+
+.kicker { display: block; font: 600 .82rem/1.4 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+[lang='ar'] .kicker { font-size: .98rem; letter-spacing: 0; }
+
+/* Content the school still has to supply. */
+.placeholder { position: relative; padding: 26px 22px 18px; border: 1.5px dashed var(--gold); border-radius: 12px; background: color-mix(in srgb, var(--gold-light) 10%, transparent); color: var(--muted); font-style: italic; }
+.placeholder + .placeholder { margin-top: 14px; }
+.placeholder-tag { position: absolute; top: -11px; inset-inline-start: 16px; padding: 0 10px; border-radius: 99px; background: var(--gold-light); color: var(--brand-deep); font: 600 .74rem/22px var(--body); font-style: normal; letter-spacing: .08em; text-transform: uppercase; }
+[lang='ar'] .placeholder-tag { font-size: .82rem; letter-spacing: 0; }
+.placeholder.small { padding-block: 22px 14px; font-size: .94rem; }
+
+/* ---------- About ---------- */
+
+/* Dictionary entry */
+.lexicon { position: relative; padding-block: clamp(40px, 6vw, 80px) 0; background: var(--stone); overflow: clip; }
+.lexicon-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 24px clamp(32px, 5vw, 80px); }
+.lexicon h1 { display: flex; flex-direction: column; align-items: start; line-height: 1; }
+.lexicon-word { display: block; margin-top: 8px; font: 700 clamp(6.5rem, 19vw, 15rem)/1.15 'Noto Naskh Arabic Variable', serif; color: var(--brand); }
+.lexicon-word::after { content: ''; display: block; width: 100%; height: 3px; margin-top: -.08em; background: linear-gradient(to var(--toward, right), var(--gold-light), transparent); }
+[dir='rtl'] .lexicon-word::after { --toward: left; }
+.lexicon-entry { padding-bottom: clamp(24px, 3vw, 44px); }
+.lexicon-say { display: flex; align-items: baseline; gap: 14px; font: 600 1.6rem/1.3 var(--display); color: var(--brand); }
+.lexicon-say i { font: italic 400 1.05rem var(--body); color: var(--muted); }
+.lexicon-senses { margin: 10px 0 0; padding-inline-start: 1.4em; font: 400 1.35rem/1.6 var(--display); }
+.lexicon-senses li::marker { color: var(--gold); font-weight: 700; }
+[lang='ar'] .lexicon-senses { list-style: arabic-indic; }
+.lexicon-lede { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 1.1rem; color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-block: clamp(28px, 4vw, 48px) 0; border-top: 2px solid var(--brand); }
+.facts > div { padding: 18px 18px 22px; border-inline-start: 1px solid var(--line); }
+.facts > div:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.facts dt { font-size: .9rem; color: var(--muted); }
+.facts dd { margin: 2px 0 0; font: 600 1.2rem/1.35 var(--display); color: var(--brand); }
+
+/* Story beside the lantern */
+.story { padding-block: clamp(48px, 7vw, 96px); view-timeline: --story block; }
+.story-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); }
+.lamp-stage { position: sticky; top: calc(var(--header) + 24px); height: min(640px, calc(100svh - var(--header) - 48px)); min-height: 420px; margin: 0; border-radius: 24px; overflow: hidden; background: var(--lattice) center / 54px, var(--brand-deep); background-blend-mode: soft-light; }
+.lamp-stage::before { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, var(--brand-deep)); }
+.lamp-glow { position: absolute; top: 48%; left: 50%; width: 130%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--gold-light) 60%, transparent), color-mix(in srgb, var(--gold-light) 14%, transparent) 45%, transparent); }
+.lantern { position: absolute; top: 0; left: 50%; height: 80%; width: auto; translate: -50% 0; overflow: visible; }
+.lantern :is(.lantern-chain, .lantern-line, .lantern-bar) { fill: none; stroke: var(--gold-light); stroke-width: 2.5; }
+.lantern .lantern-chain { stroke-dasharray: 5 3; }
+.lantern-metal { fill: var(--gold); stroke: var(--gold-light); stroke-width: 1.2; stroke-linejoin: round; }
+.lantern-cut { fill: var(--brand-deep); opacity: .55; }
+.lantern-glass { fill: var(--gold-light); stroke: var(--gold-light); stroke-width: 1.5; }
+.lantern-star { fill: var(--gold); opacity: .8; }
+.lamp-stage figcaption { position: absolute; inset: auto 0 18px; z-index: 1; text-align: center; font-size: .92rem; color: var(--soft); }
+
+/* The lantern kindles as the story scrolls past; without support it simply stays lit. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lamp-glow { animation: kindle-glow linear both; animation-timeline: --story; animation-range: cover 12% cover 62%; }
+    .lantern-glass { animation: kindle-glass linear both; animation-timeline: --story; animation-range: cover 12% cover 62%; }
+  }
+}
+@keyframes kindle-glow { from { opacity: .1; scale: .55; } }
+@keyframes kindle-glass { from { fill: var(--brand-mid); } }
+
+.story-text h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); color: var(--brand); }
+.story-part { margin-top: clamp(32px, 4vw, 52px); }
+.story-part h3 { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: .98rem; color: var(--accent); }
+.story-part h3::before { content: ''; width: 12px; height: 12px; flex: none; clip-path: var(--star); background: var(--gold-light); }
+.story-part p { font-size: 1.12rem; line-height: 1.8; }
+.story-part.first p { font: 400 clamp(1.3rem, 2vw, 1.55rem)/1.6 var(--display); color: var(--brand); }
+[lang='ar'] .story-part.first p { line-height: 1.9; }
+.whole-child { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.whole-child li { padding: 6px 16px; border: 1.5px solid var(--button-line); border-radius: 99px; font-size: .95rem; font-weight: 500; color: var(--brand); }
+.story-part.seal { display: flex; gap: 20px; padding: 26px; border-radius: 18px; background: var(--stone); border-inline-start: 4px solid var(--gold-light); }
+.seal-star { display: grid; place-items: center; width: 68px; height: 68px; flex: none; clip-path: var(--star); background: var(--brand); color: var(--gold-light); }
+.seal-star .line-icon { width: 34px; height: 34px; }
+.seal h3::before { content: none; }
+.seal p { font-size: 1.02rem; }
+
+/* Vision and mission under a beam of light */
+.beam { position: relative; padding-block: clamp(64px, 9vw, 120px); background: var(--brand-deep); color: var(--paper); text-align: center; overflow: clip; }
+.beam::before { content: ''; position: absolute; top: -10%; left: 50%; width: 140%; height: 120%; translate: -50% 0; background: conic-gradient(from 160deg at 50% 0, transparent, color-mix(in srgb, var(--gold-light) 22%, transparent) 20deg, transparent 40deg); pointer-events: none; }
+.beam .wrap { position: relative; }
+.beam .kicker { color: var(--gold-light); }
+.beam-vision { max-width: 22ch; margin: 18px auto 0; font: 700 clamp(2rem, 5vw, 4rem)/1.18 var(--display); text-wrap: balance; }
+[lang='ar'] .beam-vision { line-height: 1.6; }
+.beam-mission { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 12px 40px; max-width: 960px; margin: clamp(48px, 6vw, 80px) auto 0; padding-top: 32px; border-top: 1px solid color-mix(in srgb, var(--gold-light) 45%, transparent); text-align: start; }
+.beam-mission p { font-size: 1.1rem; line-height: 1.8; color: var(--soft); }
+
+/* Values as a manuscript index */
+.index { padding-block: clamp(56px, 8vw, 104px); }
+.index-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px clamp(32px, 5vw, 72px); align-items: start; }
+.index header { position: sticky; top: calc(var(--header) + 32px); }
+.index h2 { margin-top: 8px; font-size: clamp(2rem, 3.6vw, 2.9rem); color: var(--brand); }
+.index ol { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--brand); }
+.index li { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; gap: 20px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+.index-num { display: flex; align-items: baseline; gap: 8px; }
+.index-num span { font: 700 3.4rem/1 'Noto Naskh Arabic Variable', serif; color: var(--gold); }
+.index-num small { font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
+.index h3 { font: 600 1.35rem/1.3 var(--display); color: var(--brand); }
+.index li p { margin-top: 4px; color: var(--muted); }
+.index .line-icon { width: 44px; height: 44px; color: var(--soft-2); transition: color .3s; }
+.index li:hover .line-icon { color: var(--accent); }
+
+/* The principal's letter */
+.letter-section { padding-block: clamp(56px, 7vw, 96px); background: var(--stone); }
+.letter { position: relative; max-width: 780px; margin-inline: auto; padding: clamp(32px, 5vw, 64px); border-radius: 6px; background: var(--paper); box-shadow: 0 24px 60px rgb(var(--shade) / 12%); border-top: 6px solid var(--brand); }
+.letter::after { content: ''; position: absolute; top: -34px; inset-inline-end: clamp(24px, 5vw, 56px); width: 62px; height: 62px; clip-path: var(--star); background: var(--gold-light); }
+.letter h2 { margin-block: 8px 28px; color: var(--brand); }
+.letter-school { margin-top: 24px; font: 600 1.1rem/1.4 var(--display); color: var(--brand); }
+
+/* Educators, parents, students */
+.together { padding-block: clamp(56px, 8vw, 104px); }
+.together-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 40px clamp(40px, 6vw, 96px); }
+.circle { position: relative; display: grid; grid-template: 'a a' auto 'b c' auto / 1fr 1fr; justify-items: center; gap: 0; max-width: 440px; margin-inline: auto; }
+.circle li { display: grid; place-items: center; width: clamp(140px, 17vw, 200px); aspect-ratio: 1; padding: 12px; border: 2px solid var(--brand); border-radius: 50%; text-align: center; font: 600 clamp(1.05rem, 1.6vw, 1.3rem)/1.3 var(--display); color: var(--brand); background: color-mix(in srgb, var(--paper) 70%, transparent); }
+.circle li:nth-child(1) { grid-area: a; margin-bottom: -14%; border-color: var(--accent); color: var(--accent); }
+.circle li:nth-child(2) { grid-area: b; margin-inline-end: -12%; }
+.circle li:nth-child(3) { grid-area: c; margin-inline-start: -12%; border-color: var(--gold); color: var(--gold); }
+.together h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); color: var(--brand); }
+.together p { margin-block: 14px 26px; font-size: 1.12rem; color: var(--muted); }
+.together .actions { align-items: center; }
+
+@media (max-width: 1080px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts > div:nth-child(3) { border-inline-start: 0; padding-inline-start: 0; }
+  .facts > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 860px) {
+  .lexicon-grid { grid-template-columns: minmax(0, 1fr); }
+  .lexicon-entry { padding-bottom: 0; }
+  .story-grid { grid-template-columns: minmax(0, 1fr); }
+  .lamp-stage { position: relative; top: 0; height: 300px; min-height: 0; }
+  .lantern { height: 94%; }
+  .lamp-stage figcaption { display: none; }
+  .beam-mission { grid-template-columns: minmax(0, 1fr); }
+  .index-grid { grid-template-columns: minmax(0, 1fr); }
+  .index header { position: static; }
+  .together-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .lexicon-say { font-size: 1.35rem; }
+  .lexicon-senses { font-size: 1.2rem; }
+  .facts dd { font-size: 1.05rem; }
+  .facts > div { padding-inline: 12px; }
+  .story-part.seal { flex-direction: column; padding: 22px; }
+  .index li { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
+  .index-num { flex-direction: column; gap: 2px; }
+  .index-num span { font-size: 2.6rem; }
+  .index .line-icon { display: none; }
+  .index h3 { font-size: 1.15rem; }
+  .circle li { width: 124px; }
+  .together .actions .btn { flex: 1 1 100%; }
+}

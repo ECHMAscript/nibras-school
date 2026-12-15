@@ -26,12 +26,18 @@ export const contact = {
   email: 'nibras.aliman@hotmail.com',
 }
 
-// The gallery is its own page, so links change with the page being read.
-export const isGalleryPage = document.documentElement.dataset.page === 'gallery'
-const home = isGalleryPage ? '../' : ''
+// Every page but the home page sits one folder down, so links change with the page being read.
+export type Page = 'home' | 'gallery' | 'about' | 'admissions' | 'contact' | 'curriculum' | 'careers'
+export const page = (document.documentElement.dataset.page ?? 'home') as Page
+export const isGalleryPage = page === 'gallery'
+/** Pages that exist so far. A nav item for any other id points at a section of the home page. */
+export const builtPages = new Set<string>(['gallery', 'about'])
+const home = page === 'home' ? '' : '../'
 export const homeHref = home || '#main'
-export const galleryHref = isGalleryPage ? '#main' : 'gallery/'
-export const sectionHref = (id: string) => (id === 'gallery' ? galleryHref : id === 'contact' ? '#contact' : `${home}#${id}`)
+export const pageHref = (id: string) => (id === page ? '#main' : `${home}${id}/`)
+export const galleryHref = pageHref('gallery')
+export const sectionHref = (id: string) =>
+  builtPages.has(id) ? pageHref(id) : id === 'contact' ? '#contact' : `${home}#${id}`
 
 export const nav: { id: string; label: Text }[] = [
   { id: 'about', label: { en: 'About', ar: 'عن المدرسة' } },

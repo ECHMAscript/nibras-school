@@ -1,5 +1,5 @@
 import logo from '../assets/logo.png'
-import { about, admissions, contact, features, footer, links, nav, school, sectionHref, ui, values, valuesIntro } from '../content'
+import { about, admissions, builtPages, contact, features, footer, links, nav, school, sectionHref, ui, values, valuesIntro } from '../content'
 import { useLang } from '../lang'
 import { Photo } from './Photo'
 import { Arcade, Icon, LineIcon, Rosette, Skyline } from './Art'
@@ -96,7 +96,7 @@ export function Footer() {
         <div>
           <h2>{t(footer.explore)}</h2>
           <ul>
-            {nav.slice(0, 5).map((item) => (
+            {nav.filter((item) => item.id !== 'contact' || builtPages.has('contact')).map((item) => (
               <li key={item.id}><a href={sectionHref(item.id)}>{t(item.label)}</a></li>
             ))}
           </ul>

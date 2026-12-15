@@ -8,10 +8,16 @@ import '@fontsource/ibm-plex-sans-arabic/600.css'
 import './themes.css'
 import './styles.css'
 import './media.css'
+import './pages.css'
 import App from './App'
 import { GalleryPage } from './GalleryPage'
-import { isGalleryPage } from './content'
+import { AboutPage } from './pages/AboutPage'
+import { page, type Page } from './content'
+import type { ComponentType } from 'react'
+
+const pages: Partial<Record<Page, ComponentType>> = { gallery: GalleryPage, about: AboutPage }
+const Current = pages[page] ?? App
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>{isGalleryPage ? <GalleryPage /> : <App />}</StrictMode>,
+  <StrictMode><Current /></StrictMode>,
 )
