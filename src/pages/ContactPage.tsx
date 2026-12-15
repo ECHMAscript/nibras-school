@@ -90,7 +90,7 @@ function Letter() {
     e.preventDefault()
     const topicText = t(letter.topics[topic])
     const subject = `${topicText[0].toUpperCase()}${topicText.slice(1)}: ${name.trim()}`
-    const body = `${t(letter.dear)}\n\n${message}\n\n${t(letter.thanks)}\n${name}\n${t(letter.reply1)}: ${reply}`
+    const body = `${t(letter.dear)}\n\n${message.trim()}\n\n${t(letter.thanks)}\n${name.trim()}\n${t(letter.reply1)}: ${reply.trim()}`
     // Mail apps expect CRLF line breaks in a mailto body.
     window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body).replace(/%0A/g, '%0D%0A')}`
     setOpened(true)

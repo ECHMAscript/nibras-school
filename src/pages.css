@@ -443,6 +443,7 @@
   .bp-north { display: none; }
   .colonnade ol { grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 14px; border-bottom: 0; }
   .colonnade li { border-bottom: 3px double var(--gold-light); }
+  .colonnade li.kg { padding-inline: 2px; font-size: .72rem; line-height: 1.25; text-align: center; }
 }
 @media (max-width: 560px) {
   .bp-sheet { padding: 12px; outline-offset: 4px; }

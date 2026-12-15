@@ -46,11 +46,12 @@ function Board() {
       <div className="wrap">
         <h2 id="board-title">{t(board.title)}</h2>
         <div className="flaps">
-          <p className="flap-row">
+          <p className="visually-hidden">{t(board.status)}</p>
+          <div className="flap-row" aria-hidden="true">
             {words.map((word, i) => (
               <span key={i} className="flap" style={{ animationDelay: `${0.1 + i * 0.12}s` }}>{word}</span>
             ))}
-          </p>
+          </div>
           {[0, 1].map((row) => (
             <div key={row} className="flap-row blank" aria-hidden="true">
               {[0, 1, 2, 3].map((tile) => <span key={tile} className="flap" />)}
