@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { contact, pageHref } from '../content'
 import { useLang } from '../lang'
 import { Icon } from '../components/Art'
@@ -17,15 +18,53 @@ export function CareersPage() {
   )
 }
 
+/*
+ * The doorway. Its two gold lines and the dark leaf inside them are three pointed arches drawn
+ * about the same two centres, so they stay exactly parallel. The drawing keeps one scale: when
+ * the doorway is taller than 400 by 520 (on a phone), its straight sides grow, the curves do not.
+ */
+const R = 250
+const SPRING_Y = 250
+const archPath = (inset: number, bottom: number) => {
+  const r = R - inset
+  const apex = Math.round((SPRING_Y - Math.sqrt(r * r - (R - 194) ** 2)) * 1000) / 1000
+  return `M${6 + inset} ${bottom}V${SPRING_Y}A${r} ${r} 0 0 1 200 ${apex}A${r} ${r} 0 0 1 ${394 - inset} ${SPRING_Y}V${bottom}`
+}
+const LATTICE = 'M18 18h36v36H18zM36 10.5 61.5 36 36 61.5 10.5 36zM36 0v10.5M36 61.5V72M0 36h10.5M61.5 36H72M0 0l18 18M72 0 54 18M0 72l18-18M72 72 54 54M27 27h18v18H27zM36 23.3 48.7 36 36 48.7 23.3 36z'
+
 function Doorway() {
   const { t } = useLang()
+  const box = useRef<HTMLDivElement>(null)
+  const [height, setHeight] = useState(520)
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height: h } = entry.contentRect
+      if (width) setHeight(Math.max(SPRING_Y + 40, Math.round((400 * h) / width)))
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
   return (
     <section className="doorway">
       <div className="wrap">
-        <div className="arch">
-          <svg className="arch-line" viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M6 520V250C6 120 110 40 200 6c90 34 194 114 194 244v270" />
-            <path d="M22 520V254C22 134 118 60 200 24c82 36 178 110 178 230v266" />
+        <div className="arch" ref={box}>
+          <svg className="arch-art" viewBox={`0 0 400 ${height}`} aria-hidden="true">
+            <defs>
+              <pattern id="arch-lattice" patternUnits="userSpaceOnUse" x="182" y={SPRING_Y - 18} width="36" height="36">
+                <path d={LATTICE} transform="scale(.5)" />
+              </pattern>
+              <radialGradient id="arch-glow" cx=".5" cy="1" r=".7">
+                <stop offset="0" className="glow-in" />
+                <stop offset=".85" className="glow-out" />
+              </radialGradient>
+            </defs>
+            <path className="arch-leaf" d={`${archPath(30, height)}z`} />
+            <path className="arch-pattern" d={`${archPath(30, height)}z`} fill="url(#arch-lattice)" />
+            <path className="arch-glow" d={`${archPath(30, height)}z`} fill="url(#arch-glow)" />
+            <path className="arch-line" d={archPath(0, height)} />
+            <path className="arch-line" d={archPath(16, height)} />
           </svg>
           <div className="arch-inner">
             <p className="kicker">{t(careers.kicker)}</p>
