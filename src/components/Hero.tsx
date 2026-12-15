@@ -20,6 +20,7 @@ export function Hero() {
   const [move, setMove] = useState<Move | null>(null)
   const [playing, setPlaying] = useState(() => !prefersReducedMotion())
   const [held, setHeld] = useState(false)
+  const [onScreen, setOnScreen] = useState(true)
   const root = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const slideRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -56,8 +57,15 @@ export function Hero() {
     }
   }, [current, want])
 
+  // Off screen, the carousel waits: no sweep to draw and no photo to fetch that nobody sees.
   useEffect(() => {
-    if (!playing || held || move) return
+    const watch = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting))
+    watch.observe(root.current!)
+    return () => watch.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!playing || held || move || !onScreen) return
     const timer = setTimeout(() => !document.hidden && go(current + 1), HOLD)
     const onVisible = () => !document.hidden && go(current + 1)
     document.addEventListener('visibilitychange', onVisible)
@@ -65,7 +73,7 @@ export function Hero() {
       clearTimeout(timer)
       document.removeEventListener('visibilitychange', onVisible)
     }
-  }, [playing, held, move, current, go])
+  }, [playing, held, move, onScreen, current, go])
 
   useLayoutEffect(() => {
     if (!move) return
