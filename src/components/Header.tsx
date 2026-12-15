@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import logo from '../assets/logo.png'
+import logo from '../assets/logo.jpg'
 import { builtPages, homeHref, links, nav, page, school, sectionHref, ui } from '../content'
 import { useLang } from '../lang'
 import { Icon } from './Art'

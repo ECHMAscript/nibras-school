@@ -1,4 +1,4 @@
-import logo from '../assets/logo.png'
+import logo from '../assets/logo.jpg'
 import { about, admissions, builtPages, contact, features, footer, links, nav, school, socialLabel, sectionHref, ui, values, valuesIntro } from '../content'
 import { useLang } from '../lang'
 import { Photo } from './Photo'

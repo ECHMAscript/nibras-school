@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import logo from '../assets/logo.png'
+import logo from '../assets/logo.jpg'
 import { contact, footer, links, pageHref, socialLabel, ui } from '../content'
 import { useLang } from '../lang'
 import { Icon } from '../components/Art'
