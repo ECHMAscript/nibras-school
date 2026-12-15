@@ -8,15 +8,46 @@ export const careers = {
     en: 'Join the educators of Nibras Al‑Iman: an American-curriculum school, KG to Grade 12, in Al Azra, Sharjah.',
     ar: 'انضمّ إلى معلّمي نبراس الإيمان: مدرسة بمنهاج أمريكي، من الروضة حتى الصف الثاني عشر، في العزرة بالشارقة.',
   },
-  see: { en: 'Vacancies board', ar: 'لوحة الشواغر' },
+  see: { en: 'Open roles', ar: 'الوظائف المتاحة' },
 } satisfies Record<string, Text>
 
+/**
+ * A role, ready for the school to fill in. Each one takes a row on the vacancies ledger.
+ * Leave the list empty until the school supplies real vacancies: the ledger then says so.
+ */
+export type Vacancy = {
+  title: Text
+  /** Stage and subject, e.g. "Grades 6 to 8, Science". */
+  stage: Text
+  /** Full time, part time, and so on. */
+  type: Text
+  /** Optional closing date as YYYY-MM-DD; the row disappears after it. */
+  closes?: string
+  /** An online application, if the school has one. Otherwise Apply opens an email to the school. */
+  applyUrl?: string
+}
+
+export const vacancies: Vacancy[] = []
+
 export const board = {
-  title: { en: 'Vacancies board', ar: 'لوحة الشواغر' },
-  status: { en: 'To be supplied by the school', ar: 'تُضاف عند استلامها من المدرسة' },
+  kicker: { en: 'Vacancies', ar: 'الشواغر' },
+  title: { en: 'Open roles', ar: 'الوظائف المتاحة' },
+  role: { en: 'Role', ar: 'الوظيفة' },
+  stage: { en: 'Stage and subject', ar: 'المرحلة والمادة' },
+  type: { en: 'Type', ar: 'نوع الدوام' },
+  apply: { en: 'How to apply', ar: 'طريقة التقديم' },
+  applyEmail: { en: 'Apply by email', ar: 'قدّم عبر البريد' },
+  applyOnline: { en: 'Apply online', ar: 'قدّم عبر الإنترنت' },
+  subject: { en: 'Application', ar: 'طلب توظيف' },
+  status: { en: 'Vacancies: to be supplied by the school', ar: 'الشواغر: تُضاف عند استلامها من المدرسة' },
+  /** Shown once roles have been supplied but every one has closed. */
+  noneOpen: {
+    en: 'No roles are open at the moment. You are welcome to introduce yourself below.',
+    ar: 'لا توجد وظائف متاحة حاليًا. يسعدنا أن تعرّف بنفسك أدناه.',
+  },
   note: {
-    en: 'Placeholder: when the school supplies its vacancies, each role will take a row on this board.',
-    ar: 'محتوى مؤقت: عندما تزوّدنا المدرسة بالشواغر، ستأخذ كل وظيفة سطرًا في هذه اللوحة.',
+    en: 'When the school supplies its vacancies, each role will take a row here: the role, its stage and subject, the type of post, and how to apply.',
+    ar: 'عندما تزوّدنا المدرسة بالشواغر، ستأخذ كل وظيفة سطرًا هنا: اسم الوظيفة، والمرحلة والمادة، ونوع الدوام، وطريقة التقديم.',
   },
 }
 

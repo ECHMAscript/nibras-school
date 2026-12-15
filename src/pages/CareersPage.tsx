@@ -1,10 +1,12 @@
-import { pageHref } from '../content'
+import { contact, pageHref } from '../content'
 import { useLang } from '../lang'
 import { Icon } from '../components/Art'
 import { Shell } from '../Shell'
-import { board, careers, introduce, why } from './careersText'
+import { board, careers, introduce, vacancies, why } from './careersText'
 
-/** Careers: an open arched door, and a departures board waiting for the school's vacancies. */
+const placeholderTag = { en: 'Placeholder', ar: 'محتوى مؤقت' }
+
+/** Careers: an open arched door, and a ledger of roles waiting for the school's vacancies. */
 export function CareersPage() {
   return (
     <Shell>
@@ -37,28 +39,85 @@ function Doorway() {
   )
 }
 
-/** A split-flap board. Until the school supplies vacancies it spells out exactly that, and nothing more. */
+/*
+ * The vacancies ledger. Every role is a row headed by its own small arched door, the same
+ * pointed arch as the doorway at the top of the page. The arch is equilateral: each side is
+ * an arc whose radius is the span, centred on the opposite springing point.
+ */
+const SPAN = 36
+const SPRING = 30
+const APEX = Math.round((SPRING - (SPAN * Math.sqrt(3)) / 2) * 1000) / 1000
+const door = `M2 52V${SPRING}A${SPAN} ${SPAN} 0 0 1 20 ${APEX}A${SPAN} ${SPAN} 0 0 1 38 ${SPRING}V52z`
+
+function Door({ label, open = true }: { label?: string; open?: boolean }) {
+  return (
+    <svg className={open ? 'door' : 'door unlit'} viewBox="0 0 40 54" aria-hidden="true">
+      <path d={door} />
+      {label && <text x="20" y="42">{label}</text>}
+    </svg>
+  )
+}
+
+/** Roles whose closing date has passed are dropped, so the ledger never shows a stale post. */
+const today = new Date().toISOString().slice(0, 10)
+const open = vacancies.filter((role) => !role.closes || role.closes >= today)
+
 function Board() {
-  const { t } = useLang()
-  const words = t(board.status).split(' ')
+  const { lang, t } = useLang()
+  const columns = [board.role, board.stage, board.type, board.apply]
   return (
     <section id="vacancies" className="board" aria-labelledby="board-title">
       <div className="wrap">
-        <h2 id="board-title">{t(board.title)}</h2>
-        <div className="flaps">
-          <p className="visually-hidden">{t(board.status)}</p>
-          <div className="flap-row" aria-hidden="true">
-            {words.map((word, i) => (
-              <span key={i} className="flap" style={{ animationDelay: `${0.1 + i * 0.12}s` }}>{word}</span>
-            ))}
+        <div className="ledger">
+          <header className="ledger-head">
+            <p className="kicker">{t(board.kicker)}</p>
+            <h2 id="board-title">{t(board.title)}</h2>
+          </header>
+          <div className="ledger-cols" aria-hidden="true">
+            {columns.map((col) => <span key={col.en}>{t(col)}</span>)}
           </div>
-          {[0, 1].map((row) => (
-            <div key={row} className="flap-row blank" aria-hidden="true">
-              {[0, 1, 2, 3].map((tile) => <span key={tile} className="flap" />)}
+          {open.length > 0 ? (
+            <ol className="roles">
+              {open.map((role, i) => {
+                const mail = `mailto:${contact.email}?subject=${encodeURIComponent(`${t(board.subject)}: ${t(role.title)}`)}`
+                return (
+                  <li key={role.title.en} className="role">
+                    <Door label={(i + 1).toLocaleString(lang === 'ar' ? 'ar-AE-u-nu-arab' : 'en')} />
+                    <h3>{t(role.title)}</h3>
+                    <dl>
+                      <div><dt>{t(board.stage)}</dt><dd>{t(role.stage)}</dd></div>
+                      <div><dt>{t(board.type)}</dt><dd>{t(role.type)}</dd></div>
+                      <div>
+                        <dt>{t(board.apply)}</dt>
+                        <dd>
+                          <a className="text-link" href={role.applyUrl ?? mail}>
+                            {t(role.applyUrl ? board.applyOnline : board.applyEmail)} <Icon name="arrow" />
+                          </a>
+                        </dd>
+                      </div>
+                    </dl>
+                  </li>
+                )
+              })}
+            </ol>
+          ) : (
+            <div className="roles empty">
+              <div className="role unsupplied">
+                <Door open={false} />
+                <p>{t(vacancies.length ? board.noneOpen : board.status)}</p>
+                {!vacancies.length && <span className="placeholder-tag">{t(placeholderTag)}</span>}
+              </div>
+              {/* Ruled lines where roles will go: drawn, not filled in. */}
+              {!vacancies.length && [0, 1].map((row) => (
+                <div key={row} className="role ghost" aria-hidden="true">
+                  <Door open={false} />
+                  <span /><span /><span /><span />
+                </div>
+              ))}
             </div>
-          ))}
+          )}
+          {!vacancies.length && <p className="ledger-note">{t(board.note)}</p>}
         </div>
-        <p className="board-note">{t(board.note)}</p>
       </div>
     </section>
   )
