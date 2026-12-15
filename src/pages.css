@@ -278,7 +278,8 @@
 .print-only { display: none; }
 @media print {
   .print-only { display: block; margin-top: 18px; font-size: .9rem; }
-  .header, .footer, main > section:not(.folder) { display: none !important; }
+  /* Only the checklist prints on Admissions. Scoped to that page, or every inner page would print blank. */
+  [data-page='admissions'] :is(.header, .footer, main > section:not(.folder)) { display: none !important; }
   .folder { padding: 0; background: none; }
   .folder-grid { display: block; }
   .folder-star, .folder-actions, .folder-privacy { display: none; }
@@ -533,6 +534,25 @@
   .role.unsupplied .placeholder-tag { justify-self: start; }
   .role.ghost span { margin-top: 6px; }
   .role.ghost span:nth-child(n + 4) { display: none; }
+}
+
+/* Printing Curriculum and Careers: browsers drop background colors, so the light-on-dark parts turn dark-on-white. */
+@media print {
+  .cur, .board, .doorway { background: none; color: var(--ink); }
+  .cur .kicker, .cur-kind, .cur-block .cur-school dd, .cur-scale .text-link, .cur-scale .text-link .icon { color: var(--gold); }
+  .cur-lede, .cur-plan figcaption, .cur-schedule ul, .cur-scale > p, .cur-block dt, .cur-schedule thead th { color: var(--muted); }
+  .cur { --cur-line: var(--gold); --cur-faint: color-mix(in srgb, var(--gold) 25%, transparent); }
+  .plan text, .scale text, .plan-tag { stroke: var(--paper); fill: var(--ink); }
+  .plan-tag { fill: var(--paper); }
+  .plan-num, .plan-court-tag, .scale-group, .scale-num.kg { fill: var(--gold) !important; }
+  .plan-wall, .scale-wall { stroke: var(--gold); }
+  .cur-no { color: var(--gold); border-color: var(--gold); }
+  .ledger { box-shadow: none; border: 1px solid var(--line); }
+  .doorway .arch { break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+/* About's vision band, Admissions' route and Contact's channels panel are light on dark: print them with their backgrounds. */
+@media print {
+  .beam, .route, .channels { print-color-adjust: exact; -webkit-print-color-adjust: exact; break-inside: avoid; }
 }
 
 /* Why, and the introduction */
