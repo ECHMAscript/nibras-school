@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import type { Lang } from './content'
 import { LangContext } from './lang'
 import { ThemeProvider } from './components/ThemeButton'
@@ -27,6 +27,21 @@ export function Shell({ children }: { children: ReactNode }) {
       // Storage can be blocked; the toggle still works for this visit.
     }
   }, [lang])
+
+  // The page is drawn after the browser looks for #section in the address, so go there once it exists.
+  useEffect(() => {
+    const id = decodeURIComponent(location.hash.slice(1))
+    if (!id) return
+    // Jump without the smooth scroll, and again once images have loaded and moved things.
+    const go = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+    // A timer, not requestAnimationFrame: frames never come in a tab opened in the background.
+    const timer = setTimeout(go)
+    if (document.readyState !== 'complete') window.addEventListener('load', go, { once: true })
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('load', go)
+    }
+  }, [])
 
   return (
     <LangContext value={lang}>

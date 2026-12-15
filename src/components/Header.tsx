@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import logo from '../assets/logo.png'
 import { builtPages, homeHref, links, nav, page, school, sectionHref, ui } from '../content'
 import { useLang } from '../lang'
@@ -8,11 +8,16 @@ import { ThemeButton } from './ThemeButton'
 export function Header({ onToggleLang }: { onToggleLang: () => void }) {
   const { lang, t } = useLang()
   const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const [active, setActive] = useState<string>(page)
 
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      menuButton.current?.focus()
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
@@ -53,6 +58,7 @@ export function Header({ onToggleLang }: { onToggleLang: () => void }) {
           </button>
           <a className="portal" href={links.portal}><Icon name="person" /> {t(ui.portal)}</a>
           <button
+            ref={menuButton}
             className="menu-btn"
             aria-expanded={open}
             aria-controls="nav"

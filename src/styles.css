@@ -23,7 +23,7 @@ h1, h2 { font-family: var(--display); font-weight: 700; line-height: 1.15; text-
 h2 { font-size: clamp(1.75rem, 2.8vw, 2.3rem); }
 h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; text-wrap: balance; }
 [lang='ar'] :is(h1, h2) { line-height: 1.5; }
-:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .wrap { width: min(1240px, 100% - 2 * clamp(20px, 4vw, 48px)); margin-inline: auto; }
 .icon { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .icon-play { fill: currentColor; }
@@ -245,6 +245,20 @@ h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; text-wrap: balance
   .footer-brand img { width: 58px; }
   .footer-grid { gap: 28px 20px; }
   .rights { padding-top: 4px; }
+}
+/* Small phones: keep the school's name clear of the language button, and every link a full tap high. */
+@media (max-width: 860px) {
+  .nav > a { min-height: 48px; display: flex; align-items: center; }
+  .footer li a { padding-block: 10px; }
+}
+@media (max-width: 420px) {
+  .header-grid { column-gap: 8px; }
+  .brand { min-width: 0; gap: 8px; }
+  .brand img { width: 34px; }
+  .brand-ar { font-size: .86rem; }
+  .brand-en { font-size: .68rem; }
+  .header-tools { gap: 0; }
+  .header-tools .lang { padding-inline: 4px; font-size: .9rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -24,7 +24,7 @@ export const facts: { label: Text; value: Text }[] = [
 
 export const story = {
   title: { en: 'Who we are', ar: 'من نحن' },
-  lamp: { en: 'A hanging lantern, lit as you read', ar: 'فانوس معلّق يضيء كلما قرأت' },
+  lamp: { en: 'The lamp the school is named after', ar: 'المصباح الذي سُمّيت به المدرسة' },
   parts: [
     {
       label: { en: 'A forward-looking school', ar: 'مدرسة تتطلع إلى المستقبل' },

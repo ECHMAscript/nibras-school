@@ -27,7 +27,7 @@ function Lexicon() {
     <section className="lexicon">
       <div className="wrap lexicon-grid">
         <h1>
-          <span className="kicker">{t(lexicon.kicker)}</span>
+          <span className="kicker">{t(lexicon.kicker)}</span>{' '}
           <span className="lexicon-word" lang="ar">نبراس</span>
         </h1>
         <div className="lexicon-entry">

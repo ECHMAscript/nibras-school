@@ -17,8 +17,8 @@ export const route = {
   title: { en: 'From enquiry to enrolment', ar: 'من الاستفسار إلى التسجيل' },
   steps: [
     {
-      title: { en: 'Apply or enquire', ar: 'قدّم طلبك أو استفسر' },
-      body: { en: 'Send the registration form online, or call the school.', ar: 'أرسل نموذج التسجيل عبر الإنترنت، أو اتصل بالمدرسة.' },
+      title: { en: 'Apply', ar: 'قدّم طلبك' },
+      body: { en: 'Fill in the school’s registration form online.', ar: 'املأ نموذج التسجيل على موقع المدرسة.' },
     },
     {
       title: { en: 'The school contacts you', ar: 'تتواصل معك المدرسة' },

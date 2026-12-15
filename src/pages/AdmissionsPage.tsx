@@ -21,7 +21,7 @@ export function AdmissionsPage() {
 const digits = (n: number, lang: string) => n.toLocaleString(lang === 'ar' ? 'ar-AE-u-nu-arab' : 'en')
 
 function Intro() {
-  const { t } = useLang()
+  const { lang, t } = useLang()
   return (
     <section className="adm-intro">
       <div className="wrap adm-intro-grid">
@@ -33,9 +33,9 @@ function Intro() {
           </div>
         </div>
         <nav className="adm-jump" aria-label={t(intro.jump)}>
-          <a href="#route"><span>١</span>{t(intro.route)}</a>
-          <a href="#folder"><span>٢</span>{t(intro.folder)}</a>
-          <a href="#ages"><span>٣</span>{t(intro.ages)}</a>
+          <a href="#route"><span>{digits(1, lang)}</span>{t(intro.route)}</a>
+          <a href="#folder"><span>{digits(2, lang)}</span>{t(intro.folder)}</a>
+          <a href="#ages"><span>{digits(3, lang)}</span>{t(intro.ages)}</a>
         </nav>
       </div>
     </section>
