@@ -39,7 +39,7 @@ export const board = {
   applyEmail: { en: 'Apply by email', ar: 'قدّم عبر البريد' },
   applyOnline: { en: 'Apply online', ar: 'قدّم عبر الإنترنت' },
   subject: { en: 'Application', ar: 'طلب توظيف' },
-  /** Opens the email body, since an email link cannot attach the CV itself. */
+  /** Fills in the email body, since an email link cannot attach the CV itself. */
   cv: { en: 'Please attach your CV.', ar: 'يُرجى إرفاق سيرتك الذاتية.' },
   byEmail: { en: 'Applications by email go to', ar: 'تُرسل طلبات التوظيف بالبريد إلى' },
   status: { en: 'Vacancies: to be supplied by the school', ar: 'الشواغر: تُضاف عند استلامها من المدرسة' },
