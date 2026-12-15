@@ -520,6 +520,7 @@
 .role.ghost span:nth-child(5) { width: 50%; }
 .role.ghost .door { opacity: .55; }
 .ledger-note { margin-top: 18px; color: var(--muted); font-style: italic; }
+.ledger-note a { font-style: normal; font-weight: 600; color: var(--brand); overflow-wrap: anywhere; }
 
 @media (max-width: 720px) {
   .ledger-cols { display: none; }

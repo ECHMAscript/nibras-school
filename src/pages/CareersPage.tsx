@@ -84,7 +84,7 @@ function Doorway() {
  * an arc whose radius is the span, centred on the opposite springing point.
  */
 const SPAN = 36
-const SPRING = 30
+const SPRING = 34
 const APEX = Math.round((SPRING - (SPAN * Math.sqrt(3)) / 2) * 1000) / 1000
 const door = `M2 52V${SPRING}A${SPAN} ${SPAN} 0 0 1 20 ${APEX}A${SPAN} ${SPAN} 0 0 1 38 ${SPRING}V52z`
 
@@ -118,7 +118,7 @@ function Board() {
           {open.length > 0 ? (
             <ol className="roles">
               {open.map((role, i) => {
-                const mail = `mailto:${contact.email}?subject=${encodeURIComponent(`${t(board.subject)}: ${t(role.title)}`)}`
+                const mail = `mailto:${contact.email}?subject=${encodeURIComponent(`${t(board.subject)}: ${t(role.title)}`)}&body=${encodeURIComponent(t(board.cv))}`
                 return (
                   <li key={`${i}-${role.title.en}`} className="role">
                     <Door label={(i + 1).toLocaleString(lang === 'ar' ? 'ar-AE-u-nu-arab' : 'en')} />
@@ -155,7 +155,11 @@ function Board() {
               ))}
             </div>
           )}
-          {!vacancies.length && <p className="ledger-note">{t(board.note)}</p>}
+          {vacancies.length ? (
+            <p className="ledger-note">{t(board.byEmail)} <a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+          ) : (
+            <p className="ledger-note">{t(board.note)}</p>
+          )}
         </div>
       </div>
     </section>
