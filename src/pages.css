@@ -359,3 +359,108 @@
   .shortcuts ul, .shortcuts li, .shortcuts a { width: 100%; }
   .shortcuts a { justify-content: space-between; }
 }
+
+/* ---------- Curriculum ---------- */
+
+/* A blueprint sheet: fine gold grid on the deepest brand colour. */
+.blueprint { --bp-line: color-mix(in srgb, var(--gold-light) 70%, transparent); --bp-faint: color-mix(in srgb, var(--gold-light) 10%, transparent); padding-block: clamp(40px, 6vw, 80px); color: var(--paper); background: linear-gradient(var(--bp-faint) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, var(--bp-faint) 1px, transparent 1px) 0 0 / 24px 24px, var(--brand-deep); }
+.blueprint .kicker { color: var(--gold-light); }
+.bp-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 6px 48px; }
+.bp-head .kicker { grid-column: 1 / -1; }
+.bp-head h1 { font-size: clamp(3rem, 7vw, 5.6rem); line-height: 1; }
+[lang='ar'] .bp-head h1 { line-height: 1.4; }
+.bp-head p:last-child { max-width: 52ch; padding-bottom: 8px; font-size: 1.12rem; color: var(--soft); }
+.bp-sheet { margin: clamp(32px, 4vw, 56px) 0 0; padding: clamp(16px, 2.5vw, 32px); border: 1px solid var(--bp-line); outline: 1px solid var(--bp-line); outline-offset: 6px; }
+
+.bp-dimension { position: relative; display: flex; justify-content: space-between; margin-bottom: 18px; padding-inline: 2px; font: 600 .9rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-light); }
+[lang='ar'] .bp-dimension { letter-spacing: 0; font-size: 1rem; }
+.bp-dimension::before { content: ''; position: absolute; inset: auto 0 -9px; height: 1px; background: var(--gold-light); }
+.bp-dimension::after { content: ''; position: absolute; inset: auto 0 -14px; height: 11px; border-inline: 1px solid var(--gold-light); }
+.bp-dimension span { padding-bottom: 4px; background: var(--brand-deep); padding-inline: 6px; }
+
+/* Four rooms in a pinwheel round the court. Walls are double lines. */
+.bp-plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: minmax(150px, auto) minmax(260px, auto) minmax(150px, auto); grid-template-areas: 'a a b' 'd c b' 'd e e'; border: 6px double var(--gold-light); }
+.bp-room, .bp-court { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 28px; border: 3px double var(--bp-line); }
+.bp-room.r1 { grid-area: a; }
+.bp-room.r2 { grid-area: b; }
+.bp-room.r3 { grid-area: e; }
+.bp-room.r4 { grid-area: d; }
+.bp-court { grid-area: c; align-items: center; text-align: center; background: color-mix(in srgb, var(--gold-light) 6%, transparent); }
+/* Tiled floor at the edges of the court, clear in the middle where the words are. */
+.bp-court::before { content: ''; position: absolute; inset: 0; background: var(--lattice) center / 48px; opacity: .45; mask-image: radial-gradient(closest-side, transparent 55%, #000); pointer-events: none; }
+.bp-court > * { position: relative; }
+.bp-tag { font: 600 .74rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); }
+[lang='ar'] .bp-tag { font-size: .88rem; letter-spacing: 0; }
+.bp-room h2 { margin-top: 10px; font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
+.bp-room { transition: background-color .3s; }
+.bp-room:hover { background: color-mix(in srgb, var(--gold-light) 12%, transparent); }
+/* Door symbols: a gap in the wall and the arc of the door swinging into the court. */
+.bp-door { position: absolute; width: 46px; height: 46px; border: 0 solid var(--gold-light); }
+.r1 .bp-door { bottom: -3px; inset-inline-start: 46%; border-top-width: 1px; border-inline-start-width: 1px; border-start-start-radius: 100%; translate: 0 100%; background: linear-gradient(var(--brand-deep), var(--brand-deep)) top / 100% 4px no-repeat; }
+.r2 .bp-door { inset-inline-start: -3px; top: 46%; translate: -100% 0; border-top-width: 1px; border-inline-end-width: 1px; border-start-end-radius: 100%; }
+.r3 .bp-door { top: -3px; inset-inline-end: 46%; translate: 0 -100%; border-bottom-width: 1px; border-inline-end-width: 1px; border-end-end-radius: 100%; }
+.r4 .bp-door { inset-inline-end: -3px; bottom: 46%; translate: 100% 0; border-bottom-width: 1px; border-inline-start-width: 1px; border-end-start-radius: 100%; }
+[dir='rtl'] .r2 .bp-door { translate: 100% 0; }
+[dir='rtl'] .r4 .bp-door { translate: -100% 0; }
+.bp-fountain { width: 92px; height: 92px; margin-block: 14px 10px; fill: none; stroke: var(--gold-light); stroke-width: 1.4; }
+.bp-court h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
+.bp-court ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-top: 12px; font-size: .95rem; color: var(--soft); }
+.bp-court li { display: inline-flex; align-items: center; gap: 8px; }
+.bp-court li::before { content: ''; width: 7px; height: 7px; rotate: 45deg; background: var(--gold-light); }
+
+/* Title block, as in the corner of a drawing */
+.bp-block { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 24px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--bp-line); }
+.bp-block dl { display: flex; flex-wrap: wrap; margin: 0; border: 1px solid var(--bp-line); }
+.bp-block dl > div { padding: 10px 16px; border-inline-end: 1px solid var(--bp-line); }
+.bp-block dl > div:last-child { border-inline-end: 0; }
+.bp-block dt { font-size: .78rem; color: var(--soft-2); }
+.bp-block dd { margin: 0; font: 600 1.02rem/1.35 var(--display); }
+.bp-block .bp-school { display: flex; align-items: center; }
+.bp-block .bp-school dd { color: var(--gold-light); }
+.bp-block p { grid-column: 1; font-size: .92rem; color: var(--soft-2); }
+.bp-north { grid-column: 2; grid-row: 1 / span 2; width: 52px; height: 62px; fill: none; stroke: var(--gold-light); stroke-width: 1.2; }
+.bp-north path { fill: var(--gold-light); }
+.bp-north text { fill: var(--gold-light); stroke: none; font: 600 11px var(--body); text-anchor: middle; }
+
+/* Schedule placeholder and the benchmark */
+.schedule { padding-block: clamp(56px, 7vw, 96px); }
+.schedule-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px clamp(32px, 5vw, 72px); align-items: start; }
+.schedule h2 { margin-top: 8px; color: var(--brand); }
+.schedule-body { margin-block: 10px 30px; color: var(--muted); }
+.schedule .placeholder { font-style: normal; margin-bottom: 18px; }
+.table-scroll { overflow-x: auto; }
+.schedule table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+.schedule th, .schedule td { padding: 14px 12px; border-bottom: 1px dashed var(--gold); text-align: start; vertical-align: top; }
+.schedule thead th { font-size: .85rem; color: var(--brand); border-bottom: 2px solid var(--brand); }
+.schedule tbody th { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.schedule td { font-style: italic; color: var(--muted); }
+.benchmark { position: relative; padding: 32px; border-radius: 18px; background: var(--stone); overflow: hidden; }
+.benchmark-star { position: absolute; top: -56px; inset-inline-end: -56px; width: 150px; height: 150px; fill: none; stroke: var(--gold-light); stroke-width: 1.5; opacity: .6; }
+.benchmark h2 { position: relative; margin: 0 0 12px; font-size: 1.6rem; }
+.benchmark p { position: relative; margin-bottom: 22px; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .bp-head { grid-template-columns: minmax(0, 1fr); }
+  .bp-plan { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: 'c c' 'a b' 'e d'; }
+  .bp-room { min-height: 130px; padding: 20px; }
+  .bp-court { padding-block: 28px; }
+  .bp-door { display: none; }
+  .bp-block { grid-template-columns: minmax(0, 1fr); }
+  .bp-north { display: none; }
+  .schedule-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .bp-sheet { padding: 12px; outline-offset: 4px; }
+  .bp-plan { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'c' 'a' 'b' 'e' 'd'; }
+  .bp-room { min-height: 0; padding: 18px; }
+  .bp-room h2 { font-size: 1.4rem; }
+  .bp-block dl { flex-direction: column; }
+  .bp-block dl > div { border-inline-end: 0; border-bottom: 1px solid var(--bp-line); }
+  .bp-block dl > div:last-child { border-bottom: 0; }
+  .benchmark { padding: 24px; }
+  /* The schedule reads as cards of label and value rather than a squeezed table. */
+  .schedule thead { display: none; }
+  .schedule tr { display: grid; padding-block: 8px; border-bottom: 1px dashed var(--gold); }
+  .schedule :is(th, td) { padding: 4px 0; border: 0; white-space: normal; }
+  .schedule td::before { content: attr(data-label) ': '; font-style: normal; font-weight: 600; color: var(--brand); }
+}

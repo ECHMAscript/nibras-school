@@ -31,7 +31,7 @@ export type Page = 'home' | 'gallery' | 'about' | 'admissions' | 'contact' | 'cu
 export const page = (document.documentElement.dataset.page ?? 'home') as Page
 export const isGalleryPage = page === 'gallery'
 /** Pages that exist so far. A nav item for any other id points at a section of the home page. */
-export const builtPages = new Set<string>(['gallery', 'about', 'admissions', 'contact'])
+export const builtPages = new Set<string>(['gallery', 'about', 'admissions', 'contact', 'curriculum'])
 const home = page === 'home' ? '' : '../'
 export const homeHref = home || '#main'
 export const pageHref = (id: string) => (id === page ? '#main' : `${home}${id}/`)
@@ -41,10 +41,10 @@ export const sectionHref = (id: string) =>
 
 export const nav: { id: string; label: Text }[] = [
   { id: 'about', label: { en: 'About', ar: 'عن المدرسة' } },
-  { id: 'values', label: { en: 'Our values', ar: 'قيمنا' } },
-  { id: 'videos', label: { en: 'Videos', ar: 'الفيديو' } },
-  { id: 'gallery', label: { en: 'Gallery', ar: 'معرض الصور' } },
+  { id: 'curriculum', label: { en: 'Curriculum', ar: 'المنهاج' } },
   { id: 'admissions', label: { en: 'Admissions', ar: 'القبول' } },
+  { id: 'gallery', label: { en: 'Gallery', ar: 'معرض الصور' } },
+  { id: 'videos', label: { en: 'Videos', ar: 'الفيديو' } },
   { id: 'contact', label: { en: 'Contact', ar: 'تواصل معنا' } },
 ]
 
