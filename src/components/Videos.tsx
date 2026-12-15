@@ -38,6 +38,8 @@ export function Theatre({ dock = false }: { dock?: boolean }) {
   const from = useRef<DOMRect | null>(null)
   const live = useRef(false)
   const dismissed = useRef(false)
+  const warm = useRef(() => {})
+  const [near, setNear] = useState(false)
   const [index, setIndex] = useState(0)
   const [state, setState] = useState<'idle' | 'loading' | 'playing' | 'paused' | 'error'>('idle')
   const [time, setTime] = useState(0)
@@ -54,11 +56,15 @@ export function Theatre({ dock = false }: { dock?: boolean }) {
   const length = duration || video.seconds
   live.current = playing || state === 'loading'
 
-  // Build the player just before it scrolls into view, so a click can start it at once.
+  // YouTube's player weighs about a megabyte, so it is built only when a visitor reaches for it
+  // (pointer over the film, focus or touch), and the cover photo only loads as the film nears the screen.
   useEffect(() => {
     let gone = false
+    let started = false
     const host = mount.current!
     const build = async () => {
+      if (started) return
+      started = true
       try {
         const YT = await loadYouTube()
         if (gone) return
@@ -96,18 +102,19 @@ export function Theatre({ dock = false }: { dock?: boolean }) {
         if (!gone) setState('error')
       }
     }
-    const near = new IntersectionObserver(
+    warm.current = () => void build()
+    const approach = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return
-        near.disconnect()
-        void build()
+        approach.disconnect()
+        setNear(true)
       },
       { rootMargin: '600px' },
     )
-    near.observe(slot.current!)
+    approach.observe(slot.current!)
     return () => {
       gone = true
-      near.disconnect()
+      approach.disconnect()
       ready.current = false
       player.current?.destroy()
       player.current = null
@@ -177,6 +184,7 @@ export function Theatre({ dock = false }: { dock?: boolean }) {
 
   const toggle = () => {
     if (playing) return player.current?.pauseVideo()
+    warm.current()
     wanted.current = true
     if (state !== 'paused') setState('loading')
     if (ready.current) player.current?.playVideo()
@@ -184,6 +192,7 @@ export function Theatre({ dock = false }: { dock?: boolean }) {
 
   const choose = (i: number) => {
     if (i === index) return toggle()
+    warm.current()
     chosen.current = i
     wanted.current = true
     setIndex(i)
@@ -253,7 +262,7 @@ export function Theatre({ dock = false }: { dock?: boolean }) {
   const look = ['player', state, full && 'full', docked && 'docked', playing && quiet && 'quiet'].filter(Boolean).join(' ')
 
   return (
-    <div className="theatre">
+    <div className="theatre" onPointerEnter={() => warm.current()} onPointerDown={() => warm.current()} onFocus={() => warm.current()}>
       <div ref={slot} className="player-slot">
         <div
           ref={frame}
@@ -268,7 +277,7 @@ export function Theatre({ dock = false }: { dock?: boolean }) {
         >
           <div ref={mount} className="yt" aria-hidden="true" />
           {/* Our own cover hides YouTube's interface whenever the film is not running. */}
-          <div className="cover" style={{ backgroundImage: `url(${still(video.id)})` }} />
+          <div className="cover" style={near ? { backgroundImage: `url(${still(video.id)})` } : undefined} />
           {/* A first touch on a running film only brings the controls back. */}
           <button className="stage" tabIndex={-1} aria-hidden="true" onClick={() => !wasQuiet.current && toggle()} />
 
