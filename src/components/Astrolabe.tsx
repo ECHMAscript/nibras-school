@@ -68,14 +68,14 @@ export function Astrolabe() {
           </svg>
           <button className="dial-centre" aria-label={`${t(ui.opens)}: ${t(dial[active].caption)}`} onClick={() => setShown(active)}>
             {dial.map((photo, i) => (
-              <Photo key={photo.src} className={i === active ? 'on' : ''} src={photo.src} alt="" loading="lazy" style={{ objectPosition: photo.focus }} />
+              <Photo key={photo.src} className={i === active ? 'on' : ''} src={photo.src} alt="" loading="lazy" sizes="(max-width: 860px) 66vw, 450px" style={{ objectPosition: photo.focus }} />
             ))}
           </button>
           <ul className="dial-photos">
             {dial.map((photo, i) => (
               <li key={photo.src} style={{ '--at': `${i * STEP}deg` } as CSSProperties}>
                 <button className={i === active ? 'on' : undefined} aria-label={t(photo.caption)} aria-current={i === active} onClick={() => pick(i)}>
-                  <Photo src={photo.src} alt="" loading="lazy" style={{ objectPosition: photo.focus }} />
+                  <Photo src={photo.src} alt="" loading="lazy" sizes="(max-width: 860px) 27vw, 190px" style={{ objectPosition: photo.focus }} />
                 </button>
               </li>
             ))}

@@ -7,6 +7,14 @@ import { Photo } from './components/Photo'
 import { Theatre } from './components/Videos'
 import { Shell } from './Shell'
 
+// How wide each mosaic tile's photo can need to be, allowing for landscape photos cropped into tall tiles.
+const tileSizes = {
+  normal: '(max-width: 560px) 50vw, 400px',
+  wide: '(max-width: 560px) 100vw, 640px',
+  tall: '(max-width: 560px) 100vw, 840px',
+  big: '(max-width: 560px) 100vw, 840px',
+}
+
 export function GalleryPage() {
   return (
     <Shell>
@@ -60,7 +68,7 @@ function Photographs() {
           {list.map((photo, i) => (
             <li key={photo.src} className={photo.size}>
               <button aria-label={`${t(ui.opens)}: ${t(photo.caption)}`} onClick={() => setShown(i)}>
-                <Photo src={photo.src} alt="" loading="lazy" style={{ objectPosition: photo.focus }} />
+                <Photo src={photo.src} alt="" loading="lazy" sizes={tileSizes[photo.size ?? 'normal']} style={{ objectPosition: photo.focus }} />
                 <span>{t(photo.caption)}</span>
               </button>
             </li>

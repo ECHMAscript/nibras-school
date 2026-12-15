@@ -17,6 +17,9 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625r
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
 img { display: block; max-width: 100%; }
+/* A photo shows a theme colour, not white, until it arrives. */
+img[data-loading] { background-color: var(--brand-mid); }
+.feature-photo img[data-loading] { background-color: var(--soft); }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 a { color: inherit; }
 h1, h2 { font-family: var(--display); font-weight: 700; line-height: 1.15; text-wrap: balance; }

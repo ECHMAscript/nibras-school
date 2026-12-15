@@ -49,7 +49,7 @@ export function Values() {
           {features.map((feature) => (
             <li key={feature.image}>
               <a href={feature.href}>
-                <span className="feature-photo"><Photo src={feature.image} alt="" loading="lazy" style={{ objectPosition: feature.focus }} /></span>
+                <span className="feature-photo"><Photo src={feature.image} alt="" loading="lazy" sizes="(max-width: 560px) 100vw, (max-width: 1240px) 33vw, 410px" style={{ objectPosition: feature.focus }} /></span>
                 <span className="feature-title">{t(feature.title)} <Icon name="arrow" /></span>
               </a>
             </li>
